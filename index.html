@@ -48,6 +48,7 @@
       flex-direction: column;
       overflow-x: hidden;
       position: relative;
+      text-align: right;
     }
 
     .background-scrollers {
@@ -218,6 +219,7 @@
       position: relative;
       z-index: 10;
       animation: fadeIn 0.4s ease-in-out;
+      text-align: right;
     }
 
     .page-section.active { display: block; }
@@ -399,7 +401,6 @@
       font-weight: 800;
       color: var(--text);
       margin-bottom: 40px;
-      opacity: 1; 
     }
 
     .steps-container {
@@ -461,6 +462,7 @@
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       flex-grow: 1;
+      text-align: right;
     }
 
     .auth-card {
@@ -471,6 +473,7 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
+      text-align: right;
     }
 
     .auth-tabs {
@@ -498,13 +501,14 @@
       box-shadow: var(--shadow);
     }
 
-    .form-group { margin-bottom: 20px; }
+    .form-group { margin-bottom: 20px; text-align: right; }
 
     .form-group label {
       display: block;
       margin-bottom: 8px;
       font-weight: 700;
       font-size: 14px;
+      text-align: right;
     }
 
     .form-control {
@@ -515,11 +519,18 @@
       font-size: 15px;
       outline: none;
       background-color: var(--surface);
+      text-align: right;
     }
 
     .form-control:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .form-control:read-only {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      cursor: not-allowed;
     }
 
     .dashboard-grid {
@@ -535,6 +546,7 @@
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       margin-bottom: 24px;
+      text-align: right;
     }
 
     .card-title {
@@ -545,14 +557,16 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
       flex-wrap: wrap;
+      text-align: right;
     }
 
     .table-responsive {
       width: 100%;
       overflow-x: auto;
+      text-align: right;
     }
 
     .data-table {
@@ -561,6 +575,7 @@
       margin-top: 10px;
       font-size: 14px;
       white-space: nowrap;
+      text-align: right;
     }
 
     .data-table th, .data-table td {
@@ -572,6 +587,7 @@
     .data-table th {
       background-color: var(--bg);
       color: var(--text-muted);
+      text-align: right;
     }
 
     .badge {
@@ -651,6 +667,7 @@
       justify-content: center;
       z-index: 2000;
       padding: 20px;
+      text-align: right;
     }
 
     .modal-overlay.active { display: flex; }
@@ -661,14 +678,14 @@
       border-radius: var(--radius);
       max-width: 440px;
       width: 100%;
-      text-align: center;
+      text-align: right;
       box-shadow: var(--shadow-lg);
     }
 
     .modal-actions {
       display: flex;
       gap: 12px;
-      justify-content: center;
+      justify-content: flex-start;
       margin-top: 24px;
     }
 
@@ -845,7 +862,7 @@
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label><i class="fa-solid fa-user"></i> اسم المستخدم</label>
-          <input type="text" id="loginUser" class="form-control" required placeholder="ادخل اسم المستخدم ">
+          <input type="text" id="loginUser" class="form-control" required placeholder="ادخل اسم المستخدم">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
@@ -856,12 +873,12 @@
 
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-id-card"></i> الاسم </label>
+          <label><i class="fa-solid fa-id-card"></i> الاسم الشخصي</label>
           <input type="text" id="regFullName" class="form-control" required placeholder="ادخل اسمك الشخصي">
         </div>
         <div class="form-group">
-          <label><i class="fa-solid fa-user-tag"></i> اسم المستخدم</label>
-          <input type="text" id="regUser" class="form-control" required placeholder="ادخل اسم المستخدم" pattern="[A-Za-z0-9_]+" title="يجب أن يكون باللغة الإنجليزية وبدون مسافات">
+          <label><i class="fa-solid fa-user-tag"></i> اسم المستخدم (بالإنجليزية)</label>
+          <input type="text" id="regUser" class="form-control" required placeholder="Username" pattern="[A-Za-z0-9_]+" title="يجب أن يكون باللغة الإنجليزية وبدون مسافات">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-phone"></i> رقم الجوال</label>
@@ -937,15 +954,21 @@
           <div class="form-group" style="margin-top: 15px;">
             <label><i class="fa-solid fa-map-location-dot" style="color:var(--primary);"></i> موقع المناسبة الجغرافي (داخل منطقة حائل)</label>
             <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
-              <input type="text" id="reqMapLink" class="form-control" style="flex: 1; min-width: 240px;" required placeholder="الإحداثيات أو رابط قوقل ماب الكامل" oninput="onMapInputChanged(this.value)">
+              <input type="text" id="reqMapLink" class="form-control" style="flex: 1; min-width: 240px;" readonly required placeholder="حدد الموقع بالنقر على الخريطة أو زر موقعي الحالي">
+              <button type="button" class="btn btn-primary" id="confirmLocationBtn" onclick="confirmLocation()" style="white-space: nowrap; padding: 0 20px; font-size: 14px;">
+                <i class="fa-solid fa-check"></i> تأكيد
+              </button>
               <button type="button" class="btn btn-outline" onclick="getCurrentGPS()" style="white-space: nowrap; padding: 0 16px; font-size: 14px;" title="موقعي الحالي">
                 <i class="fa-solid fa-location-crosshairs"></i> موقعي الحالي
               </button>
             </div>
             
-            <small style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px;">
-              * انقر على الخريطة أو اسحب الدبوس أو الصق رابط قوقل ماب:
-            </small>
+           <small style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px; line-height: 1.8;">
+  📍 <strong>حدد موقعك على الخريطة</strong><br>
+  • <strong>يدويًا:</strong> انقر على المكان المطلوب أو حرّك الدبوس إلى موقعك.<br>
+  • <strong>تلقائيًا:</strong> اضغط على «موقعي الحالي» لتحديد موقعك مباشرة.<br>
+  تأكد من صحة الموقع، ثم اضغط على <strong>«زر تأكيد باللون الاخضر»</strong> للمتابعة.
+</small>
 
             <div style="position: relative;">
               <div id="pickerMap"></div>
@@ -1046,8 +1069,8 @@
     <div class="card">
       <h3 class="card-title"><i class="fa-solid fa-users-gear" style="color:var(--primary);"></i> إدارة المستخدمين</h3>
       <form id="adminUserForm" onsubmit="handleAdminAddUser(event)" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-        <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم">
-        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="اسم المستخدم">
+        <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم الشخصي">
+        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="اسم المستخدم بالإنجليزية">
         <input type="text" id="newUserPass" class="form-control" style="flex: 1; min-width: 130px;" required placeholder="كلمة المرور">
         <input type="text" id="newUserPhone" class="form-control" style="flex: 1; min-width: 130px;" placeholder="رقم الجوال">
         <select id="newUserRole" class="form-control" style="flex: 1; min-width: 120px;">
@@ -1140,7 +1163,7 @@
   <div class="modal-overlay" id="rejectModal">
     <div class="modal-content">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800;">رفض الطلب</h3>
-      <div class="form-group" style="text-align:right;">
+      <div class="form-group">
         <label>سبب الرفض:</label>
         <textarea id="rejectReasonInput" class="form-control" rows="3" required placeholder="اكتب سبب الرفض..."></textarea>
       </div>
@@ -1154,7 +1177,7 @@
   <div class="modal-overlay" id="reportModal">
     <div class="modal-content">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--red);"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ عن مشكلة في الطلب</h3>
-      <div class="form-group" style="text-align:right;">
+      <div class="form-group">
         <label>سبب البلاغ:</label>
         <textarea id="reportReasonInput" class="form-control" rows="3" required placeholder="وضح سبب المشكلة بالتفصيل..."></textarea>
       </div>
@@ -1166,7 +1189,7 @@
   </div>
 
   <div class="modal-overlay" id="surveyModal">
-    <div class="modal-content" style="max-width: 500px; text-align: right;">
+    <div class="modal-content" style="max-width: 500px;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-star"></i> تقييم خدمة إيصال النعمة</h3>
       <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px; text-align:center;">شكراً لعطائك! نرجو تقييم تجربتك مرة واحدة.</p>
       
@@ -1213,7 +1236,7 @@
   </div>
 
   <div class="modal-overlay" id="badgeInfoModal">
-    <div class="modal-content" style="max-width: 480px; text-align: right;">
+    <div class="modal-content" style="max-width: 480px;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات ألقاب العطاء المجتمعي</h3>
       <p style="color:var(--text-muted); font-size:14px; line-height: 1.8; margin-bottom: 20px;">
         نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة:
@@ -1281,6 +1304,7 @@
     let mapMarkers = [];
     let pickerMap = null;
     let pickerMarker = null;
+    let isLocationLocked = false;
 
     function saveDB() {
       localStorage.setItem('nd_users', JSON.stringify(db.users));
@@ -1342,33 +1366,6 @@
       });
     }
 
-    function parseCoordinatesFromLink(link) {
-      const defaultCoords = [27.5219, 41.6961];
-      if (!link) return defaultCoords;
-
-      try {
-        const atMatch = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (atMatch) return [parseFloat(atMatch[1]), parseFloat(atMatch[2])];
-
-        const qMatch = link.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (qMatch) return [parseFloat(qMatch[1]), parseFloat(qMatch[2])];
-
-        const placeMatch = link.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
-        if (placeMatch) return [parseFloat(placeMatch[1]), parseFloat(placeMatch[2])];
-
-        const rawCoords = link.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-        if (rawCoords) return [parseFloat(rawCoords[1]), parseFloat(rawCoords[2])];
-      } catch (e) {
-        console.error("خطأ قراءة الموقع:", e);
-      }
-      return defaultCoords;
-    }
-
-    function convertLinkToCoordinatesString(link) {
-      const coords = parseCoordinatesFromLink(link);
-      return `${coords[0].toFixed(6)}, ${coords[1].toFixed(6)}`;
-    }
-
     function isInHailRegion(lat, lng) {
       return (lat >= 26.5 && lat <= 29.0 && lng >= 39.5 && lng <= 43.5);
     }
@@ -1386,29 +1383,69 @@
       pickerMarker = L.marker(defaultPos, { draggable: true }).addTo(pickerMap);
 
       function updateInputCoords(lat, lng) {
-        document.getElementById('reqMapLink').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        if (!isLocationLocked) {
+          const inputEl = document.getElementById('reqMapLink');
+          if (inputEl) inputEl.value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        }
       }
 
+      updateInputCoords(defaultPos[0], defaultPos[1]);
+
       pickerMap.on('click', function(e) {
+        if (isLocationLocked) return;
         pickerMarker.setLatLng(e.latlng);
         updateInputCoords(e.latlng.lat, e.latlng.lng);
       });
 
       pickerMarker.on('dragend', function(e) {
+        if (isLocationLocked) return;
         const latLng = pickerMarker.getLatLng();
         updateInputCoords(latLng.lat, latLng.lng);
       });
     }
 
-    function onMapInputChanged(val) {
-      const coords = parseCoordinatesFromLink(val);
-      if (coords && pickerMap && pickerMarker) {
-        pickerMarker.setLatLng(coords);
-        pickerMap.setView(coords, pickerMap.getZoom());
+    function confirmLocation() {
+      const inputField = document.getElementById('reqMapLink');
+      const confirmBtn = document.getElementById('confirmLocationBtn');
+      if (!inputField || !confirmBtn) return;
+      const val = inputField.value.trim();
+
+      if (!val) {
+        alert('الرجاء تحديد الموقع على الخريطة أو عبر زر موقعي الحالي أولاً.');
+        return;
+      }
+
+      const parts = val.split(',');
+      if (parts.length !== 2) {
+        alert('إحداثيات الموقع غير صالحة.');
+        return;
+      }
+
+      const lat = parseFloat(parts[0]);
+      const lng = parseFloat(parts[1]);
+
+      if (!isInHailRegion(lat, lng)) {
+        alert('عذراً، الموقع المحدد خارج نطاق العمل لمنطقة حائل حالياً ولكن مستقبلا سوف يشمل منطقتك!');
+        return;
+      }
+
+      if (!isLocationLocked) {
+        pickerMarker.dragging.disable();
+        inputField.readOnly = true;
+        isLocationLocked = true;
+        confirmBtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> تعديل';
+        confirmBtn.className = 'btn btn-secondary';
+      } else {
+        pickerMarker.dragging.enable();
+        inputField.readOnly = true;
+        isLocationLocked = false;
+        confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> تأكيد';
+        confirmBtn.className = 'btn btn-primary';
       }
     }
 
     function getCurrentGPS() {
+      if (isLocationLocked) return;
       if (!navigator.geolocation) {
         alert('ميزة تحديد الموقع غير مدعومة في متصفحك');
         return;
@@ -1417,12 +1454,20 @@
         (pos) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
+
+          if (!isInHailRegion(lat, lng)) {
+            alert('عذراً، موقعك الحالي خارج نطاق العمل لمنطقة حائل!');
+            return;
+          }
+
           const coordStr = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-          document.getElementById('reqMapLink').value = coordStr;
-          onMapInputChanged(coordStr);
+          const inputEl = document.getElementById('reqMapLink');
+          if (inputEl) inputEl.value = coordStr;
+          if (pickerMarker) pickerMarker.setLatLng([lat, lng]);
+          if (pickerMap) pickerMap.setView([lat, lng], 15);
         },
         (err) => {
-          alert('تعذر استخراج الموقع التلقائي، يُرجى تفعيل الـ GPS.');
+          alert('تعذر استخراج الموقع التلقائي، يُرجى تفعيل الـ GPS أو النقر على الخريطة.');
         }
       );
     }
@@ -1457,13 +1502,15 @@
     }
 
     function initDatePicker() {
-      flatpickr(".flatpickr-input", {
-        enableTime: true,
-        dateFormat: "Y-m-d H:i",
-        minDate: "today",
-        locale: "ar",
-        time_24hr: false
-      });
+      if (typeof flatpickr !== 'undefined') {
+        flatpickr(".flatpickr-input", {
+          enableTime: true,
+          dateFormat: "Y-m-d H:i",
+          minDate: "today",
+          locale: "ar",
+          time_24hr: false
+        });
+      }
     }
 
     function showPage(pageId) {
@@ -1496,9 +1543,18 @@
 
       if (pageId === 'userDashboard') {
         renderUserTable();
+        isLocationLocked = false;
+        const linkInput = document.getElementById('reqMapLink');
+        if (linkInput) linkInput.readOnly = true;
+        const confirmBtn = document.getElementById('confirmLocationBtn');
+        if (confirmBtn) {
+          confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> تأكيد';
+          confirmBtn.className = 'btn btn-primary';
+        }
         setTimeout(() => {
           initPickerMap();
           if (pickerMap) pickerMap.invalidateSize();
+          if (pickerMarker) pickerMarker.dragging.enable();
         }, 250);
       }
 
@@ -1594,6 +1650,7 @@
 
     function updateNav() {
       const container = document.getElementById('navButtons');
+      if (!container) return;
       if (currentUser) {
         container.innerHTML = `
           <div class="user-info-badge">
@@ -1630,14 +1687,25 @@
     function handleCreateRequest(e) {
       e.preventDefault();
       const rawMapVal = document.getElementById('reqMapLink').value.trim();
-      const coords = parseCoordinatesFromLink(rawMapVal);
-
-      if (!isInHailRegion(coords[0], coords[1])) {
-        alert('عذراً، الموقع المحدد خارج نطاق العمل حالياً، لكن مستقبلاً سوف يشمل منطقتك!');
+      
+      if (!isLocationLocked) {
+        alert('الرجاء الضغط على زر (تأكيد) واعتماد الموقع قبل إرسال الطلب.');
         return;
       }
 
-      const mapVal = convertLinkToCoordinatesString(rawMapVal);
+      const parts = rawMapVal.split(',');
+      if (parts.length !== 2) {
+        alert('إحداثيات الموقع غير صالحة.');
+        return;
+      }
+
+      const lat = parseFloat(parts[0]);
+      const lng = parseFloat(parts[1]);
+
+      if (!isInHailRegion(lat, lng)) {
+        alert('الموقع خارج نطاق العمل حالياً ولكن مستقبلا سوف يشمل منطقتك.');
+        return;
+      }
 
       const durationVal = document.getElementById('reqExpireDuration').value;
       const durationText = document.getElementById('reqExpireDuration').options[document.getElementById('reqExpireDuration').selectedIndex].text;
@@ -1654,7 +1722,7 @@
         eventDate: document.getElementById('reqDate').value,
         expireDate: computedExpireDate,
         expireDurationText: durationText,
-        mapLink: mapVal,
+        mapLink: rawMapVal,
         status: 'pending',
         assignedTo: null,
         rejectReason: '',
@@ -1664,6 +1732,14 @@
       db.requests.push(newReq);
       saveDB();
       document.getElementById('createRequestForm').reset();
+      isLocationLocked = false;
+      document.getElementById('reqMapLink').readOnly = true;
+      const confirmBtn = document.getElementById('confirmLocationBtn');
+      if (confirmBtn) {
+        confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> تأكيد';
+        confirmBtn.className = 'btn btn-primary';
+      }
+      if (pickerMarker) pickerMarker.dragging.enable();
       renderUserTable();
       alert('تم تقديم طلبك بنجاح برقم الطلب: #' + nextId);
     }
@@ -1674,12 +1750,17 @@
       tbody.innerHTML = '';
       const myRequests = db.requests.filter(r => r.username === currentUser.username);
 
-      document.getElementById('statTotalDonations').innerText = myRequests.length;
-      document.getElementById('statMealsSaved').innerText = (myRequests.length * 15) + ' وجبة';
+      const totalDonationsEl = document.getElementById('statTotalDonations');
+      const mealsSavedEl = document.getElementById('statMealsSaved');
+      const impactScoreEl = document.getElementById('statImpactScore');
+      const donorBadgeTitleEl = document.getElementById('donorBadgeTitle');
+
+      if (totalDonationsEl) totalDonationsEl.innerText = myRequests.length;
+      if (mealsSavedEl) mealsSavedEl.innerText = (myRequests.length * 15) + ' وجبة';
       
       const badgeTitle = getDonorBadgeTitle(myRequests.length);
-      document.getElementById('statImpactScore').innerText = badgeTitle;
-      document.getElementById('donorBadgeTitle').innerText = badgeTitle;
+      if (impactScoreEl) impactScoreEl.innerText = badgeTitle;
+      if (donorBadgeTitleEl) donorBadgeTitleEl.innerText = badgeTitle;
 
       if (myRequests.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة. ابدأ أول مساهمة!</td></tr>';
@@ -1750,7 +1831,7 @@
 
         const donorUser = db.users.find(x => x.username === r.username);
         const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
-        const coords = parseCoordinatesFromLink(r.mapLink);
+        const coords = r.mapLink.split(',');
 
         tbody.innerHTML += `
           <tr>
@@ -1793,19 +1874,24 @@
       selectedRejectId = null;
     }
 
-    document.getElementById('modalRejectBtn').onclick = function() {
-      const reason = document.getElementById('rejectReasonInput').value.trim();
-      if (!reason) return alert('يرجى كتابة سبب الرفض');
-      const req = db.requests.find(r => r.id === selectedRejectId);
-      if (req) {
-        req.status = 'rejected';
-        req.rejectReason = reason;
-        saveDB();
-        closeRejectModal();
-        renderAdminTable();
-        renderAdminReports();
-      }
-    };
+    const modalRejectBtn = document.getElementById('modalRejectBtn');
+    if (modalRejectBtn) {
+      modalRejectBtn.onclick = function() {
+        const reasonInput = document.getElementById('rejectReasonInput');
+        if (!reasonInput) return;
+        const reason = reasonInput.value.trim();
+        if (!reason) return alert('يرجى كتابة سبب الرفض');
+        const req = db.requests.find(r => r.id === selectedRejectId);
+        if (req) {
+          req.status = 'rejected';
+          req.rejectReason = reason;
+          saveDB();
+          closeRejectModal();
+          renderAdminTable();
+          renderAdminReports();
+        }
+      };
+    }
 
     function renderAdminUsers() {
       const tbody = document.getElementById('adminUsersTable');
@@ -1847,7 +1933,8 @@
 
       db.users.push({ username: u, fullName: fullName, password: p, phone: phone, role: role, name: role === 'charity' ? fullName : undefined, banned: false });
       saveDB();
-      document.getElementById('adminUserForm').reset();
+      const addUserForm = document.getElementById('adminUserForm');
+      if (addUserForm) addUserForm.reset();
       renderAdminUsers();
       alert('تم إضافة المستخدم بنجاح');
     }
@@ -1962,14 +2049,15 @@
     function renderCharityDashboard() {
       const availableRequests = db.requests.filter(r => (r.status === 'approved' || r.status === 'resolved') && !r.assignedTo);
       
-      document.getElementById('availableCountBadge').innerText = 'الطلبات المتاحة: ' + availableRequests.length;
+      const badgeCountEl = document.getElementById('availableCountBadge');
+      if (badgeCountEl) badgeCountEl.innerText = 'الطلبات المتاحة: ' + availableRequests.length;
 
       if (map) {
         mapMarkers.forEach(m => map.removeLayer(m));
         mapMarkers = [];
 
         availableRequests.forEach(r => {
-          const coords = parseCoordinatesFromLink(r.mapLink);
+          const coords = r.mapLink.split(',').map(Number);
           const color = getUrgencyColor(r.expireDate);
 
           const markerIcon = L.divIcon({
@@ -2006,7 +2094,7 @@
       }
 
       myAssigned.forEach(r => {
-        const coords = parseCoordinatesFromLink(r.mapLink);
+        const coords = r.mapLink.split(',');
         const donorUser = db.users.find(x => x.username === r.username);
         const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
 
@@ -2060,71 +2148,92 @@
     let pendingAssignId = null;
     function promptAssign(id) {
       pendingAssignId = id;
-      document.getElementById('confirmModal').classList.add('active');
+      const modalEl = document.getElementById('confirmModal');
+      if (modalEl) modalEl.classList.add('active');
     }
     function closeModal() {
-      document.getElementById('confirmModal').classList.remove('active');
+      const modalEl = document.getElementById('confirmModal');
+      if (modalEl) modalEl.classList.remove('active');
       pendingAssignId = null;
     }
 
-    document.getElementById('modalConfirmBtn').onclick = function() {
-      if (pendingAssignId) {
-        const req = db.requests.find(r => r.id === pendingAssignId);
-        if (req) {
-          req.assignedTo = currentUser.username;
-          saveDB();
-          closeModal();
-          renderCharityDashboard();
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    if (modalConfirmBtn) {
+      modalConfirmBtn.onclick = function() {
+        if (pendingAssignId) {
+          const req = db.requests.find(r => r.id === pendingAssignId);
+          if (req) {
+            req.assignedTo = currentUser.username;
+            saveDB();
+            closeModal();
+            renderCharityDashboard();
+          }
         }
-      }
-    };
+      };
+    }
 
     let selectedReportId = null;
     function openReportModal(id) {
       selectedReportId = id;
-      document.getElementById('reportModal').classList.add('active');
+      const modalEl = document.getElementById('reportModal');
+      if (modalEl) modalEl.classList.add('active');
     }
     function closeReportModal() {
-      document.getElementById('reportModal').classList.remove('active');
+      const modalEl = document.getElementById('reportModal');
+      if (modalEl) modalEl.classList.remove('active');
       selectedReportId = null;
     }
 
-    document.getElementById('modalReportBtn').onclick = function() {
-      const reason = document.getElementById('reportReasonInput').value.trim();
-      if (!reason) return alert('يرجى كتابة سبب البلاغ');
+    const modalReportBtn = document.getElementById('modalReportBtn');
+    if (modalReportBtn) {
+      modalReportBtn.onclick = function() {
+        const reasonInput = document.getElementById('reportReasonInput');
+        if (!reasonInput) return;
+        const reason = reasonInput.value.trim();
+        if (!reason) return alert('يرجى كتابة سبب البلاغ');
 
-      const req = db.requests.find(r => r.id === selectedReportId);
-      if (req) {
-        req.status = 'reported';
-        req.reportReason = reason;
-        saveDB();
-        closeReportModal();
-        renderCharityDashboard();
-        renderAdminReports();
-        renderAdminTable();
-        alert('تم إرسال البلاغ بنجاح إلى قسم بلاغات الإدارة.');
-      }
-    };
+        const req = db.requests.find(r => r.id === selectedReportId);
+        if (req) {
+          req.status = 'reported';
+          req.reportReason = reason;
+          saveDB();
+          closeReportModal();
+          renderCharityDashboard();
+          renderAdminReports();
+          renderAdminTable();
+          alert('تم إرسال البلاغ بنجاح إلى قسم بلاغات الإدارة.');
+        }
+      };
+    }
 
     let activeSurveyRequestId = null;
     function openSurveyModal(id) {
       activeSurveyRequestId = id;
-      document.getElementById('surveyModal').classList.add('active');
+      const modalEl = document.getElementById('surveyModal');
+      if (modalEl) modalEl.classList.add('active');
     }
     function closeSurveyModal() {
-      document.getElementById('surveyModal').classList.remove('active');
+      const modalEl = document.getElementById('surveyModal');
+      if (modalEl) modalEl.classList.remove('active');
       activeSurveyRequestId = null;
     }
 
     function handleSurveySubmit(e) {
       e.preventDefault();
+      const ratingEl = document.getElementById('surveyRating');
+      const issueEl = document.getElementById('surveyIssue');
+      const charityEl = document.getElementById('surveyCharity');
+      const notesEl = document.getElementById('surveyNotes');
+
+      if (!ratingEl || !issueEl || !charityEl) return;
+
       const surveyData = {
         username: currentUser.username,
         requestId: activeSurveyRequestId,
-        rating: document.getElementById('surveyRating',).value,
-        issue: document.getElementById('surveyIssue').value,
-        charityFeedback: document.getElementById('surveyCharity').value,
-        notes: document.getElementById('surveyNotes').value.trim()
+        rating: ratingEl.value,
+        issue: issueEl.value,
+        charityFeedback: charityEl.value,
+        notes: notesEl ? notesEl.value.trim() : ''
       };
 
       db.surveys.push(surveyData);
@@ -2135,10 +2244,12 @@
     }
 
     function openBadgeInfoModal() {
-      document.getElementById('badgeInfoModal').classList.add('active');
+      const modalEl = document.getElementById('badgeInfoModal');
+      if (modalEl) modalEl.classList.add('active');
     }
     function closeBadgeInfoModal() {
-      document.getElementById('badgeInfoModal').classList.remove('active');
+      const modalEl = document.getElementById('badgeInfoModal');
+      if (modalEl) modalEl.classList.remove('active');
     }
 
     function openContactModal(phone) {
@@ -2146,14 +2257,20 @@
       if (formattedPhone.startsWith('0')) {
         formattedPhone = '966' + formattedPhone.substring(1);
       }
-      document.getElementById('contactModalPhoneText').innerText = phone;
-      document.getElementById('contactCallBtn').href = 'tel:' + phone;
-      document.getElementById('contactWhatsappBtn').href = 'https://wa.me/' + formattedPhone;
-      document.getElementById('contactModal').classList.add('active');
+      const textEl = document.getElementById('contactModalPhoneText');
+      const callEl = document.getElementById('contactCallBtn');
+      const whatsEl = document.getElementById('contactWhatsappBtn');
+      const modalEl = document.getElementById('contactModal');
+
+      if (textEl) textEl.innerText = phone;
+      if (callEl) callEl.href = 'tel:' + phone;
+      if (whatsEl) whatsEl.href = 'https://wa.me/' + formattedPhone;
+      if (modalEl) modalEl.classList.add('active');
     }
 
     function closeContactModal() {
-      document.getElementById('contactModal').classList.remove('active');
+      const modalEl = document.getElementById('contactModal');
+      if (modalEl) modalEl.classList.remove('active');
     }
 
     window.onload = function() {
