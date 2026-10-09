@@ -80,13 +80,8 @@
       will-change: transform;
     }
 
-    .scroller-down .scroller-content {
-      animation: scrollDown 25s linear infinite;
-    }
-
-    .scroller-up .scroller-content {
-      animation: scrollUp 25s linear infinite;
-    }
+    .scroller-down .scroller-content { animation: scrollDown 25s linear infinite; }
+    .scroller-up .scroller-content { animation: scrollUp 25s linear infinite; }
 
     .scroller-track img {
       width: 100%;
@@ -257,6 +252,110 @@
       margin: 0 auto 32px auto;
     }
 
+    /* بطاقة الإحصائيات المميزة */
+    .platform-stats-wrapper {
+      background: linear-gradient(135deg, #064e3b, #047857);
+      border-radius: var(--radius);
+      padding: 40px 30px;
+      margin-top: 45px;
+      box-shadow: var(--shadow-lg);
+      color: white;
+      text-align: right;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .platform-stats-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .platform-stats-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .platform-stats-header h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .platform-stats-header p {
+      color: #a7f3d0;
+      font-size: 15px;
+    }
+
+    .platform-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .platform-stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      padding: 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .platform-stat-card h3 {
+      font-size: 38px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .platform-stat-card p {
+      font-size: 16px;
+      color: #e2e8f0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .platform-stat-card::after {
+      content: attr(data-anim-text);
+      position: absolute;
+      bottom: -45px;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px;
+      transition: bottom 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .platform-stat-card:hover::after {
+      bottom: 0;
+    }
+
+    .platform-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
     .impact-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -286,12 +385,14 @@
       margin-bottom: 16px;
     }
 
+    /* قسم كيف تعمل المنصة: العنوان ثابت والخطوات مخفية وتظهر تدريجياً بالتمرير */
     .steps-section {
       margin-top: 40px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       padding: 40px 20px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .section-title {
@@ -300,6 +401,7 @@
       font-weight: 800;
       color: var(--text);
       margin-bottom: 40px;
+      opacity: 1; /* العنوان ثابت دائماً */
     }
 
     .steps-container {
@@ -323,6 +425,7 @@
       z-index: 1;
     }
 
+    /* الخطوات مخفية مبدئياً وتظهر تدريجياً أثناء التمرير لأسفل */
     .step-item {
       display: flex;
       align-items: flex-start;
@@ -330,11 +433,11 @@
       position: relative;
       z-index: 2;
       opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.6s ease;
+      transform: translateY(50px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .step-item.visible {
+    .step-item.reveal-step {
       opacity: 1;
       transform: translateY(0);
     }
@@ -365,9 +468,9 @@
 
     .auth-card {
       max-width: 460px;
-      margin: 20px auto;
+      margin: 40px auto;
       background: var(--surface);
-      padding: 36px;
+      padding: 40px;
       border-radius: var(--radius);
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
@@ -377,23 +480,25 @@
       display: flex;
       margin-bottom: 28px;
       background: var(--bg);
-      padding: 4px;
+      padding: 6px;
       border-radius: 12px;
     }
 
     .auth-tab {
       flex: 1;
       text-align: center;
-      padding: 10px;
+      padding: 12px;
       cursor: pointer;
       font-weight: 700;
       color: var(--text-muted);
       border-radius: 10px;
+      transition: all 0.3s ease;
     }
 
     .auth-tab.active {
       color: var(--primary-dark);
       background: var(--surface);
+      box-shadow: var(--shadow);
     }
 
     .form-group { margin-bottom: 20px; }
@@ -428,7 +533,7 @@
 
     .card {
       background: var(--surface);
-      padding: 28px;
+      padding: 36px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
@@ -443,7 +548,9 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .table-responsive {
@@ -483,7 +590,10 @@
     .badge-pending { background-color: #fef3c7; color: #d97706; }
     .badge-approved { background-color: var(--green-light); color: var(--primary-dark); }
     .badge-assigned { background-color: var(--blue-light); color: var(--blue); }
-    .badge-rejected { background-color: var(--red-light); color: var(--red); }
+    .badge-rejected { background-color: #fee2e2; color: #dc2626; }
+    .badge-reported { background-color: #fee2e2; color: #dc2626; }
+    .badge-resolved { background-color: #e0f2fe; color: #0284c7; }
+    .badge-delivered { background-color: #f3e8ff; color: #7e22ce; }
 
     #map, #pickerMap {
       height: 420px;
@@ -494,8 +604,28 @@
     }
 
     #pickerMap {
-      height: 220px;
+      height: 280px;
       margin-top: 10px;
+    }
+
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    .map-google-logo {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 1000;
+      background: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .map-google-logo img {
+      height: 20px;
+      display: block;
     }
 
     .legend {
@@ -554,19 +684,41 @@
       font-weight: 600;
     }
 
-    @media (max-width: 1100px) {
-      .scroller-track { width: 100px; }
+    .donor-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .donor-stat-card {
+      background: linear-gradient(135deg, var(--surface), var(--primary-light));
+      border: 1.5px solid var(--border);
+      padding: 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .donor-stat-card h4 {
+      font-size: 26px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .donor-stat-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     @media (max-width: 900px) {
       .dashboard-grid { grid-template-columns: 1fr; }
       .scroller-track { display: none; }
-    }
-
-    .image-exit {
-      opacity: 0;
-      transform: translateY(-20px) scale(0.95);
-      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+      .card { padding: 20px; }
+      header { padding: 12px 4%; }
+      .page-section { padding: 15px 10px; }
     }
   </style>
 </head>
@@ -575,34 +727,16 @@
   <div class="background-scrollers">
     <div class="scroller-track scroller-down">
       <div class="scroller-content">
-        <img src="images\img1.jpeg" alt="إيصال الطعام">
-        <img src="images\img2.jpeg" alt="العمل الخيري">
-        <img src="images\img3.jpeg" alt="فرز الطعام">
-        <img src="images\img4.jpeg" alt="إيصال الطعام">
-        <img src="images\img5.jpeg" alt="العمل الخيري">
-        <img src="images\img6.jpg" alt="فرز الطعام">
-        <img src="images\img1.jpeg" alt="إيصال الطعام">
-        <img src="images\img2.jpeg" alt="العمل الخيري">
-        <img src="images\img3.jpeg" alt="فرز الطعام">
-        <img src="images\img4.jpeg" alt="إيصال الطعام">
-        <img src="images\img5.jpeg" alt="العمل الخيري">
-        <img src="images\img6.jpg" alt="فرز الطعام">
+        <img src="images/img1.jpeg" alt="إيصال الطعام">
+        <img src="images/img2.jpeg" alt="العمل الخيري">
+        <img src="images/img3.jpeg" alt="فرز الطعام">
       </div>
     </div>
     <div class="scroller-track scroller-up">
       <div class="scroller-content">
-        <img src="images\img6.jpg" alt="إعداد الوجبات">
-        <img src="images\img5.jpeg" alt="توزيع التبرعات">
-        <img src="images\img4.jpeg" alt="مساعدة المحتاجين">
-        <img src="images\img3.jpeg" alt="إعداد الوجبات">
-        <img src="images\img2.jpeg" alt="توزيع التبرعات">
-        <img src="images\img1.jpeg" alt="مساعدة المحتاجين">
-        <img src="images\img6.jpg" alt="إعداد الوجبات">
-        <img src="images\img5.jpeg" alt="توزيع التبرعات">
-        <img src="images\img4.jpeg" alt="مساعدة المحتاجين">
-        <img src="images\img3.jpeg" alt="إعداد الوجبات">
-        <img src="images\img2.jpeg" alt="توزيع التبرعات">
-        <img src="images\img1.jpeg" alt="مساعدة المحتاجين">
+        <img src="images/img6.jpg" alt="إعداد الوجبات">
+        <img src="images/img5.jpeg" alt="توزيع التبرعات">
+        <img src="images/img4.jpeg" alt="مساعدة المحتاجين">
       </div>
     </div>
   </div>
@@ -620,9 +754,9 @@
 
   <section id="homePage" class="page-section active">
     <div class="hero-section">
-      <h1 class="hero-title">منصة نعمة مستدامة - منطقة حائل</h1>
+      <h1 class="hero-title">منصة نعمة مستدامة</h1>
       <p class="hero-subtitle">
-        جسر عطاء ذكي يربط بين أصحاب الطعام الفائض والجمعيات الخيرية بمدينة حائل للحد من الهدر وحفظ النعمة بأسهل الخطوات.
+        جسر عطاء ذكي يربط بين أصحاب الطعام الفائض والجمعيات الخيرية بمنطقة حائل للحد من الهدر وحفظ النعمة بأسهل الخطوات.
       </p>
       <button class="btn btn-primary" style="padding:14px 32px; font-size:17px;" onclick="showPage('authPage')">
         <i class="fa-solid fa-hand-holding-heart"></i> ابدأ المساهمة الآن
@@ -632,7 +766,8 @@
         <div class="impact-card">
           <div class="impact-card-icon"><i class="fa-solid fa-kaaba"></i></div>
           <h3>الأثر الديني</h3>
-<p>امتثالاً لأمر الله تعالى في حفظ النعم وشكرها، قال تعالى في سورة الأعراف (الآية 31): بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ "يَبَنِي ءَادَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ".</p>        </div>
+          <p>امتثالاً لأمر الله تعالى في حفظ النعم وشكرها، قال تعالى: "وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ".</p>
+        </div>
         <div class="impact-card">
           <div class="impact-card-icon"><i class="fa-solid fa-flag"></i></div>
           <h3>الأثر الوطني</h3>
@@ -644,37 +779,61 @@
           <p>تعزيز روح التكافل وإيصال وجبات طازجة وسليمة للأسر المستفيدة عبر جمعيات معتمدة.</p>
         </div>
       </div>
+
+      <!-- بطاقة إحصائيات الموقع الحقيقية -->
+      <div class="platform-stats-wrapper">
+        <div class="platform-stats-header">
+          <h2><i class="fa-solid fa-chart-line"></i> أثرنا بالأرقام في منطقة حائل</h2>
+          <p>إحصائيات حية تعكس حجم البذل والعطاء المستدام بفضل مساهماتكم</p>
+        </div>
+        <div class="platform-stats-grid">
+          <div class="platform-stat-card stat-card-orders" data-anim-text="إجمالي الطلبات المنجزة والموزعة بنجاح 🍲">
+            <h3 id="statCounterOrders">0</h3>
+            <p><i class="fa-solid fa-box-archive"></i> الطلبات المنجزة</p>
+          </div>
+          <div class="platform-stat-card stat-card-donors" data-anim-text="إجمالي المتبرعين الأفاضل المسجلين بالمنصة 🌟">
+            <h3 id="statCounterDonors">0</h3>
+            <p><i class="fa-solid fa-users"></i> المتبرعون الأفاضل</p>
+          </div>
+          <div class="platform-stat-card stat-card-charities" data-anim-text="عدد الجمعيات الخيرية الشريكة بمنطقة حائل 🏡">
+            <h3 id="statCounterCharities">0</h3>
+            <p><i class="fa-solid fa-house-chimney-heart"></i> الجمعيات الخيرية</p>
+          </div>
+        </div>
+      </div>
+
     </div>
 
+    <!-- قسم كيف تعمل المنصة: العنوان ثابت والخطوات مخفية وتظهر تدريجياً بالتمرير -->
     <div class="steps-section">
       <h2 class="section-title">كيف تعمل المنصة؟</h2>
       <div class="steps-container">
-        <div class="step-item">
+        <div class="step-item step-reveal-anim">
           <div class="step-number">1</div>
           <div class="step-content">
             <h4>تسجيل الطلب وارفاق الموقع</h4>
-            <p>يقوم المتبرع بتعبئة بيانات الطعام وتحديد موقعه بدقة على الخريطة أو زر الموقع الحالي.</p>
+            <p>يقوم المتبرع بتعبئة بيانات الطعام وتحديد موقعه بدقة على الخريطة أو زر الموقع الحالي داخل منطقة حائل.</p>
           </div>
         </div>
-        <div class="step-item">
+        <div class="step-item step-reveal-anim">
           <div class="step-number">2</div>
           <div class="step-content">
             <h4>المراجعة التدقيقية</h4>
-            <p>يتأكد فريق الإدارة من صحة البيانات ومطابقتها لمعايير السلامة قبل اعتمادها.</p>
+            <p>يتأكد فريق الإدارة من صحة البيانات ومطابقتها لمعايير السلامة قبل اعتمادها ونشرها على الخريطة.</p>
           </div>
         </div>
-        <div class="step-item">
+        <div class="step-item step-reveal-anim">
           <div class="step-number">3</div>
           <div class="step-content">
             <h4>إرسال الفريق المتخصص والفرز</h4>
-            <p>ترسل الجمعية الخيرية فريقها المتخصص للموقع لاستلام وجلب الطعام الفائض وفرزه للتحقق من جودته وسلامته.</p>
+            <p>ترسل الجمعية الخيرية فريقها المتخصص للموقع لاستلام وجلب الطعام الفائض وفرزه للتحقق من جودته.</p>
           </div>
         </div>
-        <div class="step-item">
+        <div class="step-item step-reveal-anim">
           <div class="step-number">4</div>
           <div class="step-content">
             <h4>التوزيع والتوصيل للمحتاجين</h4>
-            <p>يتم إيصال الطعام الصالح والمغلف بشكل آمن وسريع للمستحقين والأسر المتعففة في مدينة حائل.</p>
+            <p>يتم إيصال الطعام الصالح والمغلف بشكل آمن وسريع للمستحقين والأسر المتعففة في منطقة حائل.</p>
           </div>
         </div>
       </div>
@@ -691,7 +850,7 @@
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label><i class="fa-solid fa-user"></i> اسم المستخدم</label>
-          <input type="text" id="loginUser" class="form-control" required placeholder="ادخل اسم المستخدم">
+          <input type="text" id="loginUser" class="form-control" required placeholder="ادخل اسم المستخدم ">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
@@ -702,8 +861,12 @@
 
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-user"></i> اسم المستخدم</label>
-          <input type="text" id="regUser" class="form-control" required placeholder="ادخل اسم المستخدم">
+          <label><i class="fa-solid fa-id-card"></i> الاسم </label>
+          <input type="text" id="regFullName" class="form-control" required placeholder="ادخل اسمك الشخصي">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-user-tag"></i> اسم المستخدم</label>
+          <input type="text" id="regUser" class="form-control" required placeholder="ادخل اسم المستخدم" pattern="[A-Za-z0-9_]+" title="يجب أن يكون باللغة الإنجليزية وبدون مسافات">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-phone"></i> رقم الجوال</label>
@@ -723,72 +886,96 @@
   </section>
 
   <section id="userDashboard" class="page-section">
+    <div class="donor-stats-grid">
+      <div class="donor-stat-card">
+        <h4 id="statTotalDonations">0</h4>
+        <p><i class="fa-solid fa-gift" style="color:var(--primary);"></i> إجمالي تبرعاتك</p>
+      </div>
+      <div class="donor-stat-card">
+        <h4 id="statImpactScore">مُبادر فخر</h4>
+        <p>
+          <i class="fa-solid fa-award" style="color:var(--accent);"></i> <span id="donorBadgeTitle">مبتدئ</span> 
+          <i class="fa-solid fa-circle-info" style="cursor:pointer; color:var(--blue);" onclick="openBadgeInfoModal()" title="تفاصيل الألقاب"></i>
+        </p>
+      </div>
+      <div class="donor-stat-card">
+        <h4 id="statMealsSaved">0 وجبة</h4>
+        <p><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i>إجمالي النعم التي أسهمتَ في حفظها بعطائك، جعلها الله في ميزان حسناتك، وبارك لك في رزقك وأهلك، وجزاك عن كل نعمةٍ حفظتها خير الجزاء. 🤍</p>
+      </div>
+    </div>
+
     <div class="dashboard-grid">
-      <div class="card">
+      <div class="card" style="grid-column: 1 / -1;">
         <h3 class="card-title"><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> تقديم طلب تبرع جديد</h3>
-        <form onsubmit="handleCreateRequest(event)">
-          <div class="form-group">
-            <label>اسم المناسبة</label>
-            <input type="text" id="reqTitle" class="form-control" required placeholder="مثال: حفل زفاف / عشاء عائلي">
-          </div>
-          <div class="form-group">
-            <label>نوع الطعام</label>
-            <input type="text" id="reqFoodType" class="form-control" required placeholder="مثال: أرز ولحوم / وجبات مشكلة">
-          </div>
-          <div class="form-group">
-            <label><i class="fa-regular fa-calendar-days"></i> تاريخ ووقت المناسبة</label>
-            <input type="text" id="reqDate" class="form-control flatpickr-input" required placeholder="اختر التاريخ والوقت">
-          </div>
-          
-          <div class="form-group">
-            <label><i class="fa-regular fa-clock" style="color:var(--primary);"></i> مدة صلاحية الطعام المتوقعة</label>
-            <select id="reqExpireDuration" class="form-control" required style="cursor: pointer;">
-              <option value="" disabled selected>اختر المدة المتبقية للصلاحية...</option>
-              <option value="30m">30 دقيقة</option>
-              <option value="1h">ساعة واحدة</option>
-              <option value="2h">ساعتان</option>
-              <option value="3h">3 ساعات</option>
-              <option value="6h">6 ساعات</option>
-              <option value="12h">12 ساعة</option>
-              <option value="24h">24 ساعة (يوم)</option>
-              <option value="48h">يومان</option>
-              <option value="72h">3 أيام</option>
-              <option value="168h">أسبوع (7 أيام)</option>
-            </select>
+        <form id="createRequestForm" onsubmit="handleCreateRequest(event)">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+            <div class="form-group">
+              <label>اسم المناسبة</label>
+              <input type="text" id="reqTitle" class="form-control" required placeholder="مثال: حفل زفاف / عشاء عائلي">
+            </div>
+            <div class="form-group">
+              <label>نوع الطعام</label>
+              <input type="text" id="reqFoodType" class="form-control" required placeholder="مثال: أرز ولحوم / وجبات مشكلة">
+            </div>
+            <div class="form-group">
+              <label><i class="fa-regular fa-calendar-days"></i> تاريخ ووقت المناسبة</label>
+              <input type="text" id="reqDate" class="form-control flatpickr-input" required placeholder="اختر التاريخ والوقت">
+            </div>
+            <div class="form-group">
+              <label><i class="fa-regular fa-clock" style="color:var(--primary);"></i> مدة صلاحية الطعام المتوقعة</label>
+              <select id="reqExpireDuration" class="form-control" required style="cursor: pointer;">
+                <option value="" disabled selected>اختر المدة المتبقية للصلاحية...</option>
+                <option value="30m">30 دقيقة</option>
+                <option value="1h">ساعة واحدة</option>
+                <option value="2h">ساعتان</option>
+                <option value="3h">3 ساعات</option>
+                <option value="6h">6 ساعات</option>
+                <option value="12h">12 ساعة</option>
+                <option value="24h">24 ساعة (يوم)</option>
+                <option value="48h">يومان</option>
+                <option value="72h">3 أيام</option>
+                <option value="168h">أسبوع (7 أيام)</option>
+              </select>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label><i class="fa-solid fa-map-location-dot" style="color:var(--primary);"></i> موقع المناسبة الجغرافي</label>
-            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-              <input type="text" id="reqMapLink" class="form-control" required placeholder="الإحداثيات أو رابط قوقل ماب">
-              <button type="button" class="btn btn-outline" onclick="getCurrentGPS()" style="white-space: nowrap; padding: 0 12px; font-size: 13px;" title="موقعي الحالي">
-                <i class="fa-solid fa-location-crosshairs"></i> موقعي
+          <div class="form-group" style="margin-top: 15px;">
+            <label><i class="fa-solid fa-map-location-dot" style="color:var(--primary);"></i> موقع المناسبة الجغرافي (داخل منطقة حائل)</label>
+            <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+              <input type="text" id="reqMapLink" class="form-control" style="flex: 1; min-width: 240px;" required placeholder="الإحداثيات أو رابط قوقل ماب الكامل" oninput="onMapInputChanged(this.value)">
+              <button type="button" class="btn btn-outline" onclick="getCurrentGPS()" style="white-space: nowrap; padding: 0 16px; font-size: 14px;" title="موقعي الحالي">
+                <i class="fa-solid fa-location-crosshairs"></i> موقعي الحالي
               </button>
             </div>
             
             <small style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px;">
-              * انقر على الخريطة أدناه لتحديد المكان بدقة أو انقر "موقعي":
+              * انقر على الخريطة أو اسحب الدبوس أو الصق رابط قوقل ماب:
             </small>
 
-            <div id="pickerMap"></div>
+            <div style="position: relative;">
+              <div id="pickerMap"></div>
+              <div class="map-google-logo" onclick="window.open('https://maps.google.com', '_blank')">
+                <img src="Google.Maps.png" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
+              </div>
+            </div>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;"><i class="fa-solid fa-paper-plane"></i> إرسال الطلب</button>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; margin-top: 15px; font-size: 16px;"><i class="fa-solid fa-paper-plane"></i> إرسال الطلب</button>
         </form>
       </div>
 
-      <div class="card">
-        <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> سجل طلباتي</h3>
+      <div class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> سجل طلباتي ومساهماتك</h3>
         <div class="table-responsive">
           <table class="data-table">
             <thead>
               <tr>
+                <th>الرقم</th>
                 <th>المناسبة</th>
                 <th>نوع الطعام</th>
                 <th>التاريخ</th>
-                <th>ينتهي خلال</th>
                 <th>الحالة</th>
-                <th>ملاحظات</th>
+                <th>الإجراء / التقييم</th>
               </tr>
             </thead>
             <tbody id="userRequestsTable">
@@ -806,11 +993,11 @@
         <table class="data-table">
           <thead>
             <tr>
+              <th>الرقم</th>
               <th>المتبرع</th>
               <th>رقم الجوال</th>
               <th>المناسبة</th>
               <th>نوع الطعام</th>
-              <th>تاريخ الانتهاء</th>
               <th>الموقع</th>
               <th>الحالة</th>
               <th>الإجراء</th>
@@ -821,16 +1008,108 @@
         </table>
       </div>
     </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-triangle-exclamation" style="color:var(--red);"></i> بلاغات الجمعيات الخيرية ومعالجتها</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>الرقم</th>
+              <th>المناسبة</th>
+              <th>الجمعية المُبلغة</th>
+              <th>سبب البلاغ</th>
+              <th>الإجراءات المتاحة</th>
+            </tr>
+          </thead>
+          <tbody id="adminReportsTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-star-half-stroke" style="color:var(--accent);"></i> تقييمات واستبيانات المتبرعين</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>المتبرع</th>
+              <th>رقم الطلب</th>
+              <th>الخدمة</th>
+              <th>واجه مشكلة؟</th>
+              <th>تعامل الجمعية</th>
+              <th>الملاحظات</th>
+            </tr>
+          </thead>
+          <tbody id="adminSurveysTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-users-gear" style="color:var(--primary);"></i> إدارة المستخدمين</h3>
+      <form id="adminUserForm" onsubmit="handleAdminAddUser(event)" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+        <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم الشخصي">
+        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="Username (إنجليزي)">
+        <input type="text" id="newUserPass" class="form-control" style="flex: 1; min-width: 130px;" required placeholder="كلمة المرور">
+        <input type="text" id="newUserPhone" class="form-control" style="flex: 1; min-width: 130px;" placeholder="رقم الجوال">
+        <select id="newUserRole" class="form-control" style="flex: 1; min-width: 120px;">
+          <option value="user">متبرع</option>
+          <option value="charity">جمعية</option>
+          <option value="admin">أدمن</option>
+        </select>
+        <button type="submit" class="btn btn-primary" style="white-space: nowrap;"><i class="fa-solid fa-user-plus"></i> إضافة</button>
+      </form>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>الاسم / المستخدم</th>
+              <th>الصلاحية</th>
+              <th>الهاتف</th>
+              <th>الحالة</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <section id="charityDashboard" class="page-section">
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-map-marked-alt" style="color:var(--primary);"></i> خريطة الطلبات المتاحة بمدينة حائل</h3>
-      <div id="map"></div>
+      <h3 class="card-title">
+        <span><i class="fa-solid fa-map-marked-alt" style="color:var(--primary);"></i> خريطة الطلبات المتاحة بمنطقة حائل</span>
+        <span class="badge badge-approved" id="availableCountBadge" style="font-size: 14px; padding: 8px 14px;">الطلبات المتاحة: 0</span>
+      </h3>
+      <div style="position: relative;">
+        <div id="map"></div>
+        <div class="map-google-logo" onclick="window.open('https://maps.google.com', '_blank')">
+          <img src="Google.Maps.png" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
+        </div>
+      </div>
       <div class="legend">
-        <div class="legend-item"><div class="legend-color" style="background:var(--red)"></div> مستعجل جداً (&lt; 4 ساعات)</div>
-        <div class="legend-item"><div class="legend-color" style="background:var(--green)"></div> قريب جداً (&lt; 12 ساعة)</div>
-        <div class="legend-item"><div class="legend-color" style="background:var(--blue)"></div> قريب (&gt; 12 ساعة)</div>
+
+<div class="legend-item">
+    <div class="legend-color" style="background:var(--red)"></div>
+    عاجل جدًا (أقل من 4 ساعات)
+</div>
+
+<div class="legend-item">
+    <div class="legend-color" style="background:var(--green)"></div>
+    عاجل (من 4 إلى أقل من 12 ساعة)
+</div>
+
+<div class="legend-item">
+    <div class="legend-color" style="background:var(--blue)"></div>
+    وقت كافٍ (12 ساعة فأكثر)
+</div>
+
       </div>
     </div>
 
@@ -840,12 +1119,13 @@
         <table class="data-table">
           <thead>
             <tr>
+              <th>الرقم</th>
               <th>اسم المناسبة</th>
               <th>نوع الطعام</th>
               <th>اسم المتبرع</th>
               <th>رقم الهاتف</th>
-              <th>الموقع الجغرافي</th>
-              <th>تاريخ الانتهاء</th>
+              <th>الموقع</th>
+              <th>الإجراءات</th>
             </tr>
           </thead>
           <tbody id="charityAssignedTable">
@@ -857,8 +1137,8 @@
 
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-content">
-      <h3 style="margin-bottom:12px; font-size:20px; font-weight:800;" id="modalTitle">تأكيد عملية الإسناد</h3>
-      <p id="modalMessage" style="color:var(--text-muted); font-size:15px;">هل أنت متأكد من قبول وإسناد هذا الطلب لجمعيتكم؟</p>
+      <h3 style="margin-bottom:12px; font-size:20px; font-weight:800;">تأكيد عملية الإسناد</h3>
+      <p style="color:var(--text-muted); font-size:15px;">هل أنت متأكد من قبول وإسناد هذا الطلب لجمعيتكم؟</p>
       <div class="modal-actions">
         <button class="btn btn-primary" id="modalConfirmBtn">نعم، تأكيد</button>
         <button class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
@@ -870,12 +1150,92 @@
     <div class="modal-content">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800;">رفض الطلب</h3>
       <div class="form-group" style="text-align:right;">
-        <label>سبب الرفض (سيكون ظاهراً للمستخدم):</label>
-        <textarea id="rejectReasonInput" class="form-control" rows="3" required placeholder="اكتب سبب الرفض هنا..."></textarea>
+        <label>سبب الرفض:</label>
+        <textarea id="rejectReasonInput" class="form-control" rows="3" required placeholder="اكتب سبب الرفض..."></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn btn-danger" id="modalRejectBtn">تأكيد الرفض</button>
         <button class="btn btn-secondary" onclick="closeRejectModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="reportModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--red);"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ عن مشكلة في الطلب</h3>
+      <div class="form-group" style="text-align:right;">
+        <label>سبب البلاغ:</label>
+        <textarea id="reportReasonInput" class="form-control" rows="3" required placeholder="وضح سبب المشكلة بالتفصيل..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="modalReportBtn">إرسال البلاغ</button>
+        <button class="btn btn-secondary" onclick="closeReportModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="surveyModal">
+    <div class="modal-content" style="max-width: 500px; text-align: right;">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-star"></i> تقييم خدمة إيصال النعمة</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px; text-align:center;">شكراً لعطائك! نرجو تقييم تجربتك مرة واحدة.</p>
+      
+      <form onsubmit="handleSurveySubmit(event)">
+        <div class="form-group">
+          <label>1. كيف تقييم مستوى الخدمة وسرعة الاستجابة؟</label>
+          <select id="surveyRating" class="form-control" required>
+            <option value="ممتاز">ممتاز ⭐⭐⭐⭐⭐</option>
+            <option value="جيد جداً">جيد جداً ⭐⭐⭐⭐</option>
+            <option value="جيد">جيد ⭐⭐⭐</option>
+            <option value="مقبول">مقبول ⭐⭐</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>2. هل واجهت أي مشكلة أثناء تقديم الطلب أو التوصيل؟</label>
+          <select id="surveyIssue" class="form-control" required>
+            <option value="لا، تجربة سلسة">لا، تجربة سلسة تماماً</option>
+            <option value="نعم، واجهت صعوبة بسيطة">نعم، واجهت صعوبة بسيطة</option>
+            <option value="نعم، تأخر الاستلام">نعم، تأخر الاستلام</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>3. كيف تجد تعامل فريق الجمعية الخيرية؟</label>
+          <select id="surveyCharity" class="form-control" required>
+            <option value="ممتاز واحترافي">ممتاز واحترافي جداً</option>
+            <option value="جيد">جيد</option>
+            <option value="يحتاج تحسين">يحتاج تحسين</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية (اختياري):</label>
+          <textarea id="surveyNotes" class="form-control" rows="2" placeholder="اكتب أي مقترحات..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">إرسال التقييم</button>
+          <button type="button" class="btn btn-secondary" onclick="closeSurveyModal()">لاحقاً</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="badgeInfoModal">
+    <div class="modal-content" style="max-width: 480px; text-align: right;">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات ألقاب العطاء المجتمعي</h3>
+      <p style="color:var(--text-muted); font-size:14px; line-height: 1.8; margin-bottom: 20px;">
+        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة:
+        <br><br>
+        1️⃣ <strong>مبتدئ:</strong> من 0 إلى 4 تبرعات.<br>
+        2️⃣ <strong>مُبادر فخر:</strong> 5 تبرعات فأكثر.<br>
+        3️⃣ <strong>سفير العطاء:</strong> 20 تبرعاً فأكثر.<br>
+        4️⃣ <strong>صانع الأثر:</strong> 50 تبرعاً فأكثر.<br>
+        5️⃣ <strong>بطل الاستدامة:</strong> 100 تبرع فأكثر.<br>
+        6️⃣ <strong>أسطورة الكرم:</strong> 200 تبرع فأكثر.
+      </p>
+      <div style="text-align: center;">
+        <button class="btn btn-primary" onclick="closeBadgeInfoModal()">حسناً، فهمت</button>
       </div>
     </div>
   </div>
@@ -887,13 +1247,13 @@
   <script>
     let db = {
       users: JSON.parse(localStorage.getItem('nd_users')) || [
-        { username: 'admin', password: '123', role: 'admin', phone: '0500000000' },
-        { username: 'charity1', password: '123', role: 'charity', name: 'جمعية حائل للخدمات الاجتماعية' },
-        { username: 'user1', password: '123', role: 'user', phone: '0555555555' }
+        { username: 'admin', password: '123', role: 'admin', phone: '0500000000', banned: false },
+        { username: 'charity1', password: '123', role: 'charity', name: 'جمعية حائل للخدمات الاجتماعية', phone: '0511111111', banned: false },
+        { username: 'user1', fullName: 'محمد الأحمد', password: '123', role: 'user', phone: '0555555555', banned: false }
       ],
       requests: JSON.parse(localStorage.getItem('nd_requests')) || [
         {
-          id: 101,
+          id: 1,
           username: 'user1',
           phone: '0555555555',
           title: 'حفل عشاء في حائل',
@@ -901,12 +1261,14 @@
           eventDate: '2026-10-05 20:00',
           expireDate: '2026-10-06 02:00',
           expireDurationText: '6 ساعات',
-          mapLink: 'https://maps.google.com/?q=27.5219,41.6961',
-          status: 'approved',
-          assignedTo: null,
-          rejectReason: ''
+          mapLink: '27.521900, 41.696100',
+          status: 'delivered',
+          assignedTo: 'charity1',
+          rejectReason: '',
+          reportReason: ''
         }
-      ]
+      ],
+      surveys: JSON.parse(localStorage.getItem('nd_surveys')) || []
     };
 
     let currentUser = JSON.parse(localStorage.getItem('nd_current_user')) || null;
@@ -920,6 +1282,7 @@
     function saveDB() {
       localStorage.setItem('nd_users', JSON.stringify(db.users));
       localStorage.setItem('nd_requests', JSON.stringify(db.requests));
+      localStorage.setItem('nd_surveys', JSON.stringify(db.surveys));
     }
 
     function saveSession() {
@@ -931,16 +1294,63 @@
       localStorage.setItem('nd_current_page', currentPage);
     }
 
+    // دالة احتساب وتشغيل العدادات الإحصائية
+    function animateCounters() {
+      const deliveredCount = db.requests.filter(r => r.status === 'delivered').length;
+      const donorsCount = db.users.filter(u => u.role === 'user').length;
+      const charitiesCount = db.users.filter(u => u.role === 'charity').length;
+
+      runCounter('statCounterOrders', deliveredCount, 1200);
+      runCounter('statCounterDonors', donorsCount, 1200);
+      runCounter('statCounterCharities', charitiesCount, 1200);
+    }
+
+    function runCounter(elementId, target, duration) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (target === 0) {
+        el.innerText = '0';
+        return;
+      }
+      let start = 0;
+      let stepTime = Math.abs(Math.floor(duration / target));
+      if (stepTime < 30) stepTime = 30;
+      
+      let timer = setInterval(() => {
+        start += 1;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        el.innerText = start;
+      }, stepTime);
+    }
+
+    // تفعيل تأثير التمرير (Scroll Observer) لظهور خطوات "كيف تعمل المنصة؟" تدريجياً
+    function initScrollObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-step');
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.step-reveal-anim').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
     function parseCoordinatesFromLink(link) {
       const defaultCoords = [27.5219, 41.6961];
       if (!link) return defaultCoords;
 
       try {
-        const qMatch = link.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (qMatch) return [parseFloat(qMatch[1]), parseFloat(qMatch[2])];
-
         const atMatch = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
         if (atMatch) return [parseFloat(atMatch[1]), parseFloat(atMatch[2])];
+
+        const qMatch = link.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+        if (qMatch) return [parseFloat(qMatch[1]), parseFloat(qMatch[2])];
 
         const placeMatch = link.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
         if (placeMatch) return [parseFloat(placeMatch[1]), parseFloat(placeMatch[2])];
@@ -953,15 +1363,23 @@
       return defaultCoords;
     }
 
+    function convertLinkToCoordinatesString(link) {
+      const coords = parseCoordinatesFromLink(link);
+      return `${coords[0].toFixed(6)}, ${coords[1].toFixed(6)}`;
+    }
+
+    function isInHailRegion(lat, lng) {
+      return (lat >= 26.5 && lat <= 29.0 && lng >= 39.5 && lng <= 43.5);
+    }
+
     function initPickerMap() {
       if (pickerMap) return;
 
       const defaultPos = [27.5219, 41.6961];
-      pickerMap = L.map('pickerMap').setView(defaultPos, 12);
+      pickerMap = L.map('pickerMap').setView(defaultPos, 13);
       
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
+        maxZoom: 19
       }).addTo(pickerMap);
 
       pickerMarker = L.marker(defaultPos, { draggable: true }).addTo(pickerMap);
@@ -981,6 +1399,14 @@
       });
     }
 
+    function onMapInputChanged(val) {
+      const coords = parseCoordinatesFromLink(val);
+      if (coords && pickerMap && pickerMarker) {
+        pickerMarker.setLatLng(coords);
+        pickerMap.setView(coords, pickerMap.getZoom());
+      }
+    }
+
     function getCurrentGPS() {
       if (!navigator.geolocation) {
         alert('ميزة تحديد الموقع غير مدعومة في متصفحك');
@@ -990,14 +1416,12 @@
         (pos) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
-          document.getElementById('reqMapLink').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-          if (pickerMap && pickerMarker) {
-            pickerMap.setView([lat, lng], 15);
-            pickerMarker.setLatLng([lat, lng]);
-          }
+          const coordStr = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+          document.getElementById('reqMapLink').value = coordStr;
+          onMapInputChanged(coordStr);
         },
         (err) => {
-          alert('تعذر استخراج الموقع التلقائي، يُرجى تفعيل الـ GPS أو اختياره من الخريطة.');
+          alert('تعذر استخراج الموقع التلقائي، يُرجى تفعيل الـ GPS.');
         }
       );
     }
@@ -1064,7 +1488,13 @@
         if (loginNavBtn && !currentUser) loginNavBtn.style.display = 'inline-flex';
       }
 
+      if (pageId === 'homePage') {
+        animateCounters();
+        setTimeout(initScrollObserver, 150);
+      }
+
       if (pageId === 'userDashboard') {
+        renderUserTable();
         setTimeout(() => {
           initPickerMap();
           if (pickerMap) pickerMap.invalidateSize();
@@ -1074,6 +1504,14 @@
       if (pageId === 'charityDashboard') {
         setTimeout(initMap, 250);
       }
+
+      if (pageId === 'adminDashboard') {
+        renderAdminTable();
+        renderAdminUsers();
+        renderAdminReports();
+        renderAdminSurveys();
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1097,45 +1535,58 @@
       const p = document.getElementById('loginPass').value.trim();
 
       const user = db.users.find(x => x.username === u && x.password === p);
-      if (user) {
-        currentUser = user;
-        saveSession();
-        updateNav();
-        redirectUser();
-      } else {
+      if (!user) {
         alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+        return;
       }
+
+      if (user.banned) {
+        alert('عذراً، هذا الحساب محظور نهائياً من النظام.');
+        return;
+      }
+
+      currentUser = user;
+      saveSession();
+      updateNav();
+      document.getElementById('loginForm').reset();
+      redirectUser();
     }
 
     function handleRegister(e) {
       e.preventDefault();
+      const fullName = document.getElementById('regFullName').value.trim();
       const u = document.getElementById('regUser').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
       const p1 = document.getElementById('regPass').value.trim();
       const p2 = document.getElementById('regPassConfirm').value.trim();
 
       if (p1 !== p2) return alert('كلمات المرور غير متطابقة');
-      if (db.users.some(x => x.username === u)) return alert('اسم المستخدم مُسجل مسبقاً');
+      if (db.users.some(x => x.username === u)) return alert('اسم المستخدم (Username) مُستخدم مسبقاً');
+      if (db.users.some(x => x.phone === phone)) return alert('رقم الجوال هذا مُستخدم مسبقاً في حساب آخر');
 
-      const newUser = { username: u, password: p1, phone: phone, role: 'user' };
+      const newUser = { username: u, fullName: fullName, password: p1, phone: phone, role: 'user', banned: false };
       db.users.push(newUser);
       saveDB();
       currentUser = newUser;
       saveSession();
       updateNav();
+      document.getElementById('registerForm').reset();
       redirectUser();
     }
 
     function redirectUser() {
       if (!currentUser) return showPage('homePage');
+      if (currentUser.banned) {
+        logout();
+        alert('هذا الحساب محظور.');
+        return;
+      }
 
       if (currentUser.role === 'admin') {
-        renderAdminTable();
         showPage('adminDashboard');
       } else if (currentUser.role === 'charity') {
         showPage('charityDashboard');
       } else {
-        renderUserTable();
         showPage('userDashboard');
       }
     }
@@ -1146,7 +1597,7 @@
         container.innerHTML = `
           <div class="user-info-badge">
             <i class="fa-solid fa-circle-user"></i>
-            <span>مرحباً، ${currentUser.name || currentUser.username}</span>
+            <span>مرحباً، ${currentUser.fullName || currentUser.name || currentUser.username}</span>
           </div>
           <button class="btn btn-outline" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
         `;
@@ -1166,15 +1617,35 @@
       showPage('homePage');
     }
 
+    function getDonorBadgeTitle(count) {
+      if (count >= 200) return 'أسطورة الكرم';
+      if (count >= 100) return 'بطل الاستدامة';
+      if (count >= 50) return 'صانع الأثر';
+      if (count >= 20) return 'سفير العطاء';
+      if (count >= 5) return 'مُبادر فخر';
+      return 'مبتدئ';
+    }
+
     function handleCreateRequest(e) {
       e.preventDefault();
+      const rawMapVal = document.getElementById('reqMapLink').value.trim();
+      const coords = parseCoordinatesFromLink(rawMapVal);
+
+      if (!isInHailRegion(coords[0], coords[1])) {
+        alert('عذراً، الموقع المحدد خارج نطاق العمل حالياً، لكن مستقبلاً سوف يشمل منطقتك!');
+        return;
+      }
+
+      const mapVal = convertLinkToCoordinatesString(rawMapVal);
+
       const durationVal = document.getElementById('reqExpireDuration').value;
       const durationText = document.getElementById('reqExpireDuration').options[document.getElementById('reqExpireDuration').selectedIndex].text;
       
       const computedExpireDate = calculateExpireDate(durationVal);
+      const nextId = db.requests.length > 0 ? Math.max(...db.requests.map(r => r.id)) + 1 : 1;
 
       const newReq = {
-        id: Date.now(),
+        id: nextId,
         username: currentUser.username,
         phone: currentUser.phone,
         title: document.getElementById('reqTitle').value.trim(),
@@ -1182,17 +1653,18 @@
         eventDate: document.getElementById('reqDate').value,
         expireDate: computedExpireDate,
         expireDurationText: durationText,
-        mapLink: document.getElementById('reqMapLink').value.trim(),
+        mapLink: mapVal,
         status: 'pending',
         assignedTo: null,
-        rejectReason: ''
+        rejectReason: '',
+        reportReason: ''
       };
 
       db.requests.push(newReq);
       saveDB();
-      e.target.reset();
+      document.getElementById('createRequestForm').reset();
       renderUserTable();
-      alert('تم تقديم طلبك بنجاح، وهو الآن قيد مراجعة الإدارة.');
+      alert('تم تقديم طلبك بنجاح برقم الطلب: #' + nextId);
     }
 
     function renderUserTable() {
@@ -1201,27 +1673,54 @@
       tbody.innerHTML = '';
       const myRequests = db.requests.filter(r => r.username === currentUser.username);
 
+      document.getElementById('statTotalDonations').innerText = myRequests.length;
+      document.getElementById('statMealsSaved').innerText = (myRequests.length * 15) + ' وجبة';
+      
+      const badgeTitle = getDonorBadgeTitle(myRequests.length);
+      document.getElementById('statImpactScore').innerText = badgeTitle;
+      document.getElementById('donorBadgeTitle').innerText = badgeTitle;
+
       if (myRequests.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة حتى الآن</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة. ابدأ أول مساهمة!</td></tr>';
         return;
       }
 
       myRequests.forEach(r => {
         let statusBadge = '<span class="badge badge-pending"><i class="fa-solid fa-clock"></i> تحت المراجعة</span>';
+        let actionCell = '-';
+
         if (r.status === 'approved') {
-          statusBadge = r.assignedTo ? '<span class="badge badge-assigned"><i class="fa-solid fa-check-double"></i> تم الإسناد لجمعية</span>' : '<span class="badge badge-approved"><i class="fa-solid fa-check"></i> مقبول - بانتظار جمعية</span>';
+          if (r.assignedTo) {
+            const charityUser = db.users.find(x => x.username === r.assignedTo);
+            const charityDisplayName = charityUser ? (charityUser.name || charityUser.fullName || charityUser.username) : r.assignedTo;
+            statusBadge = `<span class="badge badge-assigned"><i class="fa-solid fa-check-double"></i> اسُند إلى (${charityDisplayName})</span>`;
+          } else {
+            statusBadge = '<span class="badge badge-approved"><i class="fa-solid fa-check"></i> مقبول - بانتظار جمعية</span>';
+          }
         } else if (r.status === 'rejected') {
           statusBadge = '<span class="badge badge-rejected"><i class="fa-solid fa-xmark"></i> مرفوض</span>';
+        } else if (r.status === 'reported') {
+          statusBadge = '<span class="badge badge-reported"><i class="fa-solid fa-triangle-exclamation"></i>يوجد خطأ بالطلب وسوف يتم التواصل معك من قبل الدعم.</span>';
+        } else if (r.status === 'resolved') {
+          statusBadge = '<span class="badge badge-resolved"><i class="fa-solid fa-circle-check"></i> تم معالجة الطلب (أُصلح)</span>';
+        } else if (r.status === 'delivered') {
+          statusBadge = '<span class="badge badge-delivered"><i class="fa-solid fa-hand-holding-heart"></i> تم التوصيل للمحتاجين ❤️</span>';
+          const hasSurvey = db.surveys.some(s => s.username === currentUser.username && s.requestId === r.id);
+          if (!hasSurvey) {
+            actionCell = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openSurveyModal(${r.id})"><i class="fa-solid fa-star"></i> تقييم الخدمة</button>`;
+          } else {
+            actionCell = '<span style="color:var(--primary); font-size:12px; font-weight:700;">تم التقييم بنجاح</span>';
+          }
         }
 
         tbody.innerHTML += `
           <tr>
-            <td><strong>${r.title}</strong></td>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.title}</td>
             <td>${r.foodType}</td>
             <td>${r.eventDate}</td>
-            <td>${r.expireDurationText || r.expireDate}</td>
             <td>${statusBadge}</td>
-            <td>${r.rejectReason || '-'}</td>
+            <td>${actionCell}</td>
           </tr>
         `;
       });
@@ -1232,39 +1731,40 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      if (db.requests.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد طلبات مقدمة حالياً</td></tr>';
+      const pendingAndApproved = db.requests.filter(r => r.status !== 'reported');
+
+      if (pendingAndApproved.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد طلبات حالياً</td></tr>';
         return;
       }
 
-      db.requests.forEach(r => {
+      pendingAndApproved.forEach(r => {
         let statusArabic = '';
         let badgeClass = '';
-        if (r.status === 'pending') {
-          statusArabic = 'تحت المراجعة';
-          badgeClass = 'badge-pending';
-        } else if (r.status === 'approved') {
-          statusArabic = r.assignedTo ? 'تم الإسناد لجمعية' : 'مقبول';
-          badgeClass = r.assignedTo ? 'badge-assigned' : 'badge-approved';
-        } else if (r.status === 'rejected') {
-          statusArabic = 'مرفوض';
-          badgeClass = 'badge-rejected';
-        }
+        if (r.status === 'pending') { statusArabic = 'تحت المراجعة'; badgeClass = 'badge-pending'; }
+        else if (r.status === 'approved') { statusArabic = r.assignedTo ? 'تم الإسناد' : 'مقبول (جديد)'; badgeClass = r.assignedTo ? 'badge-assigned' : 'badge-approved'; }
+        else if (r.status === 'rejected') { statusArabic = 'مرفوض'; badgeClass = 'badge-rejected'; }
+        else if (r.status === 'resolved') { statusArabic = 'تم معالجة الطلب (أُصلح)'; badgeClass = 'badge-resolved'; }
+        else if (r.status === 'delivered') { statusArabic = 'تم التوصيل'; badgeClass = 'badge-delivered'; }
+
+        const donorUser = db.users.find(x => x.username === r.username);
+        const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
+        const coords = parseCoordinatesFromLink(r.mapLink);
 
         tbody.innerHTML += `
           <tr>
-            <td><strong>${r.username}</strong></td>
+            <td><strong>#${r.id}</strong></td>
+            <td>${donorDisplayName}</td>
             <td>${r.phone}</td>
             <td>${r.title}</td>
             <td>${r.foodType}</td>
-            <td>${r.expireDate}</td>
-            <td><a href="https://maps.google.com/?q=${parseCoordinatesFromLink(r.mapLink).join(',')}" target="_blank" class="location-link"><i class="fa-solid fa-map-pin"></i> فتح الخريطة</a></td>
+            <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-pin"></i> قوقل ماب</a></td>
             <td><span class="badge ${badgeClass}">${statusArabic}</span></td>
             <td>
               ${r.status === 'pending' ? `
                 <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="approveRequest(${r.id})">قبول</button>
                 <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openRejectModal(${r.id})">رفض</button>
-              ` : '<span style="color:var(--text-muted); font-size:12px;">مكتمل</span>'}
+              ` : '<span style="color:var(--text-muted); font-size:12px;">معتمد</span>'}
             </td>
           </tr>
         `;
@@ -1275,8 +1775,10 @@
       const req = db.requests.find(r => r.id === id);
       if (req) {
         req.status = 'approved';
+        req.reportReason = '';
         saveDB();
         renderAdminTable();
+        renderAdminReports();
       }
     }
 
@@ -1285,7 +1787,6 @@
       selectedRejectId = id;
       document.getElementById('rejectModal').classList.add('active');
     }
-
     function closeRejectModal() {
       document.getElementById('rejectModal').classList.remove('active');
       selectedRejectId = null;
@@ -1294,7 +1795,6 @@
     document.getElementById('modalRejectBtn').onclick = function() {
       const reason = document.getElementById('rejectReasonInput').value.trim();
       if (!reason) return alert('يرجى كتابة سبب الرفض');
-
       const req = db.requests.find(r => r.id === selectedRejectId);
       if (req) {
         req.status = 'rejected';
@@ -1302,8 +1802,146 @@
         saveDB();
         closeRejectModal();
         renderAdminTable();
+        renderAdminReports();
       }
     };
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById('adminUsersTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      db.users.forEach((u, index) => {
+        let roleName = u.role === 'admin' ? 'مسؤول (أدمن)' : (u.role === 'charity' ? 'جمعية خيرية' : 'متبرع / داعم');
+        let banBadge = u.banned ? '<span class="badge badge-rejected">محظور نهائياً</span>' : '<span class="badge badge-approved">نشط</span>';
+        let displayName = u.fullName || u.name || u.username;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${displayName}</strong> (${u.username})</td>
+            <td>${roleName}</td>
+            <td>${u.phone || '-'}</td>
+            <td>${banBadge}</td>
+            <td>
+              ${u.username !== 'admin' ? `
+                <button class="btn ${u.banned ? 'btn-primary' : 'btn-danger'}" style="padding:4px 10px; font-size:12px;" onclick="toggleBanUser(${index})">${u.banned ? 'إلغاء الحظر' : 'حظر نهائي'}</button>
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="deleteUser(${index})">حذف</button>
+              ` : '<span style="color:var(--text-muted); font-size:12px;">محمي</span>'}
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function handleAdminAddUser(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('newFullName').value.trim();
+      const u = document.getElementById('newUserName').value.trim();
+      const p = document.getElementById('newUserPass').value.trim();
+      const phone = document.getElementById('newUserPhone').value.trim();
+      const role = document.getElementById('newUserRole').value;
+
+      if (db.users.some(x => x.username === u)) return alert('اسم المستخدم موجود مسبقاً');
+      if (phone && db.users.some(x => x.phone === phone)) return alert('رقم الجوال مستخدم لحساب آخر');
+
+      db.users.push({ username: u, fullName: fullName, password: p, phone: phone, role: role, name: role === 'charity' ? fullName : undefined, banned: false });
+      saveDB();
+      document.getElementById('adminUserForm').reset();
+      renderAdminUsers();
+      alert('تم إضافة المستخدم بنجاح');
+    }
+
+    function toggleBanUser(index) {
+      const user = db.users[index];
+      user.banned = !user.banned;
+      saveDB();
+      renderAdminUsers();
+      alert(`تم ${user.banned ? 'حظر المستخدم نهائياً' : 'إلغاء الحظر عن المستخدم'} بنجاح.`);
+    }
+
+    function deleteUser(index) {
+      if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+        db.users.splice(index, 1);
+        saveDB();
+        renderAdminUsers();
+      }
+    }
+
+    function renderAdminReports() {
+      const tbody = document.getElementById('adminReportsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const reportedReqs = db.requests.filter(r => r.status === 'reported');
+
+      if (reportedReqs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد بلاغات نشطة حالياً</td></tr>';
+        return;
+      }
+
+      reportedReqs.forEach(r => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.title}</td>
+            <td>${r.assignedTo || 'جمعية'}</td>
+            <td style="color:var(--red); font-weight:600;">${r.reportReason}</td>
+            <td>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="returnToMap(${r.id})"><i class="fa-solid fa-map-pin"></i> إعادة للخريطة (تم المعالجة)</button>
+              <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="banRequestOwner('${r.username}')"><i class="fa-solid fa-ban"></i> حظر صاحب الطلب</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderAdminSurveys() {
+      const tbody = document.getElementById('adminSurveysTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (db.surveys.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تقييمات أو استبيانات مسجلة حتى الآن</td></tr>';
+        return;
+      }
+
+      db.surveys.forEach(s => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${s.username}</strong></td>
+            <td>#${s.requestId}</td>
+            <td>${s.rating}</td>
+            <td>${s.issue}</td>
+            <td>${s.charityFeedback}</td>
+            <td>${s.notes || '-'}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function returnToMap(id) {
+      const req = db.requests.find(r => r.id === id);
+      if (req) {
+        req.status = 'resolved';
+        req.assignedTo = null;
+        req.reportReason = 'تم معالجة الخطأ وإصلاحه وإعادة الطلب للخريطة';
+        saveDB();
+        renderAdminTable();
+        renderAdminReports();
+        alert('تمت معالجة الطلب وإصلاحه وإعادته للخريطة بنجاح.');
+      }
+    }
+
+    function banRequestOwner(username) {
+      const user = db.users.find(x => x.username === username);
+      if (user) {
+        user.banned = true;
+        saveDB();
+        renderAdminUsers();
+        renderAdminReports();
+        alert(`تم حظر المستخدم (${username}) نهائياً من النظام.`);
+      }
+    }
 
     function initMap() {
       const mapContainer = document.getElementById('map');
@@ -1312,8 +1950,7 @@
       if (!map) {
         map = L.map('map').setView([27.5219, 41.6961], 12);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '© OpenStreetMap'
+          maxZoom: 19
         }).addTo(map);
       }
 
@@ -1322,11 +1959,13 @@
     }
 
     function renderCharityDashboard() {
+      const availableRequests = db.requests.filter(r => (r.status === 'approved' || r.status === 'resolved') && !r.assignedTo);
+      
+      document.getElementById('availableCountBadge').innerText = 'الطلبات المتاحة: ' + availableRequests.length;
+
       if (map) {
         mapMarkers.forEach(m => map.removeLayer(m));
         mapMarkers = [];
-
-        const availableRequests = db.requests.filter(r => r.status === 'approved' && !r.assignedTo);
 
         availableRequests.forEach(r => {
           const coords = parseCoordinatesFromLink(r.mapLink);
@@ -1339,10 +1978,12 @@
 
           const marker = L.marker(coords, { icon: markerIcon }).addTo(map);
           
+          let statusTextLabel = r.status === 'resolved' ? '<span style="color:var(--blue); font-weight:bold;">(تم معالجة الطلب وإصلاحه)</span>' : '';
           const popupContent = `
             <div style="text-align:right; font-family:'Tajawal', sans-serif;">
-              <h4 style="margin-bottom:6px; color:var(--text); font-size:15px; font-weight:700;">${r.title}</h4>
+              <h4 style="margin-bottom:6px; color:var(--text); font-size:15px; font-weight:700;">#${r.id} - ${r.title}</h4>
               <p style="font-size:13px; color:var(--text-muted); margin-bottom:4px;"><strong>نوع الطعام:</strong> ${r.foodType}</p>
+              <p style="font-size:12px; margin-bottom:4px;">${statusTextLabel}</p>
               <p style="font-size:12px; color:var(--red); margin-bottom:10px;"><strong>ينتهي في:</strong> ${r.expireDate}</p>
               <button class="btn btn-primary" style="padding:6px 12px; font-size:13px; width:100%;" onclick="promptAssign(${r.id})">إسناد للجمعية</button>
             </div>
@@ -1356,26 +1997,53 @@
       const tbody = document.getElementById('charityAssignedTable');
       if (!tbody) return;
       tbody.innerHTML = '';
-      const myAssigned = db.requests.filter(r => r.assignedTo === currentUser.username);
+      const myAssigned = db.requests.filter(r => r.assignedTo === currentUser.username && r.status !== 'reported');
 
       if (myAssigned.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد طلبات مُسندة لجمعيتكم حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد طلبات مُسندة لجمعيتكم حالياً</td></tr>';
         return;
       }
 
       myAssigned.forEach(r => {
         const coords = parseCoordinatesFromLink(r.mapLink);
+        const donorUser = db.users.find(x => x.username === r.username);
+        const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
+
+        let deliverActionBtn = '';
+        let reportActionBtn = '';
+
+        if (r.status === 'delivered') {
+          deliverActionBtn = '<span class="badge badge-delivered">تم التوصيل</span>';
+        } else {
+          deliverActionBtn = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="markAsDelivered(${r.id})"><i class="fa-solid fa-check"></i> تم التوصيل</button>`;
+          reportActionBtn = `<button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>`;
+        }
+
         tbody.innerHTML += `
           <tr>
-            <td><strong>${r.title}</strong></td>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.title}</td>
             <td>${r.foodType}</td>
-            <td>${r.username}</td>
+            <td>${donorDisplayName}</td>
             <td>${r.phone}</td>
-            <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> فتح موقع Google Maps</a></td>
-            <td>${r.expireDate}</td>
+            <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a></td>
+            <td>
+              ${deliverActionBtn}
+              ${reportActionBtn}
+            </td>
           </tr>
         `;
       });
+    }
+
+    function markAsDelivered(id) {
+      const req = db.requests.find(r => r.id === id);
+      if (req) {
+        req.status = 'delivered';
+        saveDB();
+        renderCharityDashboard();
+        alert('تم تحديث حالة الطلب إلى (تم التوصيل للمحتاجين). بارك الله في جهودكم!');
+      }
     }
 
     function getUrgencyColor(expireDateStr) {
@@ -1393,7 +2061,6 @@
       pendingAssignId = id;
       document.getElementById('confirmModal').classList.add('active');
     }
-
     function closeModal() {
       document.getElementById('confirmModal').classList.remove('active');
       pendingAssignId = null;
@@ -1411,21 +2078,70 @@
       }
     };
 
-    function initScrollObserver() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.15 });
+    let selectedReportId = null;
+    function openReportModal(id) {
+      selectedReportId = id;
+      document.getElementById('reportModal').classList.add('active');
+    }
+    function closeReportModal() {
+      document.getElementById('reportModal').classList.remove('active');
+      selectedReportId = null;
+    }
 
-      document.querySelectorAll('.step-item').forEach(el => observer.observe(el));
+    document.getElementById('modalReportBtn').onclick = function() {
+      const reason = document.getElementById('reportReasonInput').value.trim();
+      if (!reason) return alert('يرجى كتابة سبب البلاغ');
+
+      const req = db.requests.find(r => r.id === selectedReportId);
+      if (req) {
+        req.status = 'reported';
+        req.reportReason = reason;
+        saveDB();
+        closeReportModal();
+        renderCharityDashboard();
+        renderAdminReports();
+        renderAdminTable();
+        alert('تم إرسال البلاغ بنجاح إلى قسم بلاغات الإدارة.');
+      }
+    };
+
+    let activeSurveyRequestId = null;
+    function openSurveyModal(id) {
+      activeSurveyRequestId = id;
+      document.getElementById('surveyModal').classList.add('active');
+    }
+    function closeSurveyModal() {
+      document.getElementById('surveyModal').classList.remove('active');
+      activeSurveyRequestId = null;
+    }
+
+    function handleSurveySubmit(e) {
+      e.preventDefault();
+      const surveyData = {
+        username: currentUser.username,
+        requestId: activeSurveyRequestId,
+        rating: document.getElementById('surveyRating',).value,
+        issue: document.getElementById('surveyIssue').value,
+        charityFeedback: document.getElementById('surveyCharity').value,
+        notes: document.getElementById('surveyNotes').value.trim()
+      };
+
+      db.surveys.push(surveyData);
+      saveDB();
+      closeSurveyModal();
+      renderUserTable();
+      alert('شكراً لك! تم إرسال تقييمك واستبيانك بنجاح لادارة المنصة.');
+    }
+
+    function openBadgeInfoModal() {
+      document.getElementById('badgeInfoModal').classList.add('active');
+    }
+    function closeBadgeInfoModal() {
+      document.getElementById('badgeInfoModal').classList.remove('active');
     }
 
     window.onload = function() {
       saveDB();
-      initScrollObserver();
       initDatePicker();
       updateNav();
 
