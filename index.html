@@ -252,7 +252,6 @@
       margin: 0 auto 32px auto;
     }
 
-    /* بطاقة الإحصائيات المميزة */
     .platform-stats-wrapper {
       background: linear-gradient(135deg, #064e3b, #047857);
       border-radius: var(--radius);
@@ -385,7 +384,6 @@
       margin-bottom: 16px;
     }
 
-    /* قسم كيف تعمل المنصة: العنوان ثابت والخطوات مخفية وتظهر تدريجياً بالتمرير */
     .steps-section {
       margin-top: 40px;
       background: rgba(255, 255, 255, 0.9);
@@ -401,7 +399,7 @@
       font-weight: 800;
       color: var(--text);
       margin-bottom: 40px;
-      opacity: 1; /* العنوان ثابت دائماً */
+      opacity: 1; 
     }
 
     .steps-container {
@@ -425,7 +423,6 @@
       z-index: 1;
     }
 
-    /* الخطوات مخفية مبدئياً وتظهر تدريجياً أثناء التمرير لأسفل */
     .step-item {
       display: flex;
       align-items: flex-start;
@@ -780,7 +777,6 @@
         </div>
       </div>
 
-      <!-- بطاقة إحصائيات الموقع الحقيقية -->
       <div class="platform-stats-wrapper">
         <div class="platform-stats-header">
           <h2><i class="fa-solid fa-chart-line"></i> أثرنا بالأرقام في منطقة حائل</h2>
@@ -804,7 +800,6 @@
 
     </div>
 
-    <!-- قسم كيف تعمل المنصة: العنوان ثابت والخطوات مخفية وتظهر تدريجياً بالتمرير -->
     <div class="steps-section">
       <h2 class="section-title">كيف تعمل المنصة؟</h2>
       <div class="steps-container">
@@ -1051,8 +1046,8 @@
     <div class="card">
       <h3 class="card-title"><i class="fa-solid fa-users-gear" style="color:var(--primary);"></i> إدارة المستخدمين</h3>
       <form id="adminUserForm" onsubmit="handleAdminAddUser(event)" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-        <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم الشخصي">
-        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="Username (إنجليزي)">
+        <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم">
+        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="اسم المستخدم">
         <input type="text" id="newUserPass" class="form-control" style="flex: 1; min-width: 130px;" required placeholder="كلمة المرور">
         <input type="text" id="newUserPhone" class="form-control" style="flex: 1; min-width: 130px;" placeholder="رقم الجوال">
         <select id="newUserRole" class="form-control" style="flex: 1; min-width: 120px;">
@@ -1094,22 +1089,18 @@
         </div>
       </div>
       <div class="legend">
-
-<div class="legend-item">
-    <div class="legend-color" style="background:var(--red)"></div>
-    عاجل جدًا (أقل من 4 ساعات)
-</div>
-
-<div class="legend-item">
-    <div class="legend-color" style="background:var(--green)"></div>
-    عاجل (من 4 إلى أقل من 12 ساعة)
-</div>
-
-<div class="legend-item">
-    <div class="legend-color" style="background:var(--blue)"></div>
-    وقت كافٍ (12 ساعة فأكثر)
-</div>
-
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--red)"></div>
+          عاجل جدًا (أقل من 4 ساعات)
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--green)"></div>
+          عاجل (من 4 إلى أقل من 12 ساعة)
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--blue)"></div>
+          وقت كافٍ (12 ساعة فأكثر)
+        </div>
       </div>
     </div>
 
@@ -1240,6 +1231,18 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-content" style="max-width: 380px; text-align: center;">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--text);">تواصل مع المتبرع</h3>
+      <p id="contactModalPhoneText" style="color:var(--text-muted); font-size:16px; font-weight:700; margin-bottom:24px; direction: ltr;"></p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <a id="contactCallBtn" href="#" class="btn btn-primary" style="justify-content: center; padding: 12px;"><i class="fa-solid fa-phone"></i> اتصال هاتفي مباشر</a>
+        <a id="contactWhatsappBtn" href="#" target="_blank" class="btn" style="justify-content: center; padding: 12px; background-color: #25d366; color: white;"><i class="fa-brands fa-whatsapp"></i> مراسلة عبر واتساب</a>
+        <button class="btn btn-secondary" onclick="closeContactModal()" style="padding: 10px;">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://npmcdn.com/flatpickr/dist/l10n/ar.js"></script>
@@ -1294,7 +1297,6 @@
       localStorage.setItem('nd_current_page', currentPage);
     }
 
-    // دالة احتساب وتشغيل العدادات الإحصائية
     function animateCounters() {
       const deliveredCount = db.requests.filter(r => r.status === 'delivered').length;
       const donorsCount = db.users.filter(u => u.role === 'user').length;
@@ -1326,7 +1328,6 @@
       }, stepTime);
     }
 
-    // تفعيل تأثير التمرير (Scroll Observer) لظهور خطوات "كيف تعمل المنصة؟" تدريجياً
     function initScrollObserver() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1755,7 +1756,7 @@
           <tr>
             <td><strong>#${r.id}</strong></td>
             <td>${donorDisplayName}</td>
-            <td>${r.phone}</td>
+            <td><a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a></td>
             <td>${r.title}</td>
             <td>${r.foodType}</td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-pin"></i> قوقل ماب</a></td>
@@ -2025,7 +2026,7 @@
             <td>${r.title}</td>
             <td>${r.foodType}</td>
             <td>${donorDisplayName}</td>
-            <td>${r.phone}</td>
+            <td><a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a></td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a></td>
             <td>
               ${deliverActionBtn}
@@ -2138,6 +2139,21 @@
     }
     function closeBadgeInfoModal() {
       document.getElementById('badgeInfoModal').classList.remove('active');
+    }
+
+    function openContactModal(phone) {
+      let formattedPhone = phone.trim();
+      if (formattedPhone.startsWith('0')) {
+        formattedPhone = '966' + formattedPhone.substring(1);
+      }
+      document.getElementById('contactModalPhoneText').innerText = phone;
+      document.getElementById('contactCallBtn').href = 'tel:' + phone;
+      document.getElementById('contactWhatsappBtn').href = 'https://wa.me/' + formattedPhone;
+      document.getElementById('contactModal').classList.add('active');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('active');
     }
 
     window.onload = function() {
