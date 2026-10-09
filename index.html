@@ -1297,14 +1297,31 @@
       surveys: JSON.parse(localStorage.getItem('nd_surveys')) || []
     };
 
-    let currentUser = JSON.parse(localStorage.getItem('nd_current_user')) || null;
-    let currentPage = localStorage.getItem('nd_current_page') || 'homePage';
+    let currentUser = JSON.parse(sessionStorage.getItem('nd_current_user')) || null;
+    let currentPage = sessionStorage.getItem('nd_current_page') || 'homePage';
     let previousPage = 'homePage';
     let map = null;
     let mapMarkers = [];
     let pickerMap = null;
     let pickerMarker = null;
     let isLocationLocked = false;
+
+    let idleTimer = null;
+    const IDLE_TIMEOUT_MS = 15 * 60 * 1000; 
+
+    function resetIdleTimer() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (currentUser) {
+        idleTimer = setTimeout(() => {
+          alert('تم تسجيل الخروج تلقائياً بسبب خمول الصفحة لفترة طويلة حفاظاً على الأمان.');
+          logout();
+        }, IDLE_TIMEOUT_MS);
+      }
+    }
+
+    ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
 
     function saveDB() {
       localStorage.setItem('nd_users', JSON.stringify(db.users));
@@ -1314,11 +1331,12 @@
 
     function saveSession() {
       if (currentUser) {
-        localStorage.setItem('nd_current_user', JSON.stringify(currentUser));
+        sessionStorage.setItem('nd_current_user', JSON.stringify(currentUser));
+        sessionStorage.setItem('nd_current_page', currentPage);
       } else {
-        localStorage.removeItem('nd_current_user');
+        sessionStorage.removeItem('nd_current_user');
+        sessionStorage.removeItem('nd_current_page');
       }
-      localStorage.setItem('nd_current_page', currentPage);
     }
 
     function animateCounters() {
@@ -1606,6 +1624,7 @@
       saveSession();
       updateNav();
       document.getElementById('loginForm').reset();
+      resetIdleTimer();
       redirectUser();
     }
 
@@ -1628,6 +1647,7 @@
       saveSession();
       updateNav();
       document.getElementById('registerForm').reset();
+      resetIdleTimer();
       redirectUser();
     }
 
@@ -1670,6 +1690,7 @@
     function logout() {
       currentUser = null;
       currentPage = 'homePage';
+      if (idleTimer) clearTimeout(idleTimer);
       saveSession();
       updateNav();
       showPage('homePage');
@@ -2279,6 +2300,7 @@
       updateNav();
 
       if (currentUser) {
+        resetIdleTimer();
         redirectUser();
       } else if (currentPage && currentPage !== 'homePage') {
         showPage(currentPage);
