@@ -771,48 +771,36 @@
       color: var(--primary);
     }
 
-    .password-strength-box {
-      margin-top: 10px;
-      font-size: 12.5px;
-    }
-
-    .strength-bar-container {
-      width: 100%;
-      height: 6px;
-      background: var(--border);
-      border-radius: 4px;
-      margin-top: 6px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .strength-bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease, background-color 0.3s ease;
-      border-radius: 4px;
-    }
-
     .password-hints {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       margin-top: 8px;
       line-height: 1.8;
       background: var(--bg);
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
     .password-hints ul {
-      margin-right: 18px;
-      margin-top: 4px;
+      list-style: none;
+      padding-right: 0;
+      margin-top: 6px;
     }
     .password-hints li {
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .password-hints li i {
+      font-size: 11px;
     }
     .requirement-met {
       color: var(--primary);
       font-weight: 700;
+    }
+    .requirement-unmet {
+      color: var(--text-muted);
     }
 
     .form-error-msg {
@@ -1001,31 +989,42 @@
 
     .donor-stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
       margin-bottom: 24px;
     }
 
     .donor-stat-card {
       background: linear-gradient(135deg, var(--surface), var(--primary-light));
-      border: 1.5px solid var(--border);
-      padding: 20px;
+      border: 2px solid var(--primary);
+      padding: 24px;
       border-radius: var(--radius);
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .donor-stat-card:hover {
+      transform: translateY(-4px);
     }
 
     .donor-stat-card h4 {
-      font-size: 26px;
+      font-size: 28px;
       color: var(--primary-dark);
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .donor-stat-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .success-fly-anim {
@@ -1257,7 +1256,7 @@
 
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-id-card"></i> الاسم</label>
+          <label><i class="fa-solid fa-id-card"></i> الاسم الشخصي (أكثر من 7 أحرف)</label>
           <input type="text" id="regFullName" class="form-control" required placeholder="ادخل اسمك الشخصي">
         </div>
         <div class="form-group">
@@ -1274,14 +1273,14 @@
             <input type="password" id="regPass" class="form-control" required placeholder="ادخل كلمة المرور" oninput="checkPasswordStrength(this.value); sanitizeInputDigits(this);">
             <i class="fa-solid fa-eye-slash password-toggle-icon" onclick="togglePasswordVisibility('regPass', this)"></i>
           </div>
-          <div class="password-strength-box">
-            <div class="strength-bar-container">
-              <div id="strengthBarFill" class="strength-bar-fill"></div>
-            </div>
-            <div id="strengthText" style="font-weight:700; margin-top:4px; font-size:11.5px; color:var(--text-muted);">قوة كلمة المرور: لم تبدأ</div>
-            <div class="password-hints">
-              🔐 <strong>متطلبات كلمة المرور:</strong> يجب أن تحتوي على 8 خانات على الأقل، حروف إنجليزية كبيرة وصغيرة، أرقام، ورمز خاص.
-            </div>
+          <div class="password-hints">
+            🔐 <strong>متطلبات كلمة المرور الشاملة:</strong>
+            <ul>
+              <li id="reqLength" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> 8 خانات على الأقل</li>
+              <li id="reqUpperLower" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> حروف إنجليزية كبيرة وصغيرة (A-Z, a-z)</li>
+              <li id="reqNumber" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> رقم واحد على الأقل (0-9)</li>
+              <li id="reqSymbol" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> رمز خاص واحد على الأقل (!@#$...)</li>
+            </ul>
           </div>
         </div>
         <div class="form-group">
@@ -1303,16 +1302,16 @@
         <h4 id="statTotalDonations">0</h4>
         <p><i class="fa-solid fa-gift" style="color:var(--primary);"></i> إجمالي تبرعاتك</p>
       </div>
-      <div class="donor-stat-card">
-        <h4 id="statImpactScore">مُبادر فخر</h4>
-        <p>
-          <i class="fa-solid fa-award" style="color:var(--accent);"></i> <span id="donorBadgeTitle">مبتدئ</span> 
+      <div class="donor-stat-card" style="background: linear-gradient(135deg, var(--surface), #fef3c7); border-color: var(--accent);">
+        <h4 id="statImpactScore" style="color: var(--accent);">مُبادر فخر</h4>
+        <p style="color: var(--text);">
+          <i class="fa-solid fa-award" style="color:var(--accent);"></i> <span id="donorBadgeTitle" style="font-weight: 850;">مبتدئ</span> 
           <i class="fa-solid fa-circle-info" style="cursor:pointer; color:var(--blue);" onclick="openBadgeInfoModal()" title="تفاصيل الألقاب"></i>
         </p>
       </div>
       <div class="donor-stat-card">
         <h4 id="statMealsSaved">0 وجبة</h4>
-        <p><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i>إجمالي النعم التي أسهمتَ في حفظها بعطائك 🤍</p>
+        <p><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i>إجمالي النعم المحفوظة بعطائك 🤍</p>
       </div>
     </div>
 
@@ -1401,16 +1400,16 @@
           <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;"><i class="fa-solid fa-paper-plane"></i> إرسال التذكرة للأدمن</button>
         </form>
 
-        <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكرك السابقة وردود الإدارة</h4>
+        <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكرك السابقة وسجل المحادثات والردود</h4>
         <div class="table-responsive">
           <table class="data-table">
             <thead>
               <tr>
                 <th>رقم التذكرة</th>
                 <th>النوع</th>
-                <th>الرسالة</th>
-                <th>حالة الرد</th>
-                <th>رد الإدارة</th>
+                <th>الرسالة الأصلية</th>
+                <th>حالة التذكرة</th>
+                <th>سجل الردود والمحادثة</th>
                 <th>الإجراء</th>
               </tr>
             </thead>
@@ -1466,7 +1465,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> الاستفسارات العامة</h3>
+      <h3 class="card-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> الاستفسارات العامة (زوار الصفحة الرئيسية)</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1474,7 +1473,8 @@
               <th>المرسل</th>
               <th>وسيلة التواصل</th>
               <th>الرسالة</th>
-              <th>طريقة التواصل للرد</th>
+              <th>حالة التواصل</th>
+              <th>طريقة التواصل والرد</th>
             </tr>
           </thead>
           <tbody id="adminPublicInquiriesTable">
@@ -1484,7 +1484,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين</h3>
+      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين (جمعيات ومتبرعين)</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1492,10 +1492,10 @@
               <th>رقم التذكرة</th>
               <th>المستخدم</th>
               <th>النوع</th>
-              <th>الرسالة</th>
-              <th>حالة الرد</th>
-              <th>رد الأدمن</th>
-              <th>إجراء الرد والإغلاق</th>
+              <th>الرسالة السابقة</th>
+              <th>الحالة</th>
+              <th>سجل الردود السابقة</th>
+              <th>إجراء الرد الجديد</th>
             </tr>
           </thead>
           <tbody id="adminUserTicketsTable">
@@ -1666,16 +1666,16 @@
         <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;"><i class="fa-solid fa-paper-plane"></i> إرسال التذكرة للأدمن</button>
       </form>
 
-      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكر الجمعية وردود الإدارة</h4>
+      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكر الجمعية وسجل المحادثات والردود</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
             <tr>
               <th>رقم التذكرة</th>
               <th>النوع</th>
-              <th>الرسالة</th>
-              <th>حالة الرد</th>
-              <th>رد الإدارة</th>
+              <th>الرسالة الأصلية</th>
+              <th>حالة التذكرة</th>
+              <th>سجل الردود والمحادثة</th>
               <th>الإجراء</th>
             </tr>
           </thead>
@@ -1692,7 +1692,7 @@
         <h3><i class="fa-solid fa-leaf"></i> نعمة مستدامة</h3>
         <p>منصة مجتمعية ذكية في منطقة حائل تهدف إلى حفظ النعمة، الحد من الهدر الغذائي، وتسهيل عملية إيصال الطعام الفائض للمحتاجين بالتعاون مع الجمعيات المعتمدة.</p>
       </div>
-      <div class="footer-col">
+      <div class="footer-col" id="footerQuickLinksCol">
         <h3>روابط سريعة</h3>
         <ul class="footer-links">
           <li><a href="javascript:void(0)" onclick="scrollToTop()"><i class="fa-solid fa-angle-left"></i> الأثر</a></li>
@@ -1873,11 +1873,11 @@
     <div class="modal-content">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-reply"></i> الرد على التذكرة وإغلاقها</h3>
       <div class="form-group">
-        <label>نص الرد:</label>
+        <label>نص الرد الجديد:</label>
         <textarea id="adminReplyText" class="form-control" rows="4" required placeholder="اكتب الرد الموجه للمستخدم..."></textarea>
       </div>
       <div class="modal-actions">
-        <button class="btn btn-primary" id="modalAdminReplyBtn">إرسال الرد وإغلاق التذكرة</button>
+        <button class="btn btn-primary" id="modalAdminReplyBtn">إرسال الرد وإغلاق الطلب</button>
         <button class="btn btn-secondary" onclick="closeAdminReplyModal()">إلغاء</button>
       </div>
     </div>
@@ -2210,14 +2210,12 @@
       document.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-invalid'));
       document.querySelectorAll('.form-error-msg').forEach(el => { el.style.display = 'none'; el.innerText = ''; });
 
-      const fillBar = document.getElementById('strengthBarFill');
-      const textBar = document.getElementById('strengthText');
-      if (fillBar) { fillBar.style.width = '0%'; fillBar.style.backgroundColor = 'transparent'; }
-      if (textBar) { textBar.innerText = 'قوة كلمة المرور: لم تبدأ'; textBar.style.color = 'var(--text-muted)'; }
-      
       ['reqLength', 'reqUpperLower', 'reqNumber', 'reqSymbol'].forEach(id => {
         const li = document.getElementById(id);
-        if (li) li.classList.remove('requirement-met');
+        if (li) {
+          li.className = 'requirement-unmet';
+          li.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> ' + li.innerText.replace(/^[✔✖]\s*/, '');
+        }
       });
     }
 
@@ -2236,52 +2234,35 @@
     }
 
     function checkPasswordStrength(password) {
-      const fillBar = document.getElementById('strengthBarFill');
-      const textBar = document.getElementById('strengthText');
-      if (!fillBar || !textBar) return 0;
-
-      if (!password || password.trim() === '') {
-        fillBar.style.width = '0%';
-        fillBar.style.backgroundColor = 'transparent';
-        textBar.innerText = 'قوة كلمة المرور: لم تبدأ';
-        textBar.style.color = 'var(--text-muted)';
-        ['reqLength', 'reqUpperLower', 'reqNumber', 'reqSymbol'].forEach(id => {
-          const li = document.getElementById(id);
-          if (li) li.classList.remove('requirement-met');
-        });
-        return 0;
-      }
-
+      if (!password) password = '';
       const hasLength = password.length >= 8;
       const hasUpperLower = /[A-Z]/.test(password) && /[a-z]/.test(password);
       const hasNumber = /[0-9]/.test(password);
       const hasSymbol = /[^A-Za-z0-9]/.test(password);
 
-      document.getElementById('reqLength').classList.toggle('requirement-met', hasLength);
-      document.getElementById('reqUpperLower').classList.toggle('requirement-met', hasUpperLower);
-      document.getElementById('reqNumber').classList.toggle('requirement-met', hasNumber);
-      document.getElementById('reqSymbol').classList.toggle('requirement-met', hasSymbol);
+      const reqLengthLi = document.getElementById('reqLength');
+      const reqUpperLowerLi = document.getElementById('reqUpperLower');
+      const reqNumberLi = document.getElementById('reqNumber');
+      const reqSymbolLi = document.getElementById('reqSymbol');
 
-      let metCount = [hasLength, hasUpperLower, hasNumber, hasSymbol].filter(Boolean).length;
-
-      if (metCount <= 1) {
-        fillBar.style.width = '25%';
-        fillBar.style.backgroundColor = '#ef4444';
-        textBar.innerText = 'قوة كلمة المرور: ضعيفة جداً';
-        textBar.style.color = '#ef4444';
-      } else if (metCount <= 3) {
-        fillBar.style.width = '65%';
-        fillBar.style.backgroundColor = '#f59e0b';
-        textBar.innerText = 'قوة كلمة المرور: متوسطة';
-        textBar.style.color = '#f59e0b';
-      } else {
-        fillBar.style.width = '100%';
-        fillBar.style.backgroundColor = '#10b981';
-        textBar.innerText = 'قوة كلمة المرور: قوية وممتازة متوافقة مع الشروط تماماً!';
-        textBar.style.color = '#10b981';
+      if (reqLengthLi) {
+        reqLengthLi.className = hasLength ? 'requirement-met' : 'requirement-unmet';
+        reqLengthLi.innerHTML = `<i class="fa-solid ${hasLength ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> 8 خانات على الأقل`;
+      }
+      if (reqUpperLowerLi) {
+        reqUpperLowerLi.className = hasUpperLower ? 'requirement-met' : 'requirement-unmet';
+        reqUpperLowerLi.innerHTML = `<i class="fa-solid ${hasUpperLower ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> حروف إنجليزية كبيرة وصغيرة (A-Z, a-z)`;
+      }
+      if (reqNumberLi) {
+        reqNumberLi.className = hasNumber ? 'requirement-met' : 'requirement-unmet';
+        reqNumberLi.innerHTML = `<i class="fa-solid ${hasNumber ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> رقم واحد على الأقل (0-9)`;
+      }
+      if (reqSymbolLi) {
+        reqSymbolLi.className = hasSymbol ? 'requirement-met' : 'requirement-unmet';
+        reqSymbolLi.innerHTML = `<i class="fa-solid ${hasSymbol ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> رمز خاص واحد على الأقل (!@#$...)`;
       }
 
-      return metCount;
+      return [hasLength, hasUpperLower, hasNumber, hasSymbol].filter(Boolean).length;
     }
 
     function containsArabic(text) {
@@ -2303,6 +2284,7 @@
 
       const backBtn = document.getElementById('backBtn');
       const loginNavBtn = document.getElementById('loginNavBtn');
+      const quickLinksCol = document.getElementById('footerQuickLinksCol');
 
       if (pageId === 'authPage' || pageId === 'aboutPlatformPage') {
         if (backBtn) backBtn.style.display = 'inline-flex';
@@ -2310,6 +2292,12 @@
       } else {
         if (backBtn) backBtn.style.display = 'none';
         if (loginNavBtn && !currentUser) loginNavBtn.style.display = 'inline-flex';
+      }
+
+      if (currentUser) {
+        if (quickLinksCol) quickLinksCol.style.display = 'none';
+      } else {
+        if (quickLinksCol) quickLinksCol.style.display = 'block';
       }
 
       if (pageId === 'homePage') {
@@ -2450,7 +2438,11 @@
       let hasError = false;
       let errorText = '';
 
-      if (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone)) {
+      if (fullName.length <= 7) {
+        fullNameInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: الاسم قصير جداً، يجب أن يكون أكثر من 7 أحرف.';
+      } else if (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone)) {
         phoneInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام صحيحة.';
@@ -2466,7 +2458,7 @@
       } else if (strengthCount < 4) {
         p1Input.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: كلمة المرور يجب أن تستوفي كافة شروط الأمان لتصبح قوية.';
+        errorText = 'خطأ: كلمة المرور يجب أن تستوفي كافة الشروط المذكورة.';
       } else if (p1 !== p2) {
         p1Input.classList.add('is-invalid');
         p2Input.classList.add('is-invalid');
@@ -2518,8 +2510,10 @@
 
     function updateNav() {
       const container = document.getElementById('navButtons');
+      const quickLinksCol = document.getElementById('footerQuickLinksCol');
       if (!container) return;
       if (currentUser) {
+        if (quickLinksCol) quickLinksCol.style.display = 'none';
         container.innerHTML = `
           <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
           <div class="user-info-badge">
@@ -2529,6 +2523,7 @@
           <button class="btn btn-outline" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
         `;
       } else {
+        if (quickLinksCol) quickLinksCol.style.display = 'block';
         container.innerHTML = `
           <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
           <button class="btn btn-outline" id="backBtn" style="display:none;" onclick="goBack()"><i class="fa-solid fa-arrow-right"></i> عودة</button>
@@ -2581,7 +2576,8 @@
         id: db.publicInquiries.length > 0 ? Math.max(...db.publicInquiries.map(i => i.id)) + 1 : 1,
         name: name,
         contact: contact,
-        message: msg
+        message: msg,
+        replied: false
       };
 
       db.publicInquiries.push(newInquiry);
@@ -2598,13 +2594,22 @@
       }
     }
 
+    function toggleInquiryBookmark(id) {
+      const item = db.publicInquiries.find(i => i.id === id);
+      if (item) {
+        item.replied = !item.replied;
+        saveDB();
+        renderAdminPublicInquiries();
+      }
+    }
+
     function renderAdminPublicInquiries() {
       const tbody = document.getElementById('adminPublicInquiriesTable');
       if (!tbody) return;
       tbody.innerHTML = '';
 
       if (db.publicInquiries.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد استفسارات عامة للزوار حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد استفسارات عامة للزوار حالياً</td></tr>';
         return;
       }
 
@@ -2622,11 +2627,16 @@
           `;
         }
 
+        let bookmarkBadge = item.replied 
+          ? `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px; background:#10b981;" onclick="toggleInquiryBookmark(${item.id})"><i class="fa-solid fa-bookmark"></i> تم التواصل (إلغاء)</button>`
+          : `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="toggleInquiryBookmark(${item.id})"><i class="fa-regular fa-bookmark"></i> وضع علامة مرجعية (تم الرد)</button>`;
+
         tbody.innerHTML += `
-          <tr>
+          <tr style="${item.replied ? 'opacity: 0.65;' : ''}">
             <td><strong>${item.name}</strong></td>
             <td><span style="direction:ltr; display:inline-block;">${item.contact}</span></td>
             <td>${item.message}</td>
+            <td>${bookmarkBadge}</td>
             <td>${contactAction}</td>
           </tr>
         `;
@@ -2645,7 +2655,9 @@
         contact: currentUser.phone || 'مسجل دخول',
         type: typeEl.value,
         message: msgEl.value.trim(),
-        reply: '',
+        history: [
+          { sender: 'user', text: msgEl.value.trim(), time: new Date().toLocaleString('ar-SA') }
+        ],
         status: 'لم يتم الرد'
       };
 
@@ -2677,6 +2689,17 @@
           statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
         }
 
+        let historyHtml = '';
+        if (t.history && t.history.length > 0) {
+          t.history.forEach(h => {
+            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
+            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
+            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
+          });
+        } else {
+          historyHtml = t.message;
+        }
+
         let actionCell = '-';
         if (t.status === 'تم الرد') {
           actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
@@ -2688,7 +2711,7 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || 'بانتظار الرد...'}</td>
+            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
             <td>${actionCell}</td>
           </tr>
         `;
@@ -2712,6 +2735,17 @@
           statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
         }
 
+        let historyHtml = '';
+        if (t.history && t.history.length > 0) {
+          t.history.forEach(h => {
+            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
+            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
+            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
+          });
+        } else {
+          historyHtml = t.message;
+        }
+
         let actionCell = '-';
         if (t.status === 'تم الرد') {
           actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
@@ -2723,7 +2757,7 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || 'بانتظار الرد...'}</td>
+            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
             <td>${actionCell}</td>
           </tr>
         `;
@@ -2734,7 +2768,8 @@
       const ticket = db.tickets.find(t => t.id === id);
       if (ticket) {
         ticket.status = 'أُعيد فتحه';
-        ticket.reply = '';
+        if (!ticket.history) ticket.history = [];
+        ticket.history.push({ sender: 'user', text: 'تم إعادة فتح التذكرة لعدم حل المشكلة.', time: new Date().toLocaleString('ar-SA') });
         saveDB();
         if (currentUser.role === 'charity') renderCharityTickets();
         else renderUserTickets();
@@ -2758,6 +2793,22 @@
           statusBadge = '<span class="badge badge-reported">أُعيد فتحه من المستخدم</span>';
         }
 
+        let historyHtml = '';
+        if (t.history && t.history.length > 0) {
+          t.history.forEach(h => {
+            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
+            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
+            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
+          });
+        } else {
+          historyHtml = t.message;
+        }
+
+        let replyBtnCell = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-reply"></i> رد وإغلاق</button>`;
+        if (t.status === 'تم الرد') {
+          replyBtnCell = `<button class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-pen"></i> تعديل الرد</button>`;
+        }
+
         tbody.innerHTML += `
           <tr>
             <td><strong>#${t.id}</strong></td>
@@ -2765,10 +2816,8 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || '-'}</td>
-            <td>
-              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-reply"></i> الرد وإغلاق</button>
-            </td>
+            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
+            <td>${replyBtnCell}</td>
           </tr>
         `;
       });
@@ -2798,6 +2847,8 @@
 
         const ticket = db.tickets.find(t => t.id === activeReplyTicketId);
         if (ticket) {
+          if (!ticket.history) ticket.history = [];
+          ticket.history.push({ sender: 'admin', text: replyText, time: new Date().toLocaleString('ar-SA') });
           ticket.reply = replyText;
           ticket.status = 'تم الرد';
           saveDB();
@@ -3142,7 +3193,11 @@
       let hasError = false;
       let errorText = '';
 
-      if (phone && (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone))) {
+      if (fullName.length <= 7) {
+        fullNameInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: الاسم قصير جداً، يجب أن يكون أكثر من 7 أحرف.';
+      } else if (phone && (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone))) {
         phoneInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام.';
