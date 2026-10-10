@@ -52,7 +52,6 @@
       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
     }
 
-    /* منع خلفيات الإكمال التلقائي البيضاء بالدارك مود */
     [data-theme="dark"] input:-webkit-autofill,
     [data-theme="dark"] input:-webkit-autofill:hover, 
     [data-theme="dark"] input:-webkit-autofill:focus, 
@@ -875,6 +874,7 @@
     .badge-pending { background-color: #fef3c7; color: #d97706; }
     .badge-approved { background-color: var(--green-light); color: var(--primary-dark); }
     .badge-assigned { background-color: var(--blue-light); color: var(--blue); }
+    .badge-received { background-color: #e0f2fe; color: #0284c7; }
     .badge-rejected { background-color: #fee2e2; color: #dc2626; }
     .badge-reported { background-color: #fee2e2; color: #dc2626; }
     .badge-resolved { background-color: #e0f2fe; color: #0284c7; }
@@ -1111,15 +1111,15 @@
         <div class="step-item step-reveal-anim">
           <div class="step-number">3</div>
           <div class="step-content">
-            <h4>إرسال الفريق المتخصص والفرز</h4>
-            <p>ترسل الجمعية الخيرية فريقها المتخصص للموقع لاستلام وجلب الطعام الفائض وفرزه للتحقق من جودته.</p>
+            <h4>إرسال الفريق المتخصص والفرز والتوثيق بالصور</h4>
+            <p>ترسل الجمعية الخيرية فريقها المتخصص لاستلام الطعام الفائض، وإرفاق صور لحالة الطعام لحفظ الحقوق وزيادة ثقة المتبرع.</p>
           </div>
         </div>
         <div class="step-item step-reveal-anim">
           <div class="step-number">4</div>
           <div class="step-content">
-            <h4>التوزيع والتوصيل للمحتاجين</h4>
-            <p>يتم إيصال الطعام الصالح والمغلف بشكل آمن وسريع للمستحقين والأسر المتعففة في منطقة حائل.</p>
+            <h4>التوزيع والتوصيل للمحتاجين مع التوثيق النهائي</h4>
+            <p>يتم إيصال الطعام بشكل آمن للمستحقين مع إرفاق صورة توثيقية نهائية لحالة حفظ النعمة ومتاحة للإدارة.</p>
           </div>
         </div>
       </div>
@@ -1142,36 +1142,12 @@
       <div style="line-height: 2.3; color: var(--text);">
         <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-bullseye" style="color:var(--accent);"></i> رسالة ورؤية المنصة</h3>
         <p style="margin-bottom: 22px; color: var(--text-muted); font-size: 15px;">
-          تأسست منصة <strong>«نعمة مستدامة»</strong> خصيصاً لخدمة أهالي منطقة حائل، انطلاقاً من الواجب الديني والوطني والإنساني في حفظ النعم والحد من الهدر الغذائي. تعمل المنصة بوساطة ذكية وآمنة لربط المتبرعين (من أفراد ومطاعم وأصحاب مناسبات كبرى) بالجمعيات الخيرية المعتمدة رسمياً لتوصيل الفائض للمستحقين بسرعة واحترافية.
+          تأسست منصة <strong>«نعمة مستدامة»</strong> خصيصاً لخدمة أهالي منطقة حائل، انطلاقاً من الواجب الديني والوطني والإنساني في حفظ النعم والحد من الهدر الغذائي.
         </p>
-
-        <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-cogs" style="color:var(--primary);"></i> دورات العمل والأقسام الرئيسية للمنصة</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 25px;">
-          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-gift"></i> بوابة المتبرعين والأفراد</h4>
-            <p style="font-size: 13.5px; color: var(--text-muted);">تمكنك من تسجيل حسابك الشخصي بكل سهولة، تقديم طلبات التبرع بالوجبات أو الولائم، تحديد وقت الصلاحية بدقة، وتتبع حالة الطلب من وقت تقديمه وحتى وصوله للمستفيدين مع نظام ألقاب تحفيزي شيق.</p>
-          </div>
-          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-house-chimney-heart"></i> بوابة الجمعيات الخيرية الشريكة</h4>
-            <p style="font-size: 13.5px; color: var(--text-muted);">تتيح للجمعيات تصفح خريطة حائل التفاعلية للطلبات المتاحة، إسناد الطلبات لفرقها الميدانية، التواصل المباشر مع المتبرعين، وتوثيق استلام وتوزيع الطعام بنجاح.</p>
-          </div>
-          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
-            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-shield-halved"></i> الإدارة والرقابة الميدانية</h4>
-            <p style="font-size: 13.5px; color: var(--text-muted);">قسم خاص لتدقيق ومراجعة الطلبات الواردة ومعالجة أي بلاغات أو استبيانات لضمان أعلى معايير الجودة المعتمدة في حفظ النعم.</p>
-          </div>
-        </div>
-
-        <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> لماذا تختار منصة نعمة مستدامة؟</h3>
-        <ul style="margin-right: 20px; margin-bottom: 25px; color: var(--text-muted); font-size: 15px;">
-          <li>سرعة فائقة في الاستجابة وربط الطلب بأقرب جمعية خيرية في منطقة حائل.</li>
-          <li>سهولة تامة في تحديد الموقع الجغرافي عبر خرائط تفاعلية متطورة.</li>
-          <li>حماية كاملة للبيانات والخصوصية لجميع المستخدمين والداعمين.</li>
-          <li>تحقيق التكامل مع رؤية المملكة 2030 في التنمية المستدامة والتكافل الاجتماعي.</li>
-        </ul>
 
         <div style="text-align: center; margin-top: 35px; background: var(--primary-light); padding: 24px; border-radius: var(--radius);">
           <h4 style="color: var(--primary-dark); font-size: 18px; margin-bottom: 10px; font-weight: 800;">هل لديك طعام فائض أو ترغب بالمساهمة في حفظ النعمة؟</h4>
-          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">انضم إلينا اليوم وكن جزءاً من قصة عطاء واستدامة تترك أثراً مباركاً في حائل.</p>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">انضم إلينا اليوم وكن جزءاً من قصة عطاء واستدامة في حائل.</p>
           <button class="btn btn-primary" style="padding: 12px 32px; font-size: 16px;" onclick="showPage('authPage'); switchAuthMode('register');">
             <i class="fa-solid fa-hand-holding-heart"></i> انضم كمتبرع جديد الآن
           </button>
@@ -1228,13 +1204,7 @@
             </div>
             <div id="strengthText" style="font-weight:700; margin-top:4px; font-size:11.5px; color:var(--text-muted);">قوة كلمة المرور: لم تبدأ</div>
             <div class="password-hints">
-              🔐 <strong>متطلبات كلمة المرور:</strong> لتعزيز أمان حسابك، يجب أن تحتوي كلمة المرور على الشروط التالية:
-              <ul>
-                <li id="reqLength">8 خانات على الأقل</li>
-                <li id="reqUpperLower">حروف إنجليزية كبيرة وصغيرة (A–Z, a–z)</li>
-                <li id="reqNumber">أرقام (0–9)</li>
-                <li id="reqSymbol">رمز خاص واحد على الأقل (! @ # $ % ^ & * _ - + = ?)</li>
-              </ul>
+              🔐 <strong>متطلبات كلمة المرور:</strong> يجب أن تحتوي على 8 خانات على الأقل، حروف إنجليزية كبيرة وصغيرة، أرقام، ورمز خاص.
             </div>
           </div>
         </div>
@@ -1266,7 +1236,7 @@
       </div>
       <div class="donor-stat-card">
         <h4 id="statMealsSaved">0 وجبة</h4>
-        <p><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i>إجمالي النعم التي أسهمتَ في حفظها بعطائك، جعلها الله في ميزان حسناتك، وبارك لك في رزقك وأهلك، وجزاك عن كل نعمةٍ حفظتها خير الجزاء. 🤍</p>
+        <p><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i>إجمالي النعم التي أسهمتَ في حفظها بعطائك 🤍</p>
       </div>
     </div>
 
@@ -1317,12 +1287,9 @@
               </button>
             </div>
             
-           <small style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px; line-height: 1.8;">
-  📍 <strong>حدد موقعك على الخريطة</strong><br>
-  • <strong>يدويًا:</strong> انقر على المكان المطلوب أو حرّك الدبوس إلى موقعك.<br>
-  • <strong>تلقائيًا:</strong> اضغط على «موقعي الحالي» لتحديد موقعك مباشرة.<br>
-  تأكد من صحة الموقع، ثم اضغط على <strong>«زر تأكيد باللون الاخضر»</strong> للمتابعة.
-</small>
+            <small style="color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px; line-height: 1.8;">
+              📍 <strong>حدد موقعك على الخريطة</strong> أو اضغط على موقعي الحالي ثم اضغط على زر <strong>تأكيد</strong>.
+            </small>
 
             <div style="position: relative;">
               <div id="pickerMap"></div>
@@ -1360,7 +1327,7 @@
 
   <section id="adminDashboard" class="page-section">
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-user-shield" style="color:var(--primary);"></i>  الطلبات الواردة</h3>
+      <h3 class="card-title"><i class="fa-solid fa-user-shield" style="color:var(--primary);"></i> الطلبات الواردة</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1371,7 +1338,7 @@
               <th>المناسبة</th>
               <th>نوع الطعام</th>
               <th>الموقع</th>
-              <th>الحالة</th>
+              <th>الحالة وسجل الصور</th>
               <th>الإجراء</th>
             </tr>
           </thead>
@@ -1382,7 +1349,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-trash-can" style="color:var(--red);"></i>  الطلبات المحذوفة</h3>
+      <h3 class="card-title"><i class="fa-solid fa-trash-can" style="color:var(--red);"></i> الطلبات المحذوفة</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1512,7 +1479,7 @@
               <th>اسم المتبرع</th>
               <th>رقم الهاتف</th>
               <th>الموقع</th>
-              <th>الإجراءات</th>
+              <th>الإجراءات والتوثيق</th>
             </tr>
           </thead>
           <tbody id="charityAssignedTable">
@@ -1539,7 +1506,7 @@
       <div class="footer-col">
         <h3>نطاق العمل والدعم</h3>
         <p><i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> المملكة العربية السعودية - منطقة حائل</p>
-        <p><i class="fa-solid fa-phone" style="color:var(--accent);"></i> دعم المنصة: 0538566757</p>
+        <p><i class="fa-solid fa-phone" style="color:var(--accent);"></i> 0538566757</p>
         <p><i class="fa-solid fa-envelope" style="color:var(--accent);"></i> info@nama-hail.sa</p>
       </div>
     </div>
@@ -1601,6 +1568,33 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="photoModal">
+    <div class="modal-content" style="max-width: 440px;">
+      <h3 id="photoModalTitle" style="margin-bottom:12px; font-size:20px; font-weight:800; color:var(--primary);">إرفاق صورة توثيقية لحالة الطعام</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">يرجى إرفاق صورة واضحة لحالة الطعام فقط (بدون إظهار أشخاص) لحفظ حقوق المتبرع.</p>
+      <div class="form-group">
+        <label><i class="fa-solid fa-camera"></i> اختر صورة توثيقية:</label>
+        <input type="file" id="proofImageInput" class="form-control" accept="image/*" required style="padding: 10px;">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalPhotoConfirmBtn">تأكيد وإرسال</button>
+        <button class="btn btn-secondary" onclick="closePhotoModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adminViewPhotosModal">
+    <div class="modal-content" style="max-width: 500px; text-align: center;">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-images"></i> سجل صور توثيق الطلب</h3>
+      <div id="adminPhotosContainer" style="display: flex; flex-direction: column; gap: 15px; max-height: 350px; overflow-y: auto; text-align: right;">
+        <!-- يتم تعبئتها ديناميكياً -->
+      </div>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-secondary" onclick="closeAdminViewPhotosModal()" style="padding: 8px 24px;">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="surveyModal">
     <div class="modal-content" style="max-width: 500px;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-star"></i> تقييم خدمة إيصال النعمة</h3>
@@ -1652,14 +1646,7 @@
     <div class="modal-content" style="max-width: 480px;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات ألقاب العطاء المجتمعي</h3>
       <p style="color:var(--text-muted); font-size:14px; line-height: 1.8; margin-bottom: 20px;">
-        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة:
-        <br><br>
-        1️⃣ <strong>مبتدئ:</strong> من 0 إلى 4 تبرعات.<br>
-        2️⃣ <strong>مُبادر فخر:</strong> 5 تبرعات فأكثر.<br>
-        3️⃣ <strong>سفير العطاء:</strong> 20 تبرعاً فأكثر.<br>
-        4️⃣ <strong>صانع الأثر:</strong> 50 تبرعاً فأكثر.<br>
-        5️⃣ <strong>بطل الاستدامة:</strong> 100 تبرع فأكثر.<br>
-        6️⃣ <strong>أسطورة الكرم:</strong> 200 تبرع فأكثر.
+        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة.
       </p>
       <div style="text-align: center;">
         <button class="btn btn-primary" onclick="closeBadgeInfoModal()">حسناً، فهمت</button>
@@ -1705,7 +1692,9 @@
           assignedTo: 'charity1',
           rejectReason: '',
           reportReason: '',
-          deleteReason: ''
+          deleteReason: '',
+          receivedPhoto: 'https://via.placeholder.com/250x150?text=Food_Received_Sample',
+          deliveredPhoto: 'https://via.placeholder.com/250x150?text=Food_Delivered_Sample'
         }
       ],
       surveys: JSON.parse(localStorage.getItem('nd_surveys')) || []
@@ -1718,15 +1707,15 @@
     let pickerMap = null;
     let pickerMarker = null;
     let isLocationLocked = false;
-    let currentTheme = localStorage.getItem('nd_theme') || 'light';
-
+    
+    // الوضع الافتراضي عند فتح الموقع دائماً هو Light Mode (لا نحفظ الـ theme بالـ localStorage لكي يعود طبيعياً عند الإغلاق والرجوع)
+    let currentTheme = 'light';
     document.body.setAttribute('data-theme', currentTheme);
     updateThemeToggleIcon();
 
     function toggleTheme() {
       currentTheme = currentTheme === 'light' ? 'dark' : 'light';
       document.body.setAttribute('data-theme', currentTheme);
-      localStorage.setItem('nd_theme', currentTheme);
       updateThemeToggleIcon();
     }
 
@@ -1896,7 +1885,7 @@
       const lng = parseFloat(parts[1]);
 
       if (!isInHailRegion(lat, lng)) {
-        alert('عذراً، الموقع المحدد خارج نطاق العمل لمنطقة حائل حالياً ولكن مستقبلا سوف يشمل منطقتك!');
+        alert('عذراً، الموقع المحدد خارج نطاق العمل لمنطقة حائل حالياً!');
         return;
       }
 
@@ -2079,11 +2068,6 @@
 
     function showPage(pageId) {
       if (currentPage !== pageId) {
-        if (currentPage === 'homePage') {
-          previousPage = 'homePage';
-        } else if (pageId === 'homePage') {
-          previousPage = 'homePage';
-        }
         currentPage = pageId;
       }
 
@@ -2242,22 +2226,16 @@
       if (containsArabic(u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية وبدون أحرف أو أرقام عربية.';
+        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية.';
       } else if (containsArabic(p1) || containsArabic(p2)) {
         p1Input.classList.add('is-invalid');
         p2Input.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: كلمة المرور يجب أن تكون باللغة الإنجليزية والرموز الإنجليزية المعتمدة.';
-      } else if (containsArabic(phone)) {
-        phoneInput.classList.add('is-invalid');
-        hasError = true;
-        errorText = 'خطأ: رقم الجوال يجب أن يتكون من أرقام إنجليزية صحيحة.';
+        errorText = 'خطأ: كلمة المرور يجب أن تكون باللغة الإنجليزية.';
       } else if (strengthCount < 4) {
         p1Input.classList.add('is-invalid');
         hasError = true;
-        errorText = strengthCount <= 1 
-          ? 'خطأ: رفض إنشاء الحساب نظراً لأن مستوى كلمة المرور (ضعيف جداً) ولم يستوفي كافة الشروط المطلوبة.' 
-          : 'خطأ: رفض إنشاء الحساب نظراً لأن مستوى كلمة المرور (متوسط) ويجب استيفاء جميع شروط الأمان لتصبح قوية.';
+        errorText = 'خطأ: كلمة المرور يجب أن تستوفي كافة شروط الأمان لتصبح قوية.';
       } else if (p1 !== p2) {
         p1Input.classList.add('is-invalid');
         p2Input.classList.add('is-invalid');
@@ -2266,11 +2244,11 @@
       } else if (db.users.some(x => x.username === u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: اسم المستخدم (Username) مُستخدم مسبقاً.';
+        errorText = 'خطأ: اسم المستخدم مُستخدم مسبقاً.';
       } else if (db.users.some(x => x.phone === phone)) {
         phoneInput.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: رقم الجوال هذا مُستخدم مسبقاً في حساب آخر.';
+        errorText = 'خطأ: رقم الجوال هذا مُستخدم مسبقاً.';
       }
 
       if (hasError) {
@@ -2367,7 +2345,7 @@
       const lng = parseFloat(parts[1]);
 
       if (!isInHailRegion(lat, lng)) {
-        alert('الموقع خارج نطاق العمل حالياً ولكن مستقبلا سوف يشمل منطقتك.');
+        alert('الموقع خارج نطاق العمل حالياً.');
         return;
       }
 
@@ -2391,7 +2369,9 @@
         assignedTo: null,
         rejectReason: '',
         reportReason: '',
-        deleteReason: ''
+        deleteReason: '',
+        receivedPhoto: '',
+        deliveredPhoto: ''
       };
 
       db.requests.push(newReq);
@@ -2441,20 +2421,20 @@
           statusBadge = `<span class="badge badge-deleted"><i class="fa-solid fa-trash"></i> محذوف (السبب: ${r.deleteReason || 'من الإدارة'})</span>`;
         } else if (r.status === 'approved') {
           if (r.assignedTo) {
-            const charityUser = db.users.find(x => x.username === r.assignedTo);
-            const charityDisplayName = charityUser ? (charityUser.name || charityUser.fullName || charityUser.username) : r.assignedTo;
-            statusBadge = `<span class="badge badge-assigned"><i class="fa-solid fa-check-double"></i> اسُند إلى (${charityDisplayName})</span>`;
+            statusBadge = '<span class="badge badge-assigned"><i class="fa-solid fa-check-double"></i> اسُند إلى جمعية (جارٍ التجهيز)</span>';
           } else {
             statusBadge = '<span class="badge badge-approved"><i class="fa-solid fa-check"></i> مقبول - بانتظار جمعية</span>';
           }
+        } else if (r.status === 'received') {
+          statusBadge = '<span class="badge badge-received"><i class="fa-solid fa-box"></i> تم استلام الطعام (موثق بالصور)</span>';
         } else if (r.status === 'rejected') {
           statusBadge = '<span class="badge badge-rejected"><i class="fa-solid fa-xmark"></i> مرفوض</span>';
         } else if (r.status === 'reported') {
-          statusBadge = '<span class="badge badge-reported"><i class="fa-solid fa-triangle-exclamation"></i>يوجد خطأ بالطلب وسوف يتم التواصل معك من قبل الدعم.</span>';
+          statusBadge = '<span class="badge badge-reported"><i class="fa-solid fa-triangle-exclamation"></i>يوجد خطأ بالطلب</span>';
         } else if (r.status === 'resolved') {
-          statusBadge = '<span class="badge badge-resolved"><i class="fa-solid fa-circle-check"></i> تم معالجة الطلب (أُصلح)</span>';
+          statusBadge = '<span class="badge badge-resolved"><i class="fa-solid fa-circle-check"></i> تم معالجة الطلب</span>';
         } else if (r.status === 'delivered') {
-          statusBadge = '<span class="badge badge-delivered"><i class="fa-solid fa-hand-holding-heart"></i> تم التوصيل للمحتاجين ❤️</span>';
+          statusBadge = '<span class="badge badge-delivered"><i class="fa-solid fa-hand-holding-heart"></i> تم التوصيل وحفظ النعمة ❤️</span>';
           const hasSurvey = db.surveys.some(s => s.username === currentUser.username && s.requestId === r.id);
           if (!hasSurvey) {
             actionCell = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openSurveyModal(${r.id})"><i class="fa-solid fa-star"></i> تقييم الخدمة</button>`;
@@ -2492,14 +2472,20 @@
         let statusArabic = '';
         let badgeClass = '';
         if (r.status === 'pending') { statusArabic = 'تحت المراجعة'; badgeClass = 'badge-pending'; }
-        else if (r.status === 'approved') { statusArabic = r.assignedTo ? 'تم الإسناد' : 'مقبول (جديد)'; badgeClass = r.assignedTo ? 'badge-assigned' : 'badge-approved'; }
+        else if (r.status === 'approved') { statusArabic = r.assignedTo ? 'تم الإسناد' : 'مقبول'; badgeClass = r.assignedTo ? 'badge-assigned' : 'badge-approved'; }
+        else if (r.status === 'received') { statusArabic = 'تم الاستلام (موثق)'; badgeClass = 'badge-received'; }
         else if (r.status === 'rejected') { statusArabic = 'مرفوض'; badgeClass = 'badge-rejected'; }
-        else if (r.status === 'resolved') { statusArabic = 'تم معالجة الطلب (أُصلح)'; badgeClass = 'badge-resolved'; }
+        else if (r.status === 'resolved') { statusArabic = 'أُصلح'; badgeClass = 'badge-resolved'; }
         else if (r.status === 'delivered') { statusArabic = 'تم التوصيل'; badgeClass = 'badge-delivered'; }
 
         const donorUser = db.users.find(x => x.username === r.username);
         const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
         const coords = r.mapLink.split(',');
+
+        let photoButtonCell = '<span style="color:var(--text-muted); font-size:12px;">لا توجد صور</span>';
+        if (r.receivedPhoto || r.deliveredPhoto) {
+          photoButtonCell = `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openAdminViewPhotosModal(${r.id})"><i class="fa-solid fa-eye"></i> عرض صور التوثيق</button>`;
+        }
 
         tbody.innerHTML += `
           <tr>
@@ -2509,7 +2495,10 @@
             <td>${r.title}</td>
             <td>${r.foodType}</td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-pin"></i> قوقل ماب</a></td>
-            <td><span class="badge ${badgeClass}">${statusArabic}</span></td>
+            <td>
+              <span class="badge ${badgeClass}" style="margin-bottom:4px; display:inline-block;">${statusArabic}</span><br>
+              ${photoButtonCell}
+            </td>
             <td>
               ${r.status === 'pending' ? `
                 <button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="approveRequest(${r.id})">قبول</button>
@@ -2574,7 +2563,7 @@
           closeAdminDeleteModal();
           renderAdminTable();
           renderAdminDeletedTable();
-          alert('تم حذف الطلب ونقله إلى قسم الطلبات المحذوفة بنجاح.');
+          alert('تم حذف الطلب ونقله للأرشيف بنجاح.');
         }
       };
     }
@@ -2673,23 +2662,15 @@
       if (containsArabic(u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
-        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية حصراً.';
+        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية.';
       } else if (containsArabic(p)) {
         pInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: كلمة المرور يجب أن تكون باللغة الإنجليزية.';
-      } else if (phone && containsArabic(phone)) {
-        phoneInput.classList.add('is-invalid');
-        hasError = true;
-        errorText = 'خطأ: رقم الجوال يجب أن يكون أرقاماً إنجليزية صحيحة.';
       } else if (db.users.some(x => x.username === u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: اسم المستخدم موجود مسبقاً.';
-      } else if (phone && db.users.some(x => x.phone === phone)) {
-        phoneInput.classList.add('is-invalid');
-        hasError = true;
-        errorText = 'خطأ: رقم الجوال مستخدم لحساب آخر.';
       }
 
       if (hasError) {
@@ -2711,7 +2692,7 @@
       user.banned = !user.banned;
       saveDB();
       renderAdminUsers();
-      alert(`تم ${user.banned ? 'حظر المستخدم نهائياً' : 'إلغاء الحظر عن المستخدم'} بنجاح.`);
+      alert(`تم ${user.banned ? 'حظر المستخدم نهائياً' : 'إلغاء الحظر'} بنجاح.`);
     }
 
     function deleteUser(index) {
@@ -2742,7 +2723,7 @@
             <td>${r.assignedTo || 'جمعية'}</td>
             <td style="color:var(--red); font-weight:600;">${r.reportReason}</td>
             <td>
-              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="returnToMap(${r.id})"><i class="fa-solid fa-map-pin"></i> إعادة للخريطة (تم المعالجة)</button>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="returnToMap(${r.id})"><i class="fa-solid fa-map-pin"></i> إعادة للخريطة</button>
               <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="banRequestOwner('${r.username}')"><i class="fa-solid fa-ban"></i> حظر صاحب الطلب</button>
             </td>
           </tr>
@@ -2756,7 +2737,7 @@
       tbody.innerHTML = '';
 
       if (db.surveys.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تقييمات أو استبيانات مسجلة حتى الآن</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تقييمات مسجلة حتى الآن</td></tr>';
         return;
       }
 
@@ -2779,11 +2760,11 @@
       if (req) {
         req.status = 'resolved';
         req.assignedTo = null;
-        req.reportReason = 'تم معالجة الخطأ وإصلاحه وإعادة الطلب للخريطة';
+        req.reportReason = 'تم معالجة الخطأ وإعادة الطلب للخريطة';
         saveDB();
         renderAdminTable();
         renderAdminReports();
-        alert('تمت معالجة الطلب وإصلاحه وإعادته للخريطة بنجاح.');
+        alert('تمت معالجة الطلب وإعادته للخريطة بنجاح.');
       }
     }
 
@@ -2794,7 +2775,7 @@
         saveDB();
         renderAdminUsers();
         renderAdminReports();
-        alert(`تم حظر المستخدم (${username}) نهائياً من النظام.`);
+        alert(`تم حظر المستخدم (${username}) نهائياً.`);
       }
     }
 
@@ -2834,12 +2815,10 @@
 
           const marker = L.marker(coords, { icon: markerIcon }).addTo(map);
           
-          let statusTextLabel = r.status === 'resolved' ? '<span style="color:var(--blue); font-weight:bold;">(تم معالجة الطلب وإصلاحه)</span>' : '';
           const popupContent = `
             <div style="text-align:right; font-family:'Tajawal', sans-serif;">
               <h4 style="margin-bottom:6px; color:var(--text); font-size:15px; font-weight:700;">#${r.id} - ${r.title}</h4>
               <p style="font-size:13px; color:var(--text-muted); margin-bottom:4px;"><strong>نوع الطعام:</strong> ${r.foodType}</p>
-              <p style="font-size:12px; margin-bottom:4px;">${statusTextLabel}</p>
               <p style="font-size:12px; color:var(--red); margin-bottom:10px;"><strong>ينتهي في:</strong> ${r.expireDate}</p>
               <button class="btn btn-primary" style="padding:6px 12px; font-size:13px; width:100%;" onclick="promptAssign(${r.id})">إسناد للجمعية</button>
             </div>
@@ -2865,25 +2844,31 @@
         
         let donorDisplayCol = '-';
         let phoneDisplayCol = '-';
-        let deliverActionBtn = '';
-        let reportActionBtn = '';
+        let actionButtonsCell = '';
 
         if (r.status === 'deleted') {
           donorDisplayCol = '<span style="color:var(--red); font-weight:700;">محذوف من الإدارة</span>';
           phoneDisplayCol = `<span style="color:var(--red); font-size:12px;">السبب: ${r.deleteReason || 'غير محدد'}</span>`;
-          deliverActionBtn = '<span class="badge badge-deleted">تم الحذف</span>';
+          actionButtonsCell = '<span class="badge badge-deleted">تم الحذف</span>';
         } else {
           const donorUser = db.users.find(x => x.username === r.username);
           donorDisplayCol = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
           phoneDisplayCol = `<a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a>`;
 
-          if (r.status === 'delivered') {
-            donorDisplayCol = '<span style="color:var(--text-muted);">[تم إخفاء بيانات العميل لحماية الخصوصية]</span>';
+          if (r.status === 'approved' || r.status === 'resolved') {
+            actionButtonsCell = `
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px; margin-bottom:4px;" onclick="openPhotoModal(${r.id}, 'received')"><i class="fa-solid fa-camera"></i> تم الاستلام (بإرفاق صورة)</button>
+              <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>
+            `;
+          } else if (r.status === 'received') {
+            actionButtonsCell = `
+              <span class="badge badge-received" style="margin-bottom:4px; display:inline-block;">تم استلام الطعام</span><br>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openPhotoModal(${r.id}, 'delivered')"><i class="fa-solid fa-camera"></i> تم التوصيل (بإرفاق صورة)</button>
+            `;
+          } else if (r.status === 'delivered') {
+            donorDisplayCol = '<span style="color:var(--text-muted);">[مخفي لحماية الخصوصية]</span>';
             phoneDisplayCol = '<span style="color:var(--text-muted);">[مخفي]</span>';
-            deliverActionBtn = '<span class="badge badge-delivered">تم التوصيل</span>';
-          } else {
-            deliverActionBtn = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="markAsDelivered(${r.id})"><i class="fa-solid fa-check"></i> تم التوصيل</button>`;
-            reportActionBtn = `<button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>`;
+            actionButtonsCell = '<span class="badge badge-delivered"><i class="fa-solid fa-check"></i> تم التوصيل والتوثيق</span>';
           }
         }
 
@@ -2895,23 +2880,96 @@
             <td>${donorDisplayCol}</td>
             <td>${phoneDisplayCol}</td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a></td>
-            <td>
-              ${deliverActionBtn}
-              ${reportActionBtn}
-            </td>
+            <td>${actionButtonsCell}</td>
           </tr>
         `;
       });
     }
 
-    function markAsDelivered(id) {
-      const req = db.requests.find(r => r.id === id);
-      if (req) {
-        req.status = 'delivered';
-        saveDB();
-        renderCharityDashboard();
-        alert('تم تحديث حالة الطلب إلى (تم التوصيل للمحتاجين). بارك الله في جهودكم!');
+    let activePhotoRequestId = null;
+    let activePhotoType = null; // 'received' or 'delivered'
+
+    function openPhotoModal(id, type) {
+      activePhotoRequestId = id;
+      activePhotoType = type;
+      const titleEl = document.getElementById('photoModalTitle');
+      if (titleEl) {
+        titleEl.innerText = type === 'received' ? 'إرفاق صورة توثيق استلام الطعام' : 'إرفاق صورة توثيق تسليم وتوزيع الطعام';
       }
+      const fileInput = document.getElementById('proofImageInput');
+      if (fileInput) fileInput.value = '';
+      document.getElementById('photoModal').classList.add('active');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.remove('active');
+      activePhotoRequestId = null;
+      activePhotoType = null;
+    }
+
+    const modalPhotoConfirmBtn = document.getElementById('modalPhotoConfirmBtn');
+    if (modalPhotoConfirmBtn) {
+      modalPhotoConfirmBtn.onclick = function() {
+        const fileInput = document.getElementById('proofImageInput');
+        if (!fileInput || fileInput.files.length === 0) {
+          alert('يرجى اختيار وإرفاق صورة توثيقية لحالة الطعام أولاً.');
+          return;
+        }
+
+        const req = db.requests.find(r => r.id === activePhotoRequestId);
+        if (req) {
+          // محاكاة حفظ رابط أو مسار الصورة المرفقة
+          const fakeImageUrl = URL.createObjectURL(fileInput.files[0]);
+          if (activePhotoType === 'received') {
+            req.status = 'received';
+            req.receivedPhoto = fakeImageUrl;
+            alert('تم تأكيد استلام الطعام وإرفاق الصورة بنجاح. أصبحت متاحة للإدارة.');
+          } else if (activePhotoType === 'delivered') {
+            req.status = 'delivered';
+            req.deliveredPhoto = fakeImageUrl;
+            alert('تم تأكيد تسليم وتوزيع الطلب وإرفاق صورة التوثيق النهائية بنجاح.');
+          }
+          saveDB();
+          closePhotoModal();
+          renderCharityDashboard();
+        }
+      };
+    }
+
+    function openAdminViewPhotosModal(id) {
+      const req = db.requests.find(r => r.id === id);
+      const container = document.getElementById('adminPhotosContainer');
+      if (!req || !container) return;
+
+      container.innerHTML = '';
+
+      if (req.receivedPhoto) {
+        container.innerHTML += `
+          <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border);">
+            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-box"></i> صورة استلام الطعام من المتبرع:</h4>
+            <img src="${req.receivedPhoto}" alt="صورة الاستلام" style="max-width:100%; height:180px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/250x150?text=Food_Image'">
+          </div>
+        `;
+      }
+
+      if (req.deliveredPhoto) {
+        container.innerHTML += `
+          <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); margin-top:10px;">
+            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-hand-holding-heart"></i> صورة تسليم وتوزيع الطعام للمستفيدين:</h4>
+            <img src="${req.deliveredPhoto}" alt="صورة التسليم" style="max-width:100%; height:180px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/250x150?text=Food_Image'">
+          </div>
+        `;
+      }
+
+      if (!req.receivedPhoto && !req.deliveredPhoto) {
+        container.innerHTML = '<p style="color:var(--text-muted); text-align:center;">لا توجد صور مرفقة لهذا الطلب حتى الآن.</p>';
+      }
+
+      document.getElementById('adminViewPhotosModal').classList.add('active');
+    }
+
+    function closeAdminViewPhotosModal() {
+      document.getElementById('adminViewPhotosModal').classList.remove('active');
     }
 
     function getUrgencyColor(expireDateStr) {
@@ -2982,7 +3040,7 @@
           renderCharityDashboard();
           renderAdminReports();
           renderAdminTable();
-          alert('تم إرسال البلاغ بنجاح إلى قسم بلاغات الإدارة.');
+          alert('تم إرسال البلاغ بنجاح للإدارة.');
         }
       };
     }
@@ -3021,7 +3079,7 @@
       saveDB();
       closeSurveyModal();
       renderUserTable();
-      alert('شكراً لك! تم إرسال تقييمك واستبيانك بنجاح لادارة المنصة.');
+      alert('شكراً لك! تم إرسال تقييمك واستبيانك بنجاح.');
     }
 
     function openBadgeInfoModal() {
