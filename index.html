@@ -1027,6 +1027,26 @@
       gap: 8px;
     }
 
+    .badge-animated-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 22px rgba(245, 158, 11, 0.8); }
+    }
+
     .success-fly-anim {
       position: absolute;
       bottom: 20px;
@@ -1190,7 +1210,7 @@
       <form onsubmit="handlePublicInquiry(event)">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
           <div class="form-group">
-            <label>الاسم الكامل:</label>
+            <label>الاسم:</label>
             <input type="text" id="publicName" class="form-control" required placeholder="ادخل اسمك">
           </div>
           <div class="form-group">
@@ -1256,7 +1276,7 @@
 
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-id-card"></i> الاسم الشخصي (أكثر من 7 أحرف)</label>
+          <label><i class="fa-solid fa-id-card"></i> الاسم</label>
           <input type="text" id="regFullName" class="form-control" required placeholder="ادخل اسمك الشخصي">
         </div>
         <div class="form-group">
@@ -1274,7 +1294,7 @@
             <i class="fa-solid fa-eye-slash password-toggle-icon" onclick="togglePasswordVisibility('regPass', this)"></i>
           </div>
           <div class="password-hints">
-            🔐 <strong>متطلبات كلمة المرور الشاملة:</strong>
+            🔐 <strong>متطلبات كلمة المرور:</strong>
             <ul>
               <li id="reqLength" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> 8 خانات على الأقل</li>
               <li id="reqUpperLower" class="requirement-unmet"><i class="fa-solid fa-circle-xmark"></i> حروف إنجليزية كبيرة وصغيرة (A-Z, a-z)</li>
@@ -1303,9 +1323,13 @@
         <p><i class="fa-solid fa-gift" style="color:var(--primary);"></i> إجمالي تبرعاتك</p>
       </div>
       <div class="donor-stat-card" style="background: linear-gradient(135deg, var(--surface), #fef3c7); border-color: var(--accent);">
-        <h4 id="statImpactScore" style="color: var(--accent);">مُبادر فخر</h4>
-        <p style="color: var(--text);">
-          <i class="fa-solid fa-award" style="color:var(--accent);"></i> <span id="donorBadgeTitle" style="font-weight: 850;">مبتدئ</span> 
+        <div style="margin-bottom: 6px;">
+          <span class="badge-animated-box" id="donorBadgeBox">
+            <span id="donorBadgeIcon">🌱</span> <span id="donorBadgeTitle" style="font-size: 16px;">مبتدئ</span>
+          </span>
+        </div>
+        <p style="color: var(--text); justify-content: center; gap: 6px; margin-top: 4px;">
+          <span>اللقب المجتمعي المميز</span>
           <i class="fa-solid fa-circle-info" style="cursor:pointer; color:var(--blue);" onclick="openBadgeInfoModal()" title="تفاصيل الألقاب"></i>
         </p>
       </div>
@@ -1428,6 +1452,7 @@
                 <th>الرقم</th>
                 <th>المناسبة</th>
                 <th>نوع الطعام</th>
+                <th>عدد الوجبات</th>
                 <th>التاريخ</th>
                 <th>حالة الطلب</th>
                 <th>الإجراء / التقييم</th>
@@ -1453,6 +1478,7 @@
               <th>رقم الجوال</th>
               <th>المناسبة</th>
               <th>نوع الطعام</th>
+              <th>عدد الوجبات</th>
               <th>الموقع</th>
               <th>الحالة وسجل الصور</th>
               <th>الإجراء</th>
@@ -1465,7 +1491,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> الاستفسارات العامة (زوار الصفحة الرئيسية)</h3>
+      <h3 class="card-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> الاستفسارات العامة</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1484,7 +1510,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين (جمعيات ومتبرعين)</h3>
+      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1492,10 +1518,10 @@
               <th>رقم التذكرة</th>
               <th>المستخدم</th>
               <th>النوع</th>
-              <th>الرسالة السابقة</th>
+              <th>الرسالة</th>
               <th>الحالة</th>
-              <th>سجل الردود السابقة</th>
-              <th>إجراء الرد الجديد</th>
+              <th>سجل المحادثة</th>
+              <th>إجراء نافذة المحادثة والتحكم</th>
             </tr>
           </thead>
           <tbody id="adminUserTicketsTable">
@@ -1767,11 +1793,17 @@
 
   <div class="modal-overlay" id="photoModal">
     <div class="modal-content" style="max-width: 440px;">
-      <h3 id="photoModalTitle" style="margin-bottom:12px; font-size:20px; font-weight:800; color:var(--primary);">إرفاق صورة توثيقية لحالة الطعام</h3>
-      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">يرجى إرفاق صورة واضحة لحالة الطعام فقط (بدون إظهار أشخاص) لحفظ حقوق المتبرع.</p>
+      <h3 id="photoModalTitle" style="margin-bottom:12px; font-size:20px; font-weight:800; color:var(--primary);">توثيق حالة الطعام</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">يرجى إدخال عدد الوجبات الفعلي وإرفاق الصور التوثيقية المتعددة.</p>
+      
       <div class="form-group">
-        <label><i class="fa-solid fa-camera"></i> اختر صورة توثيقية:</label>
-        <input type="file" id="proofImageInput" class="form-control" accept="image/*" required style="padding: 10px;">
+        <label><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i> عدد الوجبات الفعلي:</label>
+        <input type="number" id="actualMealsInput" class="form-control" min="1" required placeholder="ادخل عدد الوجبات">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-images"></i> اختر الصور التوثيقية (يمكنك اختيار أكثر من صورة):</label>
+        <input type="file" id="proofImagesInput" class="form-control" accept="image/*" multiple required style="padding: 10px;">
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="modalPhotoConfirmBtn">تأكيد وإرسال</button>
@@ -1782,7 +1814,8 @@
 
   <div class="modal-overlay" id="adminViewPhotosModal">
     <div class="modal-content" style="max-width: 500px; text-align: center;">
-      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-images"></i> سجل صور توثيق الطلب</h3>
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-images"></i> سجل صور توثيق الطلب وعدد الوجبات</h3>
+      <div id="adminMealsCountDisplay" style="font-weight: 800; font-size: 16px; color: var(--primary-dark); margin-bottom: 12px;"></div>
       <div id="adminPhotosContainer" style="display: flex; flex-direction: column; gap: 15px; max-height: 350px; overflow-y: auto; text-align: right;">
       </div>
       <div style="margin-top: 20px;">
@@ -1839,17 +1872,17 @@
   </div>
 
   <div class="modal-overlay" id="badgeInfoModal">
-    <div class="modal-content" style="max-width: 480px;">
-      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات ألقاب العطاء المجتمعي</h3>
+    <div class="modal-content" style="max-width: 500px;">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات والشارات المميزة لألقاب العطاء</h3>
       <p style="color:var(--text-muted); font-size:14px; line-height: 1.8; margin-bottom: 20px;">
-        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة:
+        نظام الألقاب والتصنيف يعتمد على <strong>عدد التبرعات</strong> أو <strong>إجمالي الوجبات المحفوظة</strong> لتقدير الكرم والعطاء في حائل:
         <br><br>
-        1️⃣ <strong>مبتدئ:</strong> من 0 إلى 4 تبرعات.<br>
-        2️⃣ <strong>مُبادر فخر:</strong> 5 تبرعات فأكثر.<br>
-        3️⃣ <strong>سفير العطاء:</strong> 20 تبرعاً فأكثر.<br>
-        4️⃣ <strong>صانع الأثر:</strong> 50 تبرعاً فأكثر.<br>
-        5️⃣ <strong>بطل الاستدامة:</strong> 100 تبرع فأكثر.<br>
-        6️⃣ <strong>أسطورة الكرم:</strong> 200 تبرع فأكثر.
+        🌱 <strong>مبتدئ:</strong> أقل من 5 تبرعات وأقل من 50 وجبة.<br>
+        ⭐ <strong>مُبادر فخر:</strong> 5 تبرعات أو 50 وجبة فأكثر.<br>
+        🌟 <strong>سفير العطاء:</strong> 20 تبرعاً أو 200 وجبة فأكثر.<br>
+        💫 <strong>صانع الأثر:</strong> 50 تبرعاً أو 500 وجبة فأكثر.<br>
+        👑 <strong>بطل الاستدامة:</strong> 100 تبرع أو 1000 وجبة فأكثر.<br>
+        🏆 <strong>أسطورة الكرم:</strong> 200 تبرع أو 2500 وجبة فأكثر.
       </p>
       <div style="text-align: center;">
         <button class="btn btn-primary" onclick="closeBadgeInfoModal()">حسناً، فهمت</button>
@@ -1869,16 +1902,20 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="adminReplyModal">
-    <div class="modal-content">
-      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-reply"></i> الرد على التذكرة وإغلاقها</h3>
-      <div class="form-group">
-        <label>نص الرد الجديد:</label>
-        <textarea id="adminReplyText" class="form-control" rows="4" required placeholder="اكتب الرد الموجه للمستخدم..."></textarea>
+  <div class="modal-overlay" id="adminChatModal">
+    <div class="modal-content" style="max-width: 560px;">
+      <h3 style="margin-bottom:12px; font-size:20px; font-weight:800; color:var(--primary); display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-comments"></i> نافذة محادثة تذكرة الدعم <span id="chatTicketIdTitle" style="color:var(--accent);"></span>
+      </h3>
+      <div id="chatMessagesContainer" style="background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px; height: 260px; overflow-y: auto; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px;">
       </div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="modalAdminReplyBtn">إرسال الرد وإغلاق الطلب</button>
-        <button class="btn btn-secondary" onclick="closeAdminReplyModal()">إلغاء</button>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <textarea id="adminChatMessageInput" class="form-control" rows="2" placeholder="اكتب رسالتك أو ردك هنا..."></textarea>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <button class="btn btn-primary" onclick="sendAdminChatMessage()" style="padding: 10px 20px;"><i class="fa-solid fa-paper-plane"></i> إرسال الرد</button>
+        <button class="btn btn-danger" onclick="closeAndResolveAdminTicket()" style="padding: 10px 16px;"><i class="fa-solid fa-circle-check"></i> إنهاء وإغلاق التذكرة نهائياً</button>
+        <button class="btn btn-secondary" onclick="closeAdminChatModal()" style="padding: 10px 14px;">إغلاق النافذة</button>
       </div>
     </div>
   </div>
@@ -1901,6 +1938,7 @@
           phone: '0555555555',
           title: 'حفل عشاء في حائل',
           foodType: 'أرز ولحوم طازجة',
+          mealsCount: 25,
           eventDate: '2026-10-05 20:00',
           expireDate: '2026-10-06 02:00',
           expireDurationText: '6 ساعات',
@@ -1910,8 +1948,8 @@
           rejectReason: '',
           reportReason: '',
           deleteReason: '',
-          receivedPhoto: 'https://via.placeholder.com/250x150?text=Food_Received_Sample',
-          deliveredPhoto: 'https://via.placeholder.com/250x150?text=Food_Delivered_Sample'
+          receivedPhotos: ['https://via.placeholder.com/250x150?text=Food_Received_Sample'],
+          deliveredPhotos: ['https://via.placeholder.com/250x150?text=Food_Delivered_Sample']
         }
       ],
       surveys: JSON.parse(localStorage.getItem('nd_surveys')) || [],
@@ -2543,13 +2581,13 @@
       showPage('homePage');
     }
 
-    function getDonorBadgeTitle(count) {
-      if (count >= 200) return 'أسطورة الكرم';
-      if (count >= 100) return 'بطل الاستدامة';
-      if (count >= 50) return 'صانع الأثر';
-      if (count >= 20) return 'سفير العطاء';
-      if (count >= 5) return 'مُبادر فخر';
-      return 'مبتدئ';
+    function getDonorBadgeDetails(donationsCount, totalMeals) {
+      if (donationsCount >= 200 || totalMeals >= 2500) return { title: 'أسطورة الكرم', icon: '🏆' };
+      if (donationsCount >= 100 || totalMeals >= 1000) return { title: 'بطل الاستدامة', icon: '👑' };
+      if (donationsCount >= 50 || totalMeals >= 500) return { title: 'صانع الأثر', icon: '💫' };
+      if (donationsCount >= 20 || totalMeals >= 200) return { title: 'سفير العطاء', icon: '🌟' };
+      if (donationsCount >= 5 || totalMeals >= 50) return { title: 'مُبادر فخر', icon: '⭐' };
+      return { title: 'مبتدئ', icon: '🌱' };
     }
 
     function handlePublicInquiry(e) {
@@ -2788,9 +2826,9 @@
       }
 
       db.tickets.forEach(t => {
-        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد وإغلاق الطلب</span>' : '<span class="badge badge-pending">بانتظار الرد</span>';
+        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">بانتظار الرد</span>';
         if (t.status === 'أُعيد فتحه') {
-          statusBadge = '<span class="badge badge-reported">أُعيد فتحه من المستخدم</span>';
+          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
         }
 
         let historyHtml = '';
@@ -2798,15 +2836,10 @@
           t.history.forEach(h => {
             let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
             let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
-            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
+            historyHtml += `<div style="margin-bottom:4px; font-size:12px; ${colorStyle}"><strong>${senderLabel}:</strong> ${h.text}</div>`;
           });
         } else {
           historyHtml = t.message;
-        }
-
-        let replyBtnCell = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-reply"></i> رد وإغلاق</button>`;
-        if (t.status === 'تم الرد') {
-          replyBtnCell = `<button class="btn btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-pen"></i> تعديل الرد</button>`;
         }
 
         tbody.innerHTML += `
@@ -2816,47 +2849,85 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
-            <td>${replyBtnCell}</td>
+            <td style="white-space: normal; min-width: 220px;">${historyHtml}</td>
+            <td>
+              <button class="btn btn-primary" style="padding:6px 14px; font-size:13px;" onclick="openAdminChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>
+            </td>
           </tr>
         `;
       });
     }
 
-    let activeReplyTicketId = null;
-    function openAdminReplyModal(id) {
-      activeReplyTicketId = id;
-      const input = document.getElementById('adminReplyText');
+    let activeChatTicketId = null;
+    function openAdminChatModal(id) {
+      activeChatTicketId = id;
+      document.getElementById('chatTicketIdTitle').innerText = '#' + id;
+      loadChatMessages();
+      document.getElementById('adminChatModal').classList.add('active');
+    }
+
+    function closeAdminChatModal() {
+      document.getElementById('adminChatModal').classList.remove('active');
+      activeChatTicketId = null;
+      const input = document.getElementById('adminChatMessageInput');
       if (input) input.value = '';
-      document.getElementById('adminReplyModal').classList.add('active');
     }
 
-    function closeAdminReplyModal() {
-      document.getElementById('adminReplyModal').classList.remove('active');
-      activeReplyTicketId = null;
+    function loadChatMessages() {
+      const container = document.getElementById('chatMessagesContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      const ticket = db.tickets.find(t => t.id === activeChatTicketId);
+      if (!ticket || !ticket.history) return;
+
+      ticket.history.forEach(h => {
+        let isUser = h.sender === 'user';
+        let bgStyle = isUser ? 'background: var(--surface); border: 1px solid var(--border); align-self: flex-start;' : 'background: var(--primary-light); color: var(--primary-dark); align-self: flex-end;';
+        let senderName = isUser ? 'المستخدم (' + ticket.username + ')' : 'الأدمن';
+        
+        container.innerHTML += `
+          <div style="padding: 10px 14px; border-radius: 10px; max-width: 85%; ${bgStyle}">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px;">${senderName} - ${h.time}</div>
+            <div style="font-size: 14px;">${h.text}</div>
+          </div>
+        `;
+      });
+      container.scrollTop = container.scrollHeight;
     }
 
-    const modalAdminReplyBtn = document.getElementById('modalAdminReplyBtn');
-    if (modalAdminReplyBtn) {
-      modalAdminReplyBtn.onclick = function() {
-        const replyText = document.getElementById('adminReplyText').value.trim();
-        if (!replyText) {
-          alert('يرجى كتابة نص الرد');
-          return;
-        }
+    function sendAdminChatMessage() {
+      const input = document.getElementById('adminChatMessageInput');
+      if (!input) return;
+      const msg = input.value.trim();
+      if (!msg) {
+        alert('يرجى كتابة نص الرد');
+        return;
+      }
 
-        const ticket = db.tickets.find(t => t.id === activeReplyTicketId);
-        if (ticket) {
-          if (!ticket.history) ticket.history = [];
-          ticket.history.push({ sender: 'admin', text: replyText, time: new Date().toLocaleString('ar-SA') });
-          ticket.reply = replyText;
-          ticket.status = 'تم الرد';
-          saveDB();
-          closeAdminReplyModal();
-          renderAdminUserTickets();
-          alert('تم إرسال الرد وإغلاق التذكرة بنجاح.');
-        }
-      };
+      const ticket = db.tickets.find(t => t.id === activeChatTicketId);
+      if (ticket) {
+        if (!ticket.history) ticket.history = [];
+        ticket.history.push({ sender: 'admin', text: msg, time: new Date().toLocaleString('ar-SA') });
+        ticket.reply = msg;
+        ticket.status = 'تم الرد';
+        saveDB();
+        input.value = '';
+        loadChatMessages();
+        renderAdminUserTickets();
+      }
+    }
+
+    function closeAndResolveAdminTicket() {
+      const ticket = db.tickets.find(t => t.id === activeChatTicketId);
+      if (ticket) {
+        if (!ticket.history) ticket.history = [];
+        ticket.history.push({ sender: 'admin', text: 'تم حل المشكلة وإنهاء الطلب بواسطة الإدارة.', time: new Date().toLocaleString('ar-SA') });
+        ticket.status = 'تم الرد وإغلاق الطلب';
+        saveDB();
+        closeAdminChatModal();
+        renderAdminUserTickets();
+        alert('تم إغلاق التذكرة بنجاح.');
+      }
     }
 
     function handleCreateRequest(e) {
@@ -2895,6 +2966,7 @@
         phone: currentUser.phone,
         title: document.getElementById('reqTitle').value.trim(),
         foodType: document.getElementById('reqFoodType').value.trim(),
+        mealsCount: 0,
         eventDate: document.getElementById('reqDate').value,
         expireDate: computedExpireDate,
         expireDurationText: durationText,
@@ -2904,8 +2976,8 @@
         rejectReason: '',
         reportReason: '',
         deleteReason: '',
-        receivedPhoto: '',
-        deliveredPhoto: ''
+        receivedPhotos: [],
+        deliveredPhotos: []
       };
 
       db.requests.push(newReq);
@@ -2931,19 +3003,26 @@
 
       const totalDonationsEl = document.getElementById('statTotalDonations');
       const mealsSavedEl = document.getElementById('statMealsSaved');
-      const impactScoreEl = document.getElementById('statImpactScore');
       const donorBadgeTitleEl = document.getElementById('donorBadgeTitle');
+      const donorBadgeIconEl = document.getElementById('donorBadgeIcon');
 
-      const activeRequestsCount = myRequests.filter(r => r.status !== 'deleted').length;
-      if (totalDonationsEl) totalDonationsEl.innerText = activeRequestsCount;
-      if (mealsSavedEl) mealsSavedEl.innerText = (activeRequestsCount * 15) + ' وجبة';
+      const activeRequests = myRequests.filter(r => r.status !== 'deleted');
+      const activeRequestsCount = activeRequests.length;
       
-      const badgeTitle = getDonorBadgeTitle(activeRequestsCount);
-      if (impactScoreEl) impactScoreEl.innerText = badgeTitle;
-      if (donorBadgeTitleEl) donorBadgeTitleEl.innerText = badgeTitle;
+      let totalMealsCount = 0;
+      activeRequests.forEach(r => {
+        totalMealsCount += (r.mealsCount || 0);
+      });
+
+      if (totalDonationsEl) totalDonationsEl.innerText = activeRequestsCount;
+      if (mealsSavedEl) mealsSavedEl.innerText = totalMealsCount + ' وجبة';
+      
+      const badgeDetails = getDonorBadgeDetails(activeRequestsCount, totalMealsCount);
+      if (donorBadgeTitleEl) donorBadgeTitleEl.innerText = badgeDetails.title;
+      if (donorBadgeIconEl) donorBadgeIconEl.innerText = badgeDetails.icon;
 
       if (myRequests.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة. ابدأ أول مساهمة!</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة. ابدأ أول مساهمة!</td></tr>';
         return;
       }
 
@@ -2982,6 +3061,7 @@
             <td><strong>#${r.id}</strong></td>
             <td>${r.title}</td>
             <td>${r.foodType}</td>
+            <td><strong>${r.mealsCount || 0} وجبة</strong></td>
             <td>${r.eventDate}</td>
             <td>${statusBadge}</td>
             <td>${actionCell}</td>
@@ -2998,7 +3078,7 @@
       const activeRequests = db.requests.filter(r => r.status !== 'deleted' && r.status !== 'reported');
 
       if (activeRequests.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد طلبات نشطة حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">لا توجد طلبات نشطة حالياً</td></tr>';
         return;
       }
 
@@ -3017,8 +3097,8 @@
         const coords = r.mapLink.split(',');
 
         let photoButtonCell = '<span style="color:var(--text-muted); font-size:12px;">لا توجد صور</span>';
-        if (r.receivedPhoto || r.deliveredPhoto) {
-          photoButtonCell = `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openAdminViewPhotosModal(${r.id})"><i class="fa-solid fa-eye"></i> عرض صور التوثيق</button>`;
+        if ((r.receivedPhotos && r.receivedPhotos.length > 0) || (r.deliveredPhotos && r.deliveredPhotos.length > 0)) {
+          photoButtonCell = `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openAdminViewPhotosModal(${r.id})"><i class="fa-solid fa-eye"></i> عرض الصور (${(r.receivedPhotos?.length || 0) + (r.deliveredPhotos?.length || 0)})</button>`;
         }
 
         tbody.innerHTML += `
@@ -3028,6 +3108,7 @@
             <td><a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a></td>
             <td>${r.title}</td>
             <td>${r.foodType}</td>
+            <td><strong>${r.mealsCount || 0} وجبة</strong></td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-pin"></i> قوقل ماب</a></td>
             <td>
               <span class="badge ${badgeClass}" style="margin-bottom:4px; display:inline-block;">${statusArabic}</span><br>
@@ -3404,13 +3485,13 @@
 
           if (r.status === 'approved' || r.status === 'resolved') {
             actionButtonsCell = `
-              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px; margin-bottom:4px;" onclick="openPhotoModal(${r.id}, 'received')"><i class="fa-solid fa-camera"></i> تم الاستلام (بإرفاق صورة)</button>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px; margin-bottom:4px;" onclick="openPhotoModal(${r.id}, 'received')"><i class="fa-solid fa-camera"></i> تم الاستلام وعدد الوجبات</button>
               <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>
             `;
           } else if (r.status === 'received') {
             actionButtonsCell = `
-              <span class="badge badge-received" style="margin-bottom:4px; display:inline-block;">تم استلام الطعام</span><br>
-              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openPhotoModal(${r.id}, 'delivered')"><i class="fa-solid fa-camera"></i> تم التوصيل (بإرفاق صورة)</button>
+              <span class="badge badge-received" style="margin-bottom:4px; display:inline-block;">تم الاستلام (${r.mealsCount || 0} وجبة)</span><br>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openPhotoModal(${r.id}, 'delivered')"><i class="fa-solid fa-camera"></i> تم التوصيل والتوثيق النهائي</button>
             `;
           } else if (r.status === 'delivered') {
             titleCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
@@ -3444,10 +3525,12 @@
       activePhotoType = type;
       const titleEl = document.getElementById('photoModalTitle');
       if (titleEl) {
-        titleEl.innerText = type === 'received' ? 'إرفاق صورة توثيق استلام الطعام' : 'إرفاق صورة توثيق تسليم وتوزيع الطعام';
+        titleEl.innerText = type === 'received' ? 'تسجيل عدد الوجبات وإرفاق صور الاستلام' : 'توثيق تسليم وتوزيع الطعام بالصور';
       }
-      const fileInput = document.getElementById('proofImageInput');
+      const fileInput = document.getElementById('proofImagesInput');
+      const mealsInput = document.getElementById('actualMealsInput');
       if (fileInput) fileInput.value = '';
+      if (mealsInput) mealsInput.value = '';
       document.getElementById('photoModal').classList.add('active');
     }
 
@@ -3460,23 +3543,33 @@
     const modalPhotoConfirmBtn = document.getElementById('modalPhotoConfirmBtn');
     if (modalPhotoConfirmBtn) {
       modalPhotoConfirmBtn.onclick = function() {
-        const fileInput = document.getElementById('proofImageInput');
+        const fileInput = document.getElementById('proofImagesInput');
+        const mealsInput = document.getElementById('actualMealsInput');
         if (!fileInput || fileInput.files.length === 0) {
-          alert('يرجى اختيار وإرفاق صورة توثيقية لحالة الطعام أولاً.');
+          alert('يرجى اختيار وإرفاق صور توثيقية أولاً.');
+          return;
+        }
+        if (!mealsInput || !mealsInput.value || parseInt(mealsInput.value) <= 0) {
+          alert('يرجى تسجيل عدد الوجبات الفعلي بشكل صحيح.');
           return;
         }
 
         const req = db.requests.find(r => r.id === activePhotoRequestId);
         if (req) {
-          const fakeImageUrl = URL.createObjectURL(fileInput.files[0]);
+          req.mealsCount = parseInt(mealsInput.value);
+          let imageUrls = [];
+          for (let i = 0; i < fileInput.files.length; i++) {
+            imageUrls.push(URL.createObjectURL(fileInput.files[i]));
+          }
+
           if (activePhotoType === 'received') {
             req.status = 'received';
-            req.receivedPhoto = fakeImageUrl;
-            alert('تم تأكيد استلام الطعام وإرفاق الصورة بنجاح. أصبحت متاحة للإدارة.');
+            req.receivedPhotos = imageUrls;
+            alert('تم تأكيد استلام الطعام وتسجيل ' + req.mealsCount + ' وجبة بنجاح.');
           } else if (activePhotoType === 'delivered') {
             req.status = 'delivered';
-            req.deliveredPhoto = fakeImageUrl;
-            alert('تم تأكيد تسليم وتوزيع الطلب وإرفاق صورة التوثيق النهائية بنجاح.');
+            req.deliveredPhotos = imageUrls;
+            alert('تم تأكيد تسليم وتوزيع الطلب وإرفاق الصور النهائية بنجاح.');
           }
           saveDB();
           closePhotoModal();
@@ -3488,30 +3581,38 @@
     function openAdminViewPhotosModal(id) {
       const req = db.requests.find(r => r.id === id);
       const container = document.getElementById('adminPhotosContainer');
+      const countDisplay = document.getElementById('adminMealsCountDisplay');
       if (!req || !container) return;
 
       container.innerHTML = '';
+      if (countDisplay) {
+        countDisplay.innerHTML = `🍲 إجمالي عدد الوجبات المسجلة لهذا الطلب: ${req.mealsCount || 0} وجبة`;
+      }
 
-      if (req.receivedPhoto) {
+      if (req.receivedPhotos && req.receivedPhotos.length > 0) {
+        let imgsHtml = '';
+        req.receivedPhotos.forEach(url => {
+          imgsHtml += `<img src="${url}" alt="استلام" style="width:120px; height:90px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/150?text=Image'">`;
+        });
         container.innerHTML += `
           <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border);">
-            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-box"></i> صورة استلام الطعام من المتبرع:</h4>
-            <img src="${req.receivedPhoto}" alt="صورة الاستلام" style="max-width:100%; height:180px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/250x150?text=Food_Image'">
+            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-box"></i> صور استلام الطعام من المتبرع:</h4>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">${imgsHtml}</div>
           </div>
         `;
       }
 
-      if (req.deliveredPhoto) {
+      if (req.deliveredPhotos && req.deliveredPhotos.length > 0) {
+        let imgsHtml = '';
+        req.deliveredPhotos.forEach(url => {
+          imgsHtml += `<img src="${url}" alt="تسليم" style="width:120px; height:90px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/150?text=Image'">`;
+        });
         container.innerHTML += `
           <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); margin-top:10px;">
-            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-hand-holding-heart"></i> صورة تسليم وتوزيع الطعام للمستفيدين:</h4>
-            <img src="${req.deliveredPhoto}" alt="صورة التسليم" style="max-width:100%; height:180px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" onerror="this.src='https://via.placeholder.com/250x150?text=Food_Image'">
+            <h4 style="font-size:14px; color:var(--primary-dark); margin-bottom:8px;"><i class="fa-solid fa-hand-holding-heart"></i> صور تسليم وتوزيع الطعام للمستفيدين:</h4>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">${imgsHtml}</div>
           </div>
         `;
-      }
-
-      if (!req.receivedPhoto && !req.deliveredPhoto) {
-        container.innerHTML = '<p style="color:var(--text-muted); text-align:center;">لا توجد صور مرفقة لهذا الطلب حتى الآن.</p>';
       }
 
       document.getElementById('adminViewPhotosModal').classList.add('active');
