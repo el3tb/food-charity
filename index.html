@@ -2700,7 +2700,6 @@
       });
     }
 
-    // إدارة تذاكر الدعم ونظام المحادثة
     function handleUserTicketSubmit(e) {
       e.preventDefault();
       const typeEl = document.getElementById('ticketType');
@@ -2716,9 +2715,9 @@
         history: [
           { sender: currentUser.username, role: currentUser.role, text: msgEl.value.trim(), time: new Date().toLocaleString('ar-SA') }
         ],
-        status: 'مفتوحة', // الحالة الافتتاحية للمستخدم وللأدمن
+        status: 'مفتوحة', 
         closeReason: '',
-        reopenCount: 0 // عدد مرات إعادة الفتح (مسموح مرة واحدة فقط)
+        reopenCount: 0 
       };
 
       db.tickets.push(newTicket);
@@ -2750,7 +2749,7 @@
 
         let actionCell = `<button class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>`;
         
-        // المستخدم لا يمكنه إغلاق التذكرة، ولكن يمكنه "إعادة فتح" التذكرة مرة واحدة فقط إذا أغلقت لأول مرة
+
         if (t.status === 'مغلقة' && t.reopenCount === 0) {
           actionCell += ` <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-right:4px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> إعادة فتح</button>`;
         }
@@ -2807,7 +2806,7 @@
       const ticket = db.tickets.find(t => t.id === id);
       if (ticket && ticket.reopenCount === 0) {
         ticket.status = 'مفتوحة';
-        ticket.reopenCount = 1; // الفتح مسموح مرة واحدة فقط
+        ticket.reopenCount = 1; 
         if (!ticket.history) ticket.history = [];
         ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إعادة فتح التذكرة لعدم حل المشكلة.', time: new Date().toLocaleString('ar-SA') });
         saveDB();
@@ -2874,7 +2873,7 @@
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
       if (!ticket || !ticket.history) return;
 
-      // إذا كانت التذكرة مغلقة: تغلق نافذة المحادثة / يتم إخفاء أزرار الإرسال والإغلاق ويظهر سبب الإغلاق فقط
+
       if (ticket.status === 'مغلقة') {
         inputArea.style.display = 'none';
         sendBtn.style.display = 'none';
@@ -2884,7 +2883,7 @@
       } else {
         inputArea.style.display = 'block';
         sendBtn.style.display = 'inline-flex';
-        // زر إغلاق التذكرة يظهر للأدمن فقط
+
         if (currentUser.role === 'admin') {
           closeBtn.style.display = 'inline-flex';
         } else {
@@ -2928,7 +2927,7 @@
     }
 
     function openCloseReasonPrompt() {
-      // فقط الأدمن يمكنه إغلاق التذكرة
+
       if (currentUser.role !== 'admin') {
         alert('عذراً، صلاحية إغلاق التذكرة مخصصة للأدمن فقط.');
         return;
