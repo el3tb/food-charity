@@ -61,46 +61,52 @@
       z-index: 0;
       display: flex;
       justify-content: space-between;
-      padding: 0 15px;
+      padding: 0 12px;
       overflow: hidden;
     }
 
     .scroller-track {
       width: 160px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      opacity: 0.18;
-      filter: grayscale(20%);
+      opacity: 0.22;
+      filter: grayscale(10%);
+      overflow: hidden;
+      position: relative;
     }
 
     .scroller-content {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-bottom: 20px;
+      gap: 12px;
+      position: absolute;
+      width: 100%;
       will-change: transform;
     }
 
-    .scroller-down .scroller-content { animation: scrollDown 25s linear infinite; }
-    .scroller-up .scroller-content { animation: scrollUp 25s linear infinite; }
+    .scroller-down .scroller-content { animation: scrollDown 22s linear infinite; }
+    .scroller-up .scroller-content { animation: scrollUp 22s linear infinite; }
 
     .scroller-track img {
       width: 100%;
-      height: 200px;
+      height: 160px;
       object-fit: cover;
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       flex-shrink: 0;
+      border: 1px solid var(--border);
+      background-color: #fff;
     }
 
     @keyframes scrollDown {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0%); }
     }
 
     @keyframes scrollUp {
-      0% { transform: translateY(-50%); }
-      100% { transform: translateY(0); }
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
     }
 
     header {
@@ -198,6 +204,40 @@
       color: #475569;
     }
 
+    .btn-glow-pulse {
+      background: linear-gradient(135deg, #059669, #10b981, #f59e0b);
+      background-size: 200% 200%;
+      color: white;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 18px 42px;
+      border-radius: 50px;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+      animation: pulseGlow 2.5s ease-in-out infinite, gradientShift 4s ease infinite;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-glow-pulse:hover {
+      transform: scale(1.06) translateY(-3px);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.8);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.3); }
+      50% { box-shadow: 0 0 35px rgba(16, 185, 129, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.6); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     .user-info-badge {
       display: flex;
       align-items: center;
@@ -238,13 +278,19 @@
       margin-bottom: 30px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
     .hero-title {
-      font-size: clamp(28px, 5vw, 44px);
+      font-size: clamp(32px, 5.5vw, 50px);
       font-weight: 800;
       color: var(--text);
       margin-bottom: 18px;
+      animation: introZoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
     }
 
     .hero-subtitle {
@@ -252,6 +298,18 @@
       color: var(--text-muted);
       max-width: 750px;
       margin: 0 auto 32px auto;
+      animation: introFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+      opacity: 0;
+    }
+
+    @keyframes introZoomIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(-20px); filter: blur(5px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    @keyframes introFadeUp {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .platform-stats-wrapper {
@@ -463,6 +521,77 @@
       border: 1px solid var(--border);
       flex-grow: 1;
       text-align: right;
+    }
+
+    .site-footer {
+      background: linear-gradient(135deg, #064e3b, #047857);
+      color: white;
+      padding: 50px 20px 25px 20px;
+      margin-top: 60px;
+      border-top: 4px solid var(--accent);
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 -10px 25px rgba(0,0,0,0.05);
+      text-align: right;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+
+    .footer-col h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-col p {
+      font-size: 14px;
+      color: #a7f3d0;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links li a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .footer-links li a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      font-size: 13px;
+      color: #a7f3d0;
     }
 
     .auth-card {
@@ -740,14 +869,14 @@
 
   <div class="background-scrollers">
     <div class="scroller-track scroller-down">
-      <div class="scroller-content">
+      <div class="scroller-content" id="scrollerDownContent">
         <img src="images/img1.jpeg" alt="إيصال الطعام">
         <img src="images/img2.jpeg" alt="العمل الخيري">
         <img src="images/img3.jpeg" alt="فرز الطعام">
       </div>
     </div>
     <div class="scroller-track scroller-up">
-      <div class="scroller-content">
+      <div class="scroller-content" id="scrollerUpContent">
         <img src="images/img6.jpg" alt="إعداد الوجبات">
         <img src="images/img5.jpeg" alt="توزيع التبرعات">
         <img src="images/img4.jpeg" alt="مساعدة المحتاجين">
@@ -772,11 +901,8 @@
       <p class="hero-subtitle">
         جسر عطاء ذكي يربط بين أصحاب الطعام الفائض والجمعيات الخيرية بمنطقة حائل للحد من الهدر وحفظ النعمة بأسهل الخطوات.
       </p>
-      <button class="btn btn-primary" style="padding:14px 32px; font-size:17px;" onclick="showPage('authPage')">
-        <i class="fa-solid fa-hand-holding-heart"></i> ابدأ المساهمة الآن
-      </button>
 
-      <div class="impact-cards">
+      <div class="impact-cards" id="impactSection">
         <div class="impact-card">
           <div class="impact-card-icon"><i class="fa-solid fa-kaaba"></i></div>
           <h3>الأثر الديني</h3>
@@ -847,6 +973,60 @@
             <h4>التوزيع والتوصيل للمحتاجين</h4>
             <p>يتم إيصال الطعام الصالح والمغلف بشكل آمن وسريع للمستحقين والأسر المتعففة في منطقة حائل.</p>
           </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 50px;">
+        <button class="btn-glow-pulse" onclick="showPage('authPage')">
+          <i class="fa-solid fa-hand-holding-heart fa-bounce"></i> ابدأ المساهمة الآن 🤍
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="aboutPlatformPage" class="page-section">
+    <div class="card" style="max-width: 950px; margin: 0 auto; padding: 45px;">
+      <h2 class="card-title" style="font-size: 24px; color: var(--primary-dark); font-weight: 800; justify-content: center; border-bottom: 2px solid var(--primary-light); padding-bottom: 15px; margin-bottom: 25px;">
+        <i class="fa-solid fa-book-open-reader"></i> الدليل التفصيلي الشامل لمنصة نعمة مستدامة
+      </h2>
+      
+      <div style="line-height: 2.3; color: var(--text);">
+        <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-bullseye" style="color:var(--accent);"></i> رسالة ورؤية المنصة</h3>
+        <p style="margin-bottom: 22px; color: var(--text-muted); font-size: 15px;">
+          تأسست منصة <strong>«نعمة مستدامة»</strong> خصيصاً لخدمة أهالي منطقة حائل، انطلاقاً من الواجب الديني والوطني والإنساني في حفظ النعم والحد من الهدر الغذائي. تعمل المنصة بوساطة ذكية وآمنة لربط المتبرعين (من أفراد ومطاعم وأصحاب مناسبات كبرى) بالجمعيات الخيرية المعتمدة رسمياً لتوصيل الفائض للمستحقين بسرعة واحترافية.
+        </p>
+
+        <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-cogs" style="color:var(--primary);"></i> دورات العمل والأقسام الرئيسية للمنصة</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 25px;">
+          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
+            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-gift"></i> بوابة المتبرعين والأفراد</h4>
+            <p style="font-size: 13.5px; color: var(--text-muted);">تمكنك من تسجيل حسابك الشخصي بكل سهولة، تقديم طلبات التبرع بالوجبات أو الولائم، تحديد وقت الصلاحية بدقة، وتتبع حالة الطلب من وقت تقديمه وحتى وصوله للمستفيدين مع نظام ألقاب تحفيزي شيق.</p>
+          </div>
+          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
+            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-house-chimney-heart"></i> بوابة الجمعيات الخيرية الشريكة</h4>
+            <p style="font-size: 13.5px; color: var(--text-muted);">تتيح للجمعيات تصفح خريطة حائل التفاعلية للطلبات المتاحة، إسناد الطلبات لفرقها الميدانية، التواصل المباشر مع المتبرعين، وتوثيق استلام وتوزيع الطعام بنجاح.</p>
+          </div>
+          <div style="background: var(--bg); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
+            <h4 style="font-size: 16px; color: var(--primary-dark); margin-bottom: 8px;"><i class="fa-solid fa-shield-halved"></i> الإدارة والرقابة الميدانية</h4>
+            <p style="font-size: 13.5px; color: var(--text-muted);">قسم خاص لتدقيق ومراجعة الطلبات الواردة ومعالجة أي بلاغات أو استبيانات لضمان أعلى معايير الجودة المعتمدة في حفظ النعم.</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--primary-dark); font-size: 19px; margin-bottom: 10px; font-weight: 700;"><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> لماذا تختار منصة نعمة مستدامة؟</h3>
+        <ul style="margin-right: 20px; margin-bottom: 25px; color: var(--text-muted); font-size: 15px;">
+          <li>سرعة فائقة في الاستجابة وربط الطلب بأقرب جمعية خيرية في منطقة حائل.</li>
+          <li>سهولة تامة في تحديد الموقع الجغرافي عبر خرائط تفاعلية متطورة.</li>
+          <li>حماية كاملة للبيانات والخصوصية لجميع المستخدمين والداعمين.</li>
+          <li>تحقيق التكامل مع رؤية المملكة 2030 في التنمية المستدامة والتكافل الاجتماعي.</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 35px; background: var(--primary-light); padding: 24px; border-radius: var(--radius);">
+          <h4 style="color: var(--primary-dark); font-size: 18px; margin-bottom: 10px; font-weight: 800;">هل لديك طعام فائض أو ترغب بالمساهمة في حفظ النعمة؟</h4>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">انضم إلينا اليوم وكن جزءاً من قصة عطاء واستدامة تترك أثراً مباركاً في حائل.</p>
+          <button class="btn btn-primary" style="padding: 12px 32px; font-size: 16px;" onclick="showPage('authPage'); switchAuthMode('register');">
+            <i class="fa-solid fa-hand-holding-heart"></i> انضم كمتبرع جديد الآن
+          </button>
         </div>
       </div>
     </div>
@@ -1149,6 +1329,32 @@
     </div>
   </section>
 
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3><i class="fa-solid fa-leaf"></i> نعمة مستدامة</h3>
+        <p>منصة مجتمعية ذكية في منطقة حائل تهدف إلى حفظ النعمة، الحد من الهدر الغذائي، وتسهيل عملية إيصال الطعام الفائض للمحتاجين بالتعاون مع الجمعيات المعتمدة.</p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="scrollToTop()"><i class="fa-solid fa-angle-left"></i> الأثر</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('aboutPlatformPage')"><i class="fa-solid fa-angle-left"></i> شرح للمنصة</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('authPage'); switchAuthMode('register');"><i class="fa-solid fa-angle-left"></i> انشاء حساب / تسجيل دخول</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>نطاق العمل والدعم</h3>
+        <p><i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> المملكة العربية السعودية - منطقة حائل</p>
+        <p><i class="fa-solid fa-phone" style="color:var(--accent);"></i> دعم المنصة: 0538566757</p>
+        <p><i class="fa-solid fa-envelope" style="color:var(--accent);"></i> info@nama-hail.sa</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>جميع الحقوق محفوظة © 2026 منصة نعمة مستدامة | تم البناء لحفظ النعم بمنطقة حائل 🤍</p>
+    </div>
+  </footer>
+
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-content">
       <h3 style="margin-bottom:12px; font-size:20px; font-weight:800;">تأكيد عملية الإسناد</h3>
@@ -1370,6 +1576,22 @@
       }, stepTime);
     }
 
+    function initInfiniteScrollers() {
+      const downContainer = document.getElementById('scrollerDownContent');
+      const upContainer = document.getElementById('scrollerUpContent');
+      if (downContainer && downContainer.children.length > 0) {
+        downContainer.innerHTML += downContainer.innerHTML + downContainer.innerHTML + downContainer.innerHTML;
+      }
+      if (upContainer && upContainer.children.length > 0) {
+        upContainer.innerHTML += upContainer.innerHTML + upContainer.innerHTML + upContainer.innerHTML;
+      }
+    }
+
+    function scrollToTop() {
+      showPage('homePage');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function initScrollObserver() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1533,7 +1755,11 @@
 
     function showPage(pageId) {
       if (currentPage !== pageId) {
-        previousPage = currentPage;
+        if (currentPage === 'homePage') {
+          previousPage = 'homePage';
+        } else if (pageId === 'homePage') {
+          previousPage = 'homePage';
+        }
         currentPage = pageId;
       }
 
@@ -1546,7 +1772,7 @@
       const backBtn = document.getElementById('backBtn');
       const loginNavBtn = document.getElementById('loginNavBtn');
 
-      if (pageId === 'authPage') {
+      if (pageId === 'authPage' || pageId === 'aboutPlatformPage') {
         if (backBtn) backBtn.style.display = 'inline-flex';
         if (loginNavBtn) loginNavBtn.style.display = 'none';
       } else {
@@ -1590,7 +1816,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function goBack() { showPage(previousPage || 'homePage'); }
+    function goBack() { 
+      showPage('homePage'); 
+    }
 
     function handleLogoClick() {
       if (currentUser) redirectUser();
@@ -2298,6 +2526,7 @@
       saveDB();
       initDatePicker();
       updateNav();
+      initInfiniteScrollers();
 
       if (currentUser) {
         resetIdleTimer();
