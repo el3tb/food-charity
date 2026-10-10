@@ -893,6 +893,10 @@
     .badge-resolved { background-color: #e0f2fe; color: #0284c7; }
     .badge-delivered { background-color: #f3e8ff; color: #7e22ce; }
     .badge-deleted { background-color: #fee2e2; color: #dc2626; }
+    
+    /* حالات التذاكر المطلوبة */
+    .badge-ticket-open { background-color: var(--green-light); color: var(--green); }
+    .badge-ticket-closed { background-color: var(--red-light); color: var(--red); }
 
     #map, #pickerMap {
       height: 420px;
@@ -1433,7 +1437,7 @@
                 <th>النوع</th>
                 <th>الرسالة الأصلية</th>
                 <th>حالة التذكرة</th>
-                <th>سجل الردود والمحادثة</th>
+                <th>ملاحظة الإغلاق</th>
                 <th>الإجراء</th>
               </tr>
             </thead>
@@ -1518,10 +1522,9 @@
               <th>رقم التذكرة</th>
               <th>المستخدم</th>
               <th>النوع</th>
-              <th>الرسالة</th>
               <th>الحالة</th>
-              <th>سجل المحادثة</th>
-              <th>إجراء نافذة المحادثة والتحكم</th>
+              <th>ملاحظة الإغلاق</th>
+              <th>الإجراء</th>
             </tr>
           </thead>
           <tbody id="adminUserTicketsTable">
@@ -1701,7 +1704,7 @@
               <th>النوع</th>
               <th>الرسالة الأصلية</th>
               <th>حالة التذكرة</th>
-              <th>سجل الردود والمحادثة</th>
+              <th>ملاحظة الإغلاق</th>
               <th>الإجراء</th>
             </tr>
           </thead>
@@ -1797,7 +1800,7 @@
       <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">يرجى إدخال عدد الوجبات الفعلي وإرفاق الصور التوثيقية المتعددة.</p>
       
       <div class="form-group">
-        <label><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i> عدد الوجبات الفعلي:</label>
+        <label><i class="fa-solid fa-bowl-food" style="color:var(--primary);"></i> عدد الوجبات الفعلي (إلزامي):</label>
         <input type="number" id="actualMealsInput" class="form-control" min="1" required placeholder="ادخل عدد الوجبات">
       </div>
 
@@ -1902,20 +1905,37 @@
     </div>
   </div>
 
+  <!-- نافذة المحادثة -->
   <div class="modal-overlay" id="adminChatModal">
     <div class="modal-content" style="max-width: 560px;">
       <h3 style="margin-bottom:12px; font-size:20px; font-weight:800; color:var(--primary); display:flex; align-items:center; gap:8px;">
         <i class="fa-solid fa-comments"></i> نافذة محادثة تذكرة الدعم <span id="chatTicketIdTitle" style="color:var(--accent);"></span>
       </h3>
-      <div id="chatMessagesContainer" style="background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px; height: 260px; overflow-y: auto; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px;">
+      <div id="chatMessagesContainer" style="background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 15px; height: 220px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;">
       </div>
-      <div class="form-group" style="margin-bottom: 12px;">
+      <div id="chatClosedNotice" style="color: var(--red); font-weight: 700; font-size: 13px; margin-bottom: 8px; display:none;"></div>
+      <div class="form-group" style="margin-bottom: 10px;" id="chatInputArea">
         <textarea id="adminChatMessageInput" class="form-control" rows="2" placeholder="اكتب رسالتك أو ردك هنا..."></textarea>
       </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-        <button class="btn btn-primary" onclick="sendAdminChatMessage()" style="padding: 10px 20px;"><i class="fa-solid fa-paper-plane"></i> إرسال الرد</button>
-        <button class="btn btn-danger" onclick="closeAndResolveAdminTicket()" style="padding: 10px 16px;"><i class="fa-solid fa-circle-check"></i> إنهاء وإغلاق التذكرة نهائياً</button>
-        <button class="btn btn-secondary" onclick="closeAdminChatModal()" style="padding: 10px 14px;">إغلاق النافذة</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="sendChatMessageBtn" onclick="sendAdminChatMessage()" style="padding: 8px 16px;"><i class="fa-solid fa-paper-plane"></i> إرسال الرد</button>
+        <button class="btn btn-danger" id="closeAdminTicketBtn" onclick="openCloseReasonPrompt()" style="padding: 8px 14px;"><i class="fa-solid fa-circle-check"></i> إنهاء وإغلاق التذكرة</button>
+        <button class="btn btn-secondary" onclick="closeAdminChatModal()" style="padding: 8px 12px;">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة سبب الإغلاق الإلزامي -->
+  <div class="modal-overlay" id="closeReasonModal">
+    <div class="modal-content" style="max-width: 400px;">
+      <h3 style="margin-bottom:12px; font-size:18px; font-weight:800; color:var(--red);">ملاحظة إغلاق التذكرة</h3>
+      <div class="form-group">
+        <label>أدخل ملاحظة أو سبب الإغلاق (إلزامي):</label>
+        <textarea id="closeReasonInput" class="form-control" rows="3" required placeholder="مثال: تم معالجة الخلل وحل المشكلة بنجاح..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" onclick="submitCloseTicketWithReason()">تأكيد الإغلاق</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('closeReasonModal').classList.remove('active')">إلغاء</button>
       </div>
     </div>
   </div>
@@ -2681,6 +2701,7 @@
       });
     }
 
+    // إدارة تذاكر الدعم ونظام المحادثة
     function handleUserTicketSubmit(e) {
       e.preventDefault();
       const typeEl = document.getElementById('ticketType');
@@ -2694,9 +2715,11 @@
         type: typeEl.value,
         message: msgEl.value.trim(),
         history: [
-          { sender: 'user', text: msgEl.value.trim(), time: new Date().toLocaleString('ar-SA') }
+          { sender: currentUser.username, role: currentUser.role, text: msgEl.value.trim(), time: new Date().toLocaleString('ar-SA') }
         ],
-        status: 'لم يتم الرد'
+        status: 'مفتوحة', // أخضر
+        closeReason: '',
+        reopenCount: 0 // السماح بإعادة الفتح مرة واحدة فقط
       };
 
       db.tickets.push(newTicket);
@@ -2707,7 +2730,7 @@
       } else {
         renderUserTickets();
       }
-      alert('تم رفع التذكرة بنجاح وسيتم الرد عليها من قبل الإدارة.');
+      alert('تم رفع التذكرة بنجاح.');
     }
 
     function renderUserTickets() {
@@ -2722,25 +2745,15 @@
       }
 
       myTickets.forEach(t => {
-        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">لم يتم الرد</span>';
-        if (t.status === 'أُعيد فتحه') {
-          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
-        }
+        let statusBadge = t.status === 'مفتوحة' 
+          ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
 
-        let historyHtml = '';
-        if (t.history && t.history.length > 0) {
-          t.history.forEach(h => {
-            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
-            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
-            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
-          });
-        } else {
-          historyHtml = t.message;
-        }
-
-        let actionCell = '-';
-        if (t.status === 'تم الرد') {
-          actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
+        let actionCell = `<button class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>`;
+        
+        // السماح بإعادة فتح التذكرة مرة واحدة فقط بعد إغلاق الأدمن لها
+        if (t.status === 'مغلقة وتم الرد' && t.reopenCount === 0) {
+          actionCell += ` <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-right:4px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> إعادة فتح</button>`;
         }
 
         tbody.innerHTML += `
@@ -2749,7 +2762,7 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
+            <td style="color:var(--red); font-weight:700;">${t.closeReason || '-'}</td>
             <td>${actionCell}</td>
           </tr>
         `;
@@ -2768,25 +2781,14 @@
       }
 
       myTickets.forEach(t => {
-        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">لم يتم الرد</span>';
-        if (t.status === 'أُعيد فتحه') {
-          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
-        }
+        let statusBadge = t.status === 'مفتوحة' 
+          ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
 
-        let historyHtml = '';
-        if (t.history && t.history.length > 0) {
-          t.history.forEach(h => {
-            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
-            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
-            historyHtml += `<div style="margin-bottom:6px; font-size:13px; ${colorStyle}"><strong>${senderLabel} (${h.time}):</strong> ${h.text}</div>`;
-          });
-        } else {
-          historyHtml = t.message;
-        }
-
-        let actionCell = '-';
-        if (t.status === 'تم الرد') {
-          actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
+        let actionCell = `<button class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>`;
+        
+        if (t.status === 'مغلقة وتم الرد' && t.reopenCount === 0) {
+          actionCell += ` <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-right:4px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> إعادة فتح</button>`;
         }
 
         tbody.innerHTML += `
@@ -2795,7 +2797,7 @@
             <td>${t.type}</td>
             <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="white-space: normal; min-width: 250px;">${historyHtml}</td>
+            <td style="color:var(--red); font-weight:700;">${t.closeReason || '-'}</td>
             <td>${actionCell}</td>
           </tr>
         `;
@@ -2804,14 +2806,15 @@
 
     function reopenTicket(id) {
       const ticket = db.tickets.find(t => t.id === id);
-      if (ticket) {
-        ticket.status = 'أُعيد فتحه';
+      if (ticket && ticket.reopenCount === 0) {
+        ticket.status = 'مفتوحة';
+        ticket.reopenCount = 1; // استخدام الحد المسموح (مرة واحدة فقط)
         if (!ticket.history) ticket.history = [];
-        ticket.history.push({ sender: 'user', text: 'تم إعادة فتح التذكرة لعدم حل المشكلة.', time: new Date().toLocaleString('ar-SA') });
+        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إعادة فتح التذكرة من قبل المستخدم.', time: new Date().toLocaleString('ar-SA') });
         saveDB();
         if (currentUser.role === 'charity') renderCharityTickets();
         else renderUserTickets();
-        alert('تم إعادة فتح التذكرة بنجاح لإعادة مراجعتها من قبل الإدارة.');
+        alert('تم إعادة فتح التذكرة بنجاح.');
       }
     }
 
@@ -2821,37 +2824,24 @@
       tbody.innerHTML = '';
 
       if (db.tickets.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد تذاكر استفسار أو شكاوى للمستخدمين حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تذاكر حالياً</td></tr>';
         return;
       }
 
       db.tickets.forEach(t => {
-        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">بانتظار الرد</span>';
-        if (t.status === 'أُعيد فتحه') {
-          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
-        }
-
-        let historyHtml = '';
-        if (t.history && t.history.length > 0) {
-          t.history.forEach(h => {
-            let senderLabel = h.sender === 'user' ? '👤 المستخدم' : '🛡️ الأدمن';
-            let colorStyle = h.sender === 'user' ? 'color: var(--text);' : 'color: var(--primary-dark); font-weight:700;';
-            historyHtml += `<div style="margin-bottom:4px; font-size:12px; ${colorStyle}"><strong>${senderLabel}:</strong> ${h.text}</div>`;
-          });
-        } else {
-          historyHtml = t.message;
-        }
+        let statusBadge = t.status === 'مفتوحة' 
+          ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
 
         tbody.innerHTML += `
           <tr>
             <td><strong>#${t.id}</strong></td>
-            <td>${t.username} ${t.contact ? '(' + t.contact + ')' : ''}</td>
+            <td>${t.username}</td>
             <td>${t.type}</td>
-            <td>${t.message}</td>
             <td>${statusBadge}</td>
-            <td style="white-space: normal; min-width: 220px;">${historyHtml}</td>
+            <td style="color:var(--red); font-weight:700;">${t.closeReason || '-'}</td>
             <td>
-              <button class="btn btn-primary" style="padding:6px 14px; font-size:13px;" onclick="openAdminChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>
+              <button class="btn btn-primary" style="padding:6px 14px; font-size:13px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>
             </td>
           </tr>
         `;
@@ -2859,7 +2849,7 @@
     }
 
     let activeChatTicketId = null;
-    function openAdminChatModal(id) {
+    function openChatModal(id) {
       activeChatTicketId = id;
       document.getElementById('chatTicketIdTitle').innerText = '#' + id;
       loadChatMessages();
@@ -2875,19 +2865,36 @@
 
     function loadChatMessages() {
       const container = document.getElementById('chatMessagesContainer');
+      const inputArea = document.getElementById('chatInputArea');
+      const sendBtn = document.getElementById('sendChatMessageBtn');
+      const closeBtn = document.getElementById('closeAdminTicketBtn');
+      const notice = document.getElementById('chatClosedNotice');
+
       if (!container) return;
       container.innerHTML = '';
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
       if (!ticket || !ticket.history) return;
 
+      if (ticket.status === 'مغلقة وتم الرد') {
+        inputArea.style.display = 'none';
+        sendBtn.style.display = 'none';
+        if (currentUser.role === 'admin') closeBtn.style.display = 'none';
+        notice.style.display = 'block';
+        notice.innerHTML = `<i class="fa-solid fa-lock"></i> هذه التذكرة مغلقة نهائياً. ملاحظة الإغلاق: "${ticket.closeReason || 'لا توجد ملاحظة'}"`;
+      } else {
+        inputArea.style.display = 'block';
+        sendBtn.style.display = 'inline-flex';
+        if (currentUser.role === 'admin') closeBtn.style.display = 'inline-flex';
+        notice.style.display = 'none';
+      }
+
       ticket.history.forEach(h => {
-        let isUser = h.sender === 'user';
-        let bgStyle = isUser ? 'background: var(--surface); border: 1px solid var(--border); align-self: flex-start;' : 'background: var(--primary-light); color: var(--primary-dark); align-self: flex-end;';
-        let senderName = isUser ? 'المستخدم (' + ticket.username + ')' : 'الأدمن';
+        let isMe = h.sender === currentUser.username;
+        let bgStyle = isMe ? 'background: var(--primary-light); color: var(--primary-dark); align-self: flex-end;' : 'background: var(--surface); border: 1px solid var(--border); align-self: flex-start;';
         
         container.innerHTML += `
           <div style="padding: 10px 14px; border-radius: 10px; max-width: 85%; ${bgStyle}">
-            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px;">${senderName} - ${h.time}</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 2px;">${h.sender} - ${h.time}</div>
             <div style="font-size: 14px;">${h.text}</div>
           </div>
         `;
@@ -2905,25 +2912,37 @@
       }
 
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
-      if (ticket) {
-        if (!ticket.history) ticket.history = [];
-        ticket.history.push({ sender: 'admin', text: msg, time: new Date().toLocaleString('ar-SA') });
-        ticket.reply = msg;
-        ticket.status = 'تم الرد';
+      if (ticket && ticket.status === 'مفتوحة') {
+        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: msg, time: new Date().toLocaleString('ar-SA') });
         saveDB();
         input.value = '';
         loadChatMessages();
-        renderAdminUserTickets();
+        if (currentUser.role === 'admin') renderAdminUserTickets();
+        else renderUserTickets();
       }
     }
 
-    function closeAndResolveAdminTicket() {
+    function openCloseReasonPrompt() {
+      document.getElementById('closeReasonModal').classList.add('active');
+    }
+
+    function submitCloseTicketWithReason() {
+      const reasonInput = document.getElementById('closeReasonInput');
+      if (!reasonInput) return;
+      const reason = reasonInput.value.trim();
+      if (!reason) {
+        alert('يجب على الأدمن إدخال ملاحظة أو سبب الإغلاق.');
+        return;
+      }
+
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
       if (ticket) {
-        if (!ticket.history) ticket.history = [];
-        ticket.history.push({ sender: 'admin', text: 'تم حل المشكلة وإنهاء الطلب بواسطة الإدارة.', time: new Date().toLocaleString('ar-SA') });
-        ticket.status = 'تم الرد وإغلاق الطلب';
+        ticket.status = 'مغلقة وتم الرد'; // أحمر
+        ticket.closeReason = reason;
+        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إغلاق التذكرة. ملاحظة الأدمن: ' + reason, time: new Date().toLocaleString('ar-SA') });
         saveDB();
+        reasonInput.value = '';
+        document.getElementById('closeReasonModal').classList.remove('active');
         closeAdminChatModal();
         renderAdminUserTickets();
         alert('تم إغلاق التذكرة بنجاح.');
@@ -3545,12 +3564,14 @@
       modalPhotoConfirmBtn.onclick = function() {
         const fileInput = document.getElementById('proofImagesInput');
         const mealsInput = document.getElementById('actualMealsInput');
-        if (!fileInput || fileInput.files.length === 0) {
-          alert('يرجى اختيار وإرفاق صور توثيقية أولاً.');
+        
+        // التحقق الإلزامي من عدد الوجبات وصور التوثيق عند الضغط على تم التسليم مرة واحدة فقط
+        if (!mealsInput || !mealsInput.value || parseInt(mealsInput.value) <= 0) {
+          alert('خطأ: إدخال عدد الوجبات الفعلي إلزامي عند إتمام التسليم.');
           return;
         }
-        if (!mealsInput || !mealsInput.value || parseInt(mealsInput.value) <= 0) {
-          alert('يرجى تسجيل عدد الوجبات الفعلي بشكل صحيح.');
+        if (!fileInput || fileInput.files.length === 0) {
+          alert('يرجى اختيار وإرفاق صور توثيقية أولاً.');
           return;
         }
 
