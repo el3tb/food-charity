@@ -32,6 +32,37 @@
       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     }
 
+    [data-theme="dark"] {
+      --primary: #34d399;
+      --primary-dark: #059669;
+      --primary-light: #064e3b;
+      --accent: #fbbf24;
+      --bg: #111827;
+      --surface: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #374151;
+      --red: #f87171;
+      --red-light: #450a0a;
+      --green: #34d399;
+      --green-light: #064e3b;
+      --blue: #60a5fa;
+      --blue-light: #1e3a8a;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+    }
+
+    /* منع خلفيات الإكمال التلقائي البيضاء بالدارك مود */
+    [data-theme="dark"] input:-webkit-autofill,
+    [data-theme="dark"] input:-webkit-autofill:hover, 
+    [data-theme="dark"] input:-webkit-autofill:focus, 
+    [data-theme="dark"] textarea:-webkit-autofill,
+    [data-theme="dark"] select:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #1f2937 inset !important;
+      -webkit-text-fill-color: #f3f4f6 !important;
+      caret-color: #f3f4f6 !important;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -49,6 +80,7 @@
       overflow-x: hidden;
       position: relative;
       text-align: right;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .background-scrollers {
@@ -85,8 +117,8 @@
       will-change: transform;
     }
 
-    .scroller-down .scroller-content { animation: scrollDown 22s linear infinite; }
-    .scroller-up .scroller-content { animation: scrollUp 22s linear infinite; }
+    .scroller-down .scroller-content { animation: scrollDown 14s linear infinite; }
+    .scroller-up .scroller-content { animation: scrollUp 14s linear infinite; }
 
     .scroller-track img {
       width: 100%;
@@ -96,7 +128,7 @@
       box-shadow: var(--shadow);
       flex-shrink: 0;
       border: 1px solid var(--border);
-      background-color: #fff;
+      background-color: var(--surface);
     }
 
     @keyframes scrollDown {
@@ -110,7 +142,7 @@
     }
 
     header {
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--surface);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -154,6 +186,25 @@
       display: flex;
       gap: 12px;
       align-items: center;
+    }
+
+    .theme-toggle-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .btn {
@@ -200,8 +251,8 @@
     }
 
     .btn-secondary {
-      background-color: #e2e8f0;
-      color: #475569;
+      background-color: var(--border);
+      color: var(--text);
     }
 
     .btn-glow-pulse {
@@ -272,7 +323,7 @@
     .hero-section {
       text-align: center;
       padding: 60px 24px;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--surface);
       backdrop-filter: blur(8px);
       border-radius: var(--radius);
       margin-bottom: 30px;
@@ -313,7 +364,7 @@
     }
 
     .platform-stats-wrapper {
-      background: linear-gradient(135deg, #064e3b, #047857);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       border-radius: var(--radius);
       padding: 40px 30px;
       margin-top: 45px;
@@ -397,7 +448,7 @@
       bottom: -45px;
       left: 0;
       right: 0;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.35);
       color: #ffffff;
       font-size: 13px;
       font-weight: 700;
@@ -412,7 +463,7 @@
 
     .platform-stat-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
     }
 
     .impact-cards {
@@ -446,7 +497,7 @@
 
     .steps-section {
       margin-top: 40px;
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--surface);
       padding: 40px 20px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -524,7 +575,7 @@
     }
 
     .site-footer {
-      background: linear-gradient(135deg, #064e3b, #047857);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
       padding: 50px 20px 25px 20px;
       margin-top: 60px;
@@ -611,6 +662,7 @@
       background: var(--bg);
       padding: 6px;
       border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .auth-tab {
@@ -640,26 +692,116 @@
       text-align: right;
     }
 
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     .form-control {
       width: 100%;
       padding: 12px 16px;
+      padding-left: 42px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 15px;
       outline: none;
       background-color: var(--surface);
+      color: var(--text);
       text-align: right;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
+    }
+
+    .form-control:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px var(--surface) inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--red) !important;
+      background-color: var(--red-light);
     }
 
     .form-control:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 4px var(--primary-light);
+      background-color: var(--surface);
+      color: var(--text);
     }
 
     .form-control:read-only {
-      background-color: #f1f5f9;
+      background-color: var(--bg);
       color: var(--text-muted);
       cursor: not-allowed;
+    }
+
+    .password-toggle-icon {
+      position: absolute;
+      left: 14px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+    .password-toggle-icon:hover {
+      color: var(--primary);
+    }
+
+    .password-strength-box {
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .strength-bar-container {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .strength-bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .password-hints {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.8;
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .password-hints ul {
+      margin-right: 18px;
+      margin-top: 4px;
+    }
+    .password-hints li {
+      margin-bottom: 3px;
+    }
+    .requirement-met {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .form-error-msg {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+      display: none;
+      text-align: center;
+      background: var(--red-light);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--red);
     }
 
     .dashboard-grid {
@@ -711,6 +853,7 @@
       padding: 14px 16px;
       text-align: right;
       border-bottom: 1px solid var(--border);
+      color: var(--text);
     }
 
     .data-table th {
@@ -736,6 +879,7 @@
     .badge-reported { background-color: #fee2e2; color: #dc2626; }
     .badge-resolved { background-color: #e0f2fe; color: #0284c7; }
     .badge-delivered { background-color: #f3e8ff; color: #7e22ce; }
+    .badge-deleted { background-color: #fee2e2; color: #dc2626; }
 
     #map, #pickerMap {
       height: 420px;
@@ -759,7 +903,7 @@
       bottom: 10px;
       right: 10px;
       z-index: 1000;
-      background: white;
+      background: var(--surface);
       padding: 4px 8px;
       border-radius: 6px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
@@ -781,6 +925,7 @@
       font-size: 13px;
       font-weight: 600;
       flex-wrap: wrap;
+      border: 1px solid var(--border);
     }
 
     .legend-item { display: flex; align-items: center; gap: 6px; }
@@ -789,7 +934,7 @@
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.7);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -803,12 +948,14 @@
 
     .modal-content {
       background: var(--surface);
+      color: var(--text);
       padding: 32px;
       border-radius: var(--radius);
       max-width: 440px;
       width: 100%;
       text-align: right;
       box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
     }
 
     .modal-actions {
@@ -865,7 +1012,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="light">
 
   <div class="background-scrollers">
     <div class="scroller-track scroller-down">
@@ -890,8 +1037,9 @@
       <div class="logo-text">نعمة مستدامة</div>
     </div>
     <div class="nav-buttons" id="navButtons">
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
       <button class="btn btn-outline" id="backBtn" style="display:none;" onclick="goBack()"><i class="fa-solid fa-arrow-right"></i> عودة</button>
-      <button class="btn btn-primary" id="loginNavBtn" onclick="showPage('authPage')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+      <button class="btn btn-primary" id="loginNavBtn" onclick="showPage('authPage'); switchAuthMode('login');"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
     </div>
   </header>
 
@@ -977,7 +1125,7 @@
       </div>
 
       <div style="text-align: center; margin-top: 50px;">
-        <button class="btn-glow-pulse" onclick="showPage('authPage')">
+        <button class="btn-glow-pulse" onclick="showPage('authPage'); switchAuthMode('register');">
           <i class="fa-solid fa-hand-holding-heart fa-bounce"></i> ابدأ المساهمة الآن 🤍
         </button>
       </div>
@@ -1046,33 +1194,59 @@
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
-          <input type="password" id="loginPass" class="form-control" required placeholder="ادخل كلمة المرور">
+          <div class="input-with-icon">
+            <input type="password" id="loginPass" class="form-control" required placeholder="ادخل كلمة المرور" oninput="sanitizeInputDigits(this)">
+            <i class="fa-solid fa-eye-slash password-toggle-icon" onclick="togglePasswordVisibility('loginPass', this)"></i>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>
+        <div id="loginErrorMsg" class="form-error-msg"></div>
       </form>
 
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label><i class="fa-solid fa-id-card"></i> الاسم الشخصي</label>
+          <label><i class="fa-solid fa-id-card"></i> الاسم</label>
           <input type="text" id="regFullName" class="form-control" required placeholder="ادخل اسمك الشخصي">
         </div>
         <div class="form-group">
-          <label><i class="fa-solid fa-user-tag"></i> اسم المستخدم (بالإنجليزية)</label>
-          <input type="text" id="regUser" class="form-control" required placeholder="Username" pattern="[A-Za-z0-9_]+" title="يجب أن يكون باللغة الإنجليزية وبدون مسافات">
+          <label><i class="fa-solid fa-user-tag"></i> اسم المستخدم</label>
+          <input type="text" id="regUser" class="form-control" required placeholder="ادخل اسم المستخدم" oninput="sanitizeInputDigits(this)">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-phone"></i> رقم الجوال</label>
-          <input type="tel" id="regPhone" class="form-control" required placeholder="05xxxxxxxx">
+          <input type="tel" id="regPhone" class="form-control" required placeholder="05xxxxxxxx" oninput="sanitizeInputDigits(this)">
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
-          <input type="password" id="regPass" class="form-control" required placeholder="ادخل كلمة المرور">
+          <div class="input-with-icon">
+            <input type="password" id="regPass" class="form-control" required placeholder="ادخل كلمة المرور" oninput="checkPasswordStrength(this.value); sanitizeInputDigits(this);">
+            <i class="fa-solid fa-eye-slash password-toggle-icon" onclick="togglePasswordVisibility('regPass', this)"></i>
+          </div>
+          <div class="password-strength-box">
+            <div class="strength-bar-container">
+              <div id="strengthBarFill" class="strength-bar-fill"></div>
+            </div>
+            <div id="strengthText" style="font-weight:700; margin-top:4px; font-size:11.5px; color:var(--text-muted);">قوة كلمة المرور: لم تبدأ</div>
+            <div class="password-hints">
+              🔐 <strong>متطلبات كلمة المرور:</strong> لتعزيز أمان حسابك، يجب أن تحتوي كلمة المرور على الشروط التالية:
+              <ul>
+                <li id="reqLength">8 خانات على الأقل</li>
+                <li id="reqUpperLower">حروف إنجليزية كبيرة وصغيرة (A–Z, a–z)</li>
+                <li id="reqNumber">أرقام (0–9)</li>
+                <li id="reqSymbol">رمز خاص واحد على الأقل (! @ # $ % ^ & * _ - + = ?)</li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-check-double"></i> تأكيد كلمة المرور</label>
-          <input type="password" id="regPassConfirm" class="form-control" required placeholder="أعد كتابة كلمة المرور">
+          <div class="input-with-icon">
+            <input type="password" id="regPassConfirm" class="form-control" required placeholder="أعد كتابة كلمة المرور" oninput="sanitizeInputDigits(this)">
+            <i class="fa-solid fa-eye-slash password-toggle-icon" onclick="togglePasswordVisibility('regPassConfirm', this)"></i>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;"><i class="fa-solid fa-user-plus"></i> إنشاء الحساب</button>
+        <div id="regErrorMsg" class="form-error-msg"></div>
       </form>
     </div>
   </section>
@@ -1186,7 +1360,7 @@
 
   <section id="adminDashboard" class="page-section">
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-user-shield" style="color:var(--primary);"></i> لوحة تحكم الإدارة - مراجعة الطلبات الواردة</h3>
+      <h3 class="card-title"><i class="fa-solid fa-user-shield" style="color:var(--primary);"></i>  الطلبات الواردة</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -1202,6 +1376,24 @@
             </tr>
           </thead>
           <tbody id="adminRequestsTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-trash-can" style="color:var(--red);"></i>  الطلبات المحذوفة</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>الرقم</th>
+              <th>المناسبة</th>
+              <th>نوع الطعام</th>
+              <th>حالة الحذف والسبب</th>
+            </tr>
+          </thead>
+          <tbody id="adminDeletedRequestsTable">
           </tbody>
         </table>
       </div>
@@ -1248,11 +1440,11 @@
 
     <div class="card">
       <h3 class="card-title"><i class="fa-solid fa-users-gear" style="color:var(--primary);"></i> إدارة المستخدمين</h3>
-      <form id="adminUserForm" onsubmit="handleAdminAddUser(event)" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+      <form id="adminUserForm" onsubmit="handleAdminAddUser(event)" style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
         <input type="text" id="newFullName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="الاسم الشخصي">
-        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="اسم المستخدم بالإنجليزية">
-        <input type="text" id="newUserPass" class="form-control" style="flex: 1; min-width: 130px;" required placeholder="كلمة المرور">
-        <input type="text" id="newUserPhone" class="form-control" style="flex: 1; min-width: 130px;" placeholder="رقم الجوال">
+        <input type="text" id="newUserName" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="اسم المستخدم" oninput="sanitizeInputDigits(this)">
+        <input type="text" id="newUserPass" class="form-control" style="flex: 1; min-width: 130px;" required placeholder="كلمة المرور" oninput="sanitizeInputDigits(this)">
+        <input type="text" id="newUserPhone" class="form-control" style="flex: 1; min-width: 130px;" placeholder="رقم الجوال" oninput="sanitizeInputDigits(this)">
         <select id="newUserRole" class="form-control" style="flex: 1; min-width: 120px;">
           <option value="user">متبرع</option>
           <option value="charity">جمعية</option>
@@ -1260,6 +1452,7 @@
         </select>
         <button type="submit" class="btn btn-primary" style="white-space: nowrap;"><i class="fa-solid fa-user-plus"></i> إضافة</button>
       </form>
+      <div id="adminUserErrorMsg" class="form-error-msg" style="margin-bottom: 15px;"></div>
 
       <div class="table-responsive">
         <table class="data-table">
@@ -1376,6 +1569,20 @@
       <div class="modal-actions">
         <button class="btn btn-danger" id="modalRejectBtn">تأكيد الرفض</button>
         <button class="btn btn-secondary" onclick="closeRejectModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adminDeleteModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--red);"><i class="fa-solid fa-trash-can"></i> حذف الطلب نهائياً</h3>
+      <div class="form-group">
+        <label>سبب الحذف:</label>
+        <textarea id="adminDeleteReasonInput" class="form-control" rows="3" required placeholder="اكتب سبب حذف الطلب من الإدارة..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="modalAdminDeleteBtn">تأكيد الحذف</button>
+        <button class="btn btn-secondary" onclick="closeAdminDeleteModal()">إلغاء</button>
       </div>
     </div>
   </div>
@@ -1497,7 +1704,8 @@
           status: 'delivered',
           assignedTo: 'charity1',
           rejectReason: '',
-          reportReason: ''
+          reportReason: '',
+          deleteReason: ''
         }
       ],
       surveys: JSON.parse(localStorage.getItem('nd_surveys')) || []
@@ -1505,12 +1713,29 @@
 
     let currentUser = JSON.parse(sessionStorage.getItem('nd_current_user')) || null;
     let currentPage = sessionStorage.getItem('nd_current_page') || 'homePage';
-    let previousPage = 'homePage';
     let map = null;
     let mapMarkers = [];
     let pickerMap = null;
     let pickerMarker = null;
     let isLocationLocked = false;
+    let currentTheme = localStorage.getItem('nd_theme') || 'light';
+
+    document.body.setAttribute('data-theme', currentTheme);
+    updateThemeToggleIcon();
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('nd_theme', currentTheme);
+      updateThemeToggleIcon();
+    }
+
+    function updateThemeToggleIcon() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.innerHTML = currentTheme === 'dark' ? '<i class="fa-solid fa-sun" style="color:#fbbf24;"></i>' : '<i class="fa-solid fa-moon"></i>';
+      }
+    }
 
     let idleTimer = null;
     const IDLE_TIMEOUT_MS = 15 * 60 * 1000; 
@@ -1543,6 +1768,12 @@
         sessionStorage.removeItem('nd_current_user');
         sessionStorage.removeItem('nd_current_page');
       }
+    }
+
+    function sanitizeInputDigits(inputEl) {
+      if (!inputEl) return;
+      const arabicNumbersMap = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+      inputEl.value = inputEl.value.replace(/[٠-٩]/g, w => arabicNumbersMap[w]);
     }
 
     function animateCounters() {
@@ -1579,11 +1810,11 @@
     function initInfiniteScrollers() {
       const downContainer = document.getElementById('scrollerDownContent');
       const upContainer = document.getElementById('scrollerUpContent');
-      if (downContainer && downContainer.children.length > 0) {
-        downContainer.innerHTML += downContainer.innerHTML + downContainer.innerHTML + downContainer.innerHTML;
+      if (downContainer && downContainer.children.length <= 3) {
+        downContainer.innerHTML += downContainer.innerHTML + downContainer.innerHTML;
       }
-      if (upContainer && upContainer.children.length > 0) {
-        upContainer.innerHTML += upContainer.innerHTML + upContainer.innerHTML + upContainer.innerHTML;
+      if (upContainer && upContainer.children.length <= 3) {
+        upContainer.innerHTML += upContainer.innerHTML + upContainer.innerHTML;
       }
     }
 
@@ -1753,6 +1984,99 @@
       }
     }
 
+    function clearAllForms() {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const createReqForm = document.getElementById('createRequestForm');
+      const adminUserForm = document.getElementById('adminUserForm');
+
+      if (loginForm) loginForm.reset();
+      if (registerForm) registerForm.reset();
+      if (createReqForm) createReqForm.reset();
+      if (adminUserForm) adminUserForm.reset();
+      
+      document.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-invalid'));
+      document.querySelectorAll('.form-error-msg').forEach(el => { el.style.display = 'none'; el.innerText = ''; });
+
+      const fillBar = document.getElementById('strengthBarFill');
+      const textBar = document.getElementById('strengthText');
+      if (fillBar) { fillBar.style.width = '0%'; fillBar.style.backgroundColor = 'transparent'; }
+      if (textBar) { textBar.innerText = 'قوة كلمة المرور: لم تبدأ'; textBar.style.color = 'var(--text-muted)'; }
+      
+      ['reqLength', 'reqUpperLower', 'reqNumber', 'reqSymbol'].forEach(id => {
+        const li = document.getElementById(id);
+        if (li) li.classList.remove('requirement-met');
+      });
+    }
+
+    function togglePasswordVisibility(fieldId, iconEl) {
+      const inputField = document.getElementById(fieldId);
+      if (!inputField) return;
+      if (inputField.type === 'password') {
+        inputField.type = 'text';
+        iconEl.classList.remove('fa-eye-slash');
+        iconEl.classList.add('fa-eye');
+      } else {
+        inputField.type = 'password';
+        iconEl.classList.remove('fa-eye');
+        iconEl.classList.add('fa-eye-slash');
+      }
+    }
+
+    function checkPasswordStrength(password) {
+      const fillBar = document.getElementById('strengthBarFill');
+      const textBar = document.getElementById('strengthText');
+      if (!fillBar || !textBar) return 0;
+
+      if (!password || password.trim() === '') {
+        fillBar.style.width = '0%';
+        fillBar.style.backgroundColor = 'transparent';
+        textBar.innerText = 'قوة كلمة المرور: لم تبدأ';
+        textBar.style.color = 'var(--text-muted)';
+        ['reqLength', 'reqUpperLower', 'reqNumber', 'reqSymbol'].forEach(id => {
+          const li = document.getElementById(id);
+          if (li) li.classList.remove('requirement-met');
+        });
+        return 0;
+      }
+
+      const hasLength = password.length >= 8;
+      const hasUpperLower = /[A-Z]/.test(password) && /[a-z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSymbol = /[^A-Za-z0-9]/.test(password);
+
+      document.getElementById('reqLength').classList.toggle('requirement-met', hasLength);
+      document.getElementById('reqUpperLower').classList.toggle('requirement-met', hasUpperLower);
+      document.getElementById('reqNumber').classList.toggle('requirement-met', hasNumber);
+      document.getElementById('reqSymbol').classList.toggle('requirement-met', hasSymbol);
+
+      let metCount = [hasLength, hasUpperLower, hasNumber, hasSymbol].filter(Boolean).length;
+
+      if (metCount <= 1) {
+        fillBar.style.width = '25%';
+        fillBar.style.backgroundColor = '#ef4444';
+        textBar.innerText = 'قوة كلمة المرور: ضعيفة جداً';
+        textBar.style.color = '#ef4444';
+      } else if (metCount <= 3) {
+        fillBar.style.width = '65%';
+        fillBar.style.backgroundColor = '#f59e0b';
+        textBar.innerText = 'قوة كلمة المرور: متوسطة';
+        textBar.style.color = '#f59e0b';
+      } else {
+        fillBar.style.width = '100%';
+        fillBar.style.backgroundColor = '#10b981';
+        textBar.innerText = 'قوة كلمة المرور: قوية وممتازة متوافقة مع الشروط تماماً!';
+        textBar.style.color = '#10b981';
+      }
+
+      return metCount;
+    }
+
+    function containsArabic(text) {
+      const arabicPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+      return arabicPattern.test(text);
+    }
+
     function showPage(pageId) {
       if (currentPage !== pageId) {
         if (currentPage === 'homePage') {
@@ -1764,6 +2088,7 @@
       }
 
       saveSession();
+      clearAllForms();
 
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
       const activeEl = document.getElementById(pageId);
@@ -1808,6 +2133,7 @@
 
       if (pageId === 'adminDashboard') {
         renderAdminTable();
+        renderAdminDeletedTable();
         renderAdminUsers();
         renderAdminReports();
         renderAdminSurveys();
@@ -1826,6 +2152,7 @@
     }
 
     function switchAuthMode(mode) {
+      clearAllForms();
       document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
       document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
@@ -1834,39 +2161,123 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById('loginUser').value.trim();
-      const p = document.getElementById('loginPass').value.trim();
+      const uInput = document.getElementById('loginUser');
+      const pInput = document.getElementById('loginPass');
+      const errorMsg = document.getElementById('loginErrorMsg');
+
+      uInput.classList.remove('is-invalid');
+      pInput.classList.remove('is-invalid');
+      errorMsg.style.display = 'none';
+      errorMsg.innerText = '';
+
+      const u = uInput.value.trim();
+      const p = pInput.value.trim();
+
+      let hasError = false;
+      let errorText = '';
+
+      if (containsArabic(u)) {
+        uInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: اسم المستخدم لا يجب أن يحتوي على أحرف عربية.';
+      } else if (containsArabic(p)) {
+        pInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: كلمة المرور لا يجب أن تحتوي على أحرف عربية.';
+      }
+
+      if (hasError) {
+        errorMsg.innerText = errorText;
+        errorMsg.style.display = 'block';
+        return;
+      }
 
       const user = db.users.find(x => x.username === u && x.password === p);
       if (!user) {
-        alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+        uInput.classList.add('is-invalid');
+        pInput.classList.add('is-invalid');
+        errorMsg.innerText = 'خطأ: اسم المستخدم أو كلمة المرور غير صحيحة.';
+        errorMsg.style.display = 'block';
         return;
       }
 
       if (user.banned) {
-        alert('عذراً، هذا الحساب محظور نهائياً من النظام.');
+        errorMsg.innerText = 'عذراً، هذا الحساب محظور نهائياً من النظام.';
+        errorMsg.style.display = 'block';
         return;
       }
 
       currentUser = user;
       saveSession();
       updateNav();
-      document.getElementById('loginForm').reset();
+      clearAllForms();
       resetIdleTimer();
       redirectUser();
     }
 
     function handleRegister(e) {
       e.preventDefault();
-      const fullName = document.getElementById('regFullName').value.trim();
-      const u = document.getElementById('regUser').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const p1 = document.getElementById('regPass').value.trim();
-      const p2 = document.getElementById('regPassConfirm').value.trim();
+      const fullNameInput = document.getElementById('regFullName');
+      const uInput = document.getElementById('regUser');
+      const phoneInput = document.getElementById('regPhone');
+      const p1Input = document.getElementById('regPass');
+      const p2Input = document.getElementById('regPassConfirm');
+      const errorMsg = document.getElementById('regErrorMsg');
 
-      if (p1 !== p2) return alert('كلمات المرور غير متطابقة');
-      if (db.users.some(x => x.username === u)) return alert('اسم المستخدم (Username) مُستخدم مسبقاً');
-      if (db.users.some(x => x.phone === phone)) return alert('رقم الجوال هذا مُستخدم مسبقاً في حساب آخر');
+      [fullNameInput, uInput, phoneInput, p1Input, p2Input].forEach(el => el.classList.remove('is-invalid'));
+      errorMsg.style.display = 'none';
+      errorMsg.innerText = '';
+
+      const fullName = fullNameInput.value.trim();
+      const u = uInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const p1 = p1Input.value.trim();
+      const p2 = p2Input.value.trim();
+
+      let strengthCount = checkPasswordStrength(p1);
+
+      let hasError = false;
+      let errorText = '';
+
+      if (containsArabic(u)) {
+        uInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية وبدون أحرف أو أرقام عربية.';
+      } else if (containsArabic(p1) || containsArabic(p2)) {
+        p1Input.classList.add('is-invalid');
+        p2Input.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: كلمة المرور يجب أن تكون باللغة الإنجليزية والرموز الإنجليزية المعتمدة.';
+      } else if (containsArabic(phone)) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال يجب أن يتكون من أرقام إنجليزية صحيحة.';
+      } else if (strengthCount < 4) {
+        p1Input.classList.add('is-invalid');
+        hasError = true;
+        errorText = strengthCount <= 1 
+          ? 'خطأ: رفض إنشاء الحساب نظراً لأن مستوى كلمة المرور (ضعيف جداً) ولم يستوفي كافة الشروط المطلوبة.' 
+          : 'خطأ: رفض إنشاء الحساب نظراً لأن مستوى كلمة المرور (متوسط) ويجب استيفاء جميع شروط الأمان لتصبح قوية.';
+      } else if (p1 !== p2) {
+        p1Input.classList.add('is-invalid');
+        p2Input.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: كلمتا المرور غير متطابقتين.';
+      } else if (db.users.some(x => x.username === u)) {
+        uInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: اسم المستخدم (Username) مُستخدم مسبقاً.';
+      } else if (db.users.some(x => x.phone === phone)) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال هذا مُستخدم مسبقاً في حساب آخر.';
+      }
+
+      if (hasError) {
+        errorMsg.innerText = errorText;
+        errorMsg.style.display = 'block';
+        return;
+      }
 
       const newUser = { username: u, fullName: fullName, password: p1, phone: phone, role: 'user', banned: false };
       db.users.push(newUser);
@@ -1874,7 +2285,7 @@
       currentUser = newUser;
       saveSession();
       updateNav();
-      document.getElementById('registerForm').reset();
+      clearAllForms();
       resetIdleTimer();
       redirectUser();
     }
@@ -1901,6 +2312,7 @@
       if (!container) return;
       if (currentUser) {
         container.innerHTML = `
+          <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
           <div class="user-info-badge">
             <i class="fa-solid fa-circle-user"></i>
             <span>مرحباً، ${currentUser.fullName || currentUser.name || currentUser.username}</span>
@@ -1909,10 +2321,12 @@
         `;
       } else {
         container.innerHTML = `
+          <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
           <button class="btn btn-outline" id="backBtn" style="display:none;" onclick="goBack()"><i class="fa-solid fa-arrow-right"></i> عودة</button>
-          <button class="btn btn-primary" id="loginNavBtn" onclick="showPage('authPage')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+          <button class="btn btn-primary" id="loginNavBtn" onclick="showPage('authPage'); switchAuthMode('login');"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
         `;
       }
+      updateThemeToggleIcon();
     }
 
     function logout() {
@@ -1920,6 +2334,7 @@
       currentPage = 'homePage';
       if (idleTimer) clearTimeout(idleTimer);
       saveSession();
+      clearAllForms();
       updateNav();
       showPage('homePage');
     }
@@ -1975,7 +2390,8 @@
         status: 'pending',
         assignedTo: null,
         rejectReason: '',
-        reportReason: ''
+        reportReason: '',
+        deleteReason: ''
       };
 
       db.requests.push(newReq);
@@ -2004,10 +2420,11 @@
       const impactScoreEl = document.getElementById('statImpactScore');
       const donorBadgeTitleEl = document.getElementById('donorBadgeTitle');
 
-      if (totalDonationsEl) totalDonationsEl.innerText = myRequests.length;
-      if (mealsSavedEl) mealsSavedEl.innerText = (myRequests.length * 15) + ' وجبة';
+      const activeRequestsCount = myRequests.filter(r => r.status !== 'deleted').length;
+      if (totalDonationsEl) totalDonationsEl.innerText = activeRequestsCount;
+      if (mealsSavedEl) mealsSavedEl.innerText = (activeRequestsCount * 15) + ' وجبة';
       
-      const badgeTitle = getDonorBadgeTitle(myRequests.length);
+      const badgeTitle = getDonorBadgeTitle(activeRequestsCount);
       if (impactScoreEl) impactScoreEl.innerText = badgeTitle;
       if (donorBadgeTitleEl) donorBadgeTitleEl.innerText = badgeTitle;
 
@@ -2020,7 +2437,9 @@
         let statusBadge = '<span class="badge badge-pending"><i class="fa-solid fa-clock"></i> تحت المراجعة</span>';
         let actionCell = '-';
 
-        if (r.status === 'approved') {
+        if (r.status === 'deleted') {
+          statusBadge = `<span class="badge badge-deleted"><i class="fa-solid fa-trash"></i> محذوف (السبب: ${r.deleteReason || 'من الإدارة'})</span>`;
+        } else if (r.status === 'approved') {
           if (r.assignedTo) {
             const charityUser = db.users.find(x => x.username === r.assignedTo);
             const charityDisplayName = charityUser ? (charityUser.name || charityUser.fullName || charityUser.username) : r.assignedTo;
@@ -2062,14 +2481,14 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const pendingAndApproved = db.requests.filter(r => r.status !== 'reported');
+      const activeRequests = db.requests.filter(r => r.status !== 'deleted' && r.status !== 'reported');
 
-      if (pendingAndApproved.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد طلبات حالياً</td></tr>';
+      if (activeRequests.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد طلبات نشطة حالياً</td></tr>';
         return;
       }
 
-      pendingAndApproved.forEach(r => {
+      activeRequests.forEach(r => {
         let statusArabic = '';
         let badgeClass = '';
         if (r.status === 'pending') { statusArabic = 'تحت المراجعة'; badgeClass = 'badge-pending'; }
@@ -2093,13 +2512,71 @@
             <td><span class="badge ${badgeClass}">${statusArabic}</span></td>
             <td>
               ${r.status === 'pending' ? `
-                <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="approveRequest(${r.id})">قبول</button>
-                <button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openRejectModal(${r.id})">رفض</button>
-              ` : '<span style="color:var(--text-muted); font-size:12px;">معتمد</span>'}
+                <button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="approveRequest(${r.id})">قبول</button>
+                <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="openRejectModal(${r.id})">رفض</button>
+              ` : '<span style="color:var(--text-muted); font-size:11px;">معتمد</span>'}
+              <button class="btn btn-danger" style="padding:4px 8px; font-size:11px; margin-right:4px;" onclick="openAdminDeleteModal(${r.id})"><i class="fa-solid fa-trash-can"></i> حذف</button>
             </td>
           </tr>
         `;
       });
+    }
+
+    function renderAdminDeletedTable() {
+      const tbody = document.getElementById('adminDeletedRequestsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const deletedRequests = db.requests.filter(r => r.status === 'deleted');
+
+      if (deletedRequests.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد طلبات محذوفة في الأرشيف</td></tr>';
+        return;
+      }
+
+      deletedRequests.forEach(r => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.title}</td>
+            <td>${r.foodType}</td>
+            <td style="color:var(--red); font-weight:600;"><i class="fa-solid fa-circle-exclamation"></i> سبب الحذف: ${r.deleteReason || 'بدون سبب'}</td>
+          </tr>
+        `;
+      });
+    }
+
+    let selectedAdminDeleteId = null;
+    function openAdminDeleteModal(id) {
+      selectedAdminDeleteId = id;
+      document.getElementById('adminDeleteModal').classList.add('active');
+    }
+    function closeAdminDeleteModal() {
+      document.getElementById('adminDeleteModal').classList.remove('active');
+      const input = document.getElementById('adminDeleteReasonInput');
+      if (input) input.value = '';
+      selectedAdminDeleteId = null;
+    }
+
+    const modalAdminDeleteBtn = document.getElementById('modalAdminDeleteBtn');
+    if (modalAdminDeleteBtn) {
+      modalAdminDeleteBtn.onclick = function() {
+        const reasonInput = document.getElementById('adminDeleteReasonInput');
+        if (!reasonInput) return;
+        const reason = reasonInput.value.trim();
+        if (!reason) return alert('يرجى كتابة سبب الحذف');
+
+        const req = db.requests.find(r => r.id === selectedAdminDeleteId);
+        if (req) {
+          req.status = 'deleted';
+          req.deleteReason = reason;
+          saveDB();
+          closeAdminDeleteModal();
+          renderAdminTable();
+          renderAdminDeletedTable();
+          alert('تم حذف الطلب ونقله إلى قسم الطلبات المحذوفة بنجاح.');
+        }
+      };
     }
 
     function approveRequest(id) {
@@ -2120,6 +2597,8 @@
     }
     function closeRejectModal() {
       document.getElementById('rejectModal').classList.remove('active');
+      const rejectInput = document.getElementById('rejectReasonInput');
+      if (rejectInput) rejectInput.value = '';
       selectedRejectId = null;
     }
 
@@ -2171,14 +2650,53 @@
 
     function handleAdminAddUser(e) {
       e.preventDefault();
-      const fullName = document.getElementById('newFullName').value.trim();
-      const u = document.getElementById('newUserName').value.trim();
-      const p = document.getElementById('newUserPass').value.trim();
-      const phone = document.getElementById('newUserPhone').value.trim();
-      const role = document.getElementById('newUserRole').value;
+      const fullNameInput = document.getElementById('newFullName');
+      const uInput = document.getElementById('newUserName');
+      const pInput = document.getElementById('newUserPass');
+      const phoneInput = document.getElementById('newUserPhone');
+      const roleSelect = document.getElementById('newUserRole');
+      const errorMsg = document.getElementById('adminUserErrorMsg');
 
-      if (db.users.some(x => x.username === u)) return alert('اسم المستخدم موجود مسبقاً');
-      if (phone && db.users.some(x => x.phone === phone)) return alert('رقم الجوال مستخدم لحساب آخر');
+      [fullNameInput, uInput, pInput, phoneInput].forEach(el => el.classList.remove('is-invalid'));
+      errorMsg.style.display = 'none';
+      errorMsg.innerText = '';
+
+      const fullName = fullNameInput.value.trim();
+      const u = uInput.value.trim();
+      const p = pInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const role = roleSelect.value;
+
+      let hasError = false;
+      let errorText = '';
+
+      if (containsArabic(u)) {
+        uInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية حصراً.';
+      } else if (containsArabic(p)) {
+        pInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: كلمة المرور يجب أن تكون باللغة الإنجليزية.';
+      } else if (phone && containsArabic(phone)) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال يجب أن يكون أرقاماً إنجليزية صحيحة.';
+      } else if (db.users.some(x => x.username === u)) {
+        uInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: اسم المستخدم موجود مسبقاً.';
+      } else if (phone && db.users.some(x => x.phone === phone)) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال مستخدم لحساب آخر.';
+      }
+
+      if (hasError) {
+        errorMsg.innerText = errorText;
+        errorMsg.style.display = 'block';
+        return;
+      }
 
       db.users.push({ username: u, fullName: fullName, password: p, phone: phone, role: role, name: role === 'charity' ? fullName : undefined, banned: false });
       saveDB();
@@ -2344,17 +2862,29 @@
 
       myAssigned.forEach(r => {
         const coords = r.mapLink.split(',');
-        const donorUser = db.users.find(x => x.username === r.username);
-        const donorDisplayName = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
-
+        
+        let donorDisplayCol = '-';
+        let phoneDisplayCol = '-';
         let deliverActionBtn = '';
         let reportActionBtn = '';
 
-        if (r.status === 'delivered') {
-          deliverActionBtn = '<span class="badge badge-delivered">تم التوصيل</span>';
+        if (r.status === 'deleted') {
+          donorDisplayCol = '<span style="color:var(--red); font-weight:700;">محذوف من الإدارة</span>';
+          phoneDisplayCol = `<span style="color:var(--red); font-size:12px;">السبب: ${r.deleteReason || 'غير محدد'}</span>`;
+          deliverActionBtn = '<span class="badge badge-deleted">تم الحذف</span>';
         } else {
-          deliverActionBtn = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="markAsDelivered(${r.id})"><i class="fa-solid fa-check"></i> تم التوصيل</button>`;
-          reportActionBtn = `<button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>`;
+          const donorUser = db.users.find(x => x.username === r.username);
+          donorDisplayCol = donorUser ? (donorUser.fullName || donorUser.name || donorUser.username) : r.username;
+          phoneDisplayCol = `<a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a>`;
+
+          if (r.status === 'delivered') {
+            donorDisplayCol = '<span style="color:var(--text-muted);">[تم إخفاء بيانات العميل لحماية الخصوصية]</span>';
+            phoneDisplayCol = '<span style="color:var(--text-muted);">[مخفي]</span>';
+            deliverActionBtn = '<span class="badge badge-delivered">تم التوصيل</span>';
+          } else {
+            deliverActionBtn = `<button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="markAsDelivered(${r.id})"><i class="fa-solid fa-check"></i> تم التوصيل</button>`;
+            reportActionBtn = `<button class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="openReportModal(${r.id})"><i class="fa-solid fa-triangle-exclamation"></i> إبلاغ</button>`;
+          }
         }
 
         tbody.innerHTML += `
@@ -2362,8 +2892,8 @@
             <td><strong>#${r.id}</strong></td>
             <td>${r.title}</td>
             <td>${r.foodType}</td>
-            <td>${donorDisplayName}</td>
-            <td><a href="javascript:void(0)" onclick="openContactModal('${r.phone}')" class="location-link" style="color:var(--text); text-decoration:underline;">${r.phone}</a></td>
+            <td>${donorDisplayCol}</td>
+            <td>${phoneDisplayCol}</td>
             <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a></td>
             <td>
               ${deliverActionBtn}
@@ -2430,6 +2960,8 @@
     function closeReportModal() {
       const modalEl = document.getElementById('reportModal');
       if (modalEl) modalEl.classList.remove('active');
+      const reportInput = document.getElementById('reportReasonInput');
+      if (reportInput) reportInput.value = '';
       selectedReportId = null;
     }
 
