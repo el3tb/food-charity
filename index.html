@@ -52,6 +52,16 @@
       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
     }
 
+    [data-theme="dark"] .leaflet-popup-content-wrapper, 
+    [data-theme="dark"] .leaflet-popup-tip {
+      background-color: #1f2937 !important;
+      color: #f3f4f6 !important;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .leaflet-popup-content h4 {
+      color: #f3f4f6 !important;
+    }
+
     [data-theme="dark"] input:-webkit-autofill,
     [data-theme="dark"] input:-webkit-autofill:hover, 
     [data-theme="dark"] input:-webkit-autofill:focus, 
@@ -573,6 +583,21 @@
       text-align: right;
     }
 
+    .public-inquiries-box {
+      margin-top: 50px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: right;
+      position: relative;
+      overflow: hidden;
+    }
+
     .site-footer {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
@@ -1003,6 +1028,32 @@
       font-weight: 600;
     }
 
+    .success-fly-anim {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white;
+      padding: 14px 24px;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      z-index: 100;
+      animation: flyUpAndFade 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes flyUpAndFade {
+      0% { opacity: 0; transform: translateY(40px) scale(0.8); }
+      20% { opacity: 1; transform: translateY(0) scale(1); }
+      80% { opacity: 1; transform: translateY(-30px) scale(1); }
+      100% { opacity: 0; transform: translateY(-80px) scale(0.9); }
+    }
+
     @media (max-width: 900px) {
       .dashboard-grid { grid-template-columns: 1fr; }
       .scroller-track { display: none; }
@@ -1129,8 +1180,33 @@
           <i class="fa-solid fa-hand-holding-heart fa-bounce"></i> ابدأ المساهمة الآن 🤍
         </button>
       </div>
-
     </div>
+
+    <div class="public-inquiries-box" id="publicInquiryBoxContainer">
+      <h3 style="font-size: 22px; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
+        <i class="fa-solid fa-headset"></i> هل لديك استفسار أو ترغب بالتواصل معنا؟
+      </h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">اترك استفسارك أو رسالتك وسنقوم بالرد عليك في أقرب وقت.</p>
+      
+      <form onsubmit="handlePublicInquiry(event)">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <div class="form-group">
+            <label>الاسم الكامل:</label>
+            <input type="text" id="publicName" class="form-control" required placeholder="ادخل اسمك">
+          </div>
+          <div class="form-group">
+            <label>رقم الجوال أو البريد الإلكتروني:</label>
+            <input type="text" id="publicContact" class="form-control" required placeholder="05xxxxxxxx أو البريد الإلكتروني">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>نص الرسالة أو الاستفسار:</label>
+          <textarea id="publicMessage" class="form-control" rows="3" required placeholder="اكتب استفسارك هنا..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding: 12px 28px;"><i class="fa-solid fa-paper-plane"></i> إرسال الاستفسار</button>
+      </form>
+    </div>
+
   </section>
 
   <section id="aboutPlatformPage" class="page-section">
@@ -1304,6 +1380,47 @@
       </div>
 
       <div class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--primary);"></i> التذاكر والاستفسارات والشكاوى الفنية</h3>
+        
+        <form onsubmit="handleUserTicketSubmit(event)" style="background: var(--bg); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 25px;">
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text);">رفع تذكرة جديدة (استفسار / شكوى / خلل تقني)</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>نوع التذكرة:</label>
+              <select id="ticketType" class="form-control" required style="cursor: pointer;">
+                <option value="استفسار">استفسار عام</option>
+                <option value="شكوى">شكوى</option>
+                <option value="خلل تقني">خلل تقني بالموقع</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>تفاصيل المشكلة أو الاستفسار:</label>
+            <textarea id="ticketMessage" class="form-control" rows="3" required placeholder="اكتب تفاصيل طلبك..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;"><i class="fa-solid fa-paper-plane"></i> إرسال التذكرة للأدمن</button>
+        </form>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكرك السابقة وردود الإدارة</h4>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>رقم التذكرة</th>
+                <th>النوع</th>
+                <th>الرسالة</th>
+                <th>حالة الرد</th>
+                <th>رد الإدارة</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
+            <tbody id="userTicketsTable">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column: 1 / -1;">
         <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> سجل طلباتي ومساهماتك</h3>
         <div class="table-responsive">
           <table class="data-table">
@@ -1313,7 +1430,7 @@
                 <th>المناسبة</th>
                 <th>نوع الطعام</th>
                 <th>التاريخ</th>
-                <th>الحالة</th>
+                <th>حالة الطلب</th>
                 <th>الإجراء / التقييم</th>
               </tr>
             </thead>
@@ -1343,6 +1460,45 @@
             </tr>
           </thead>
           <tbody id="adminRequestsTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-envelope-open-text" style="color:var(--primary);"></i> الاستفسارات العامة</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>المرسل</th>
+              <th>وسيلة التواصل</th>
+              <th>الرسالة</th>
+              <th>طريقة التواصل للرد</th>
+            </tr>
+          </thead>
+          <tbody id="adminPublicInquiriesTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>رقم التذكرة</th>
+              <th>المستخدم</th>
+              <th>النوع</th>
+              <th>الرسالة</th>
+              <th>حالة الرد</th>
+              <th>رد الأدمن</th>
+              <th>إجراء الرد والإغلاق</th>
+            </tr>
+          </thead>
+          <tbody id="adminUserTicketsTable">
           </tbody>
         </table>
       </div>
@@ -1487,6 +1643,47 @@
         </table>
       </div>
     </div>
+
+    <div class="card">
+      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--primary);"></i> تذاكر الدعم والاستفسارات الفنية</h3>
+      
+      <form onsubmit="handleUserTicketSubmit(event)" style="background: var(--bg); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 25px;">
+        <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text);">رفع تذكرة جديدة (استفسار / شكوى / خلل تقني)</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>نوع التذكرة:</label>
+            <select id="ticketType" class="form-control" required style="cursor: pointer;">
+              <option value="استفسار">استفسار عام</option>
+              <option value="شكوى">شكوى</option>
+              <option value="خلل تقني">خلل تقني بالموقع</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>تفاصيل المشكلة أو الاستفسار:</label>
+          <textarea id="ticketMessage" class="form-control" rows="3" required placeholder="اكتب تفاصيل طلبك..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;"><i class="fa-solid fa-paper-plane"></i> إرسال التذكرة للأدمن</button>
+      </form>
+
+      <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text);">سجل تذاكر الجمعية وردود الإدارة</h4>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>رقم التذكرة</th>
+              <th>النوع</th>
+              <th>الرسالة</th>
+              <th>حالة الرد</th>
+              <th>رد الإدارة</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody id="charityTicketsTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <footer class="site-footer">
@@ -1587,7 +1784,6 @@
     <div class="modal-content" style="max-width: 500px; text-align: center;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-images"></i> سجل صور توثيق الطلب</h3>
       <div id="adminPhotosContainer" style="display: flex; flex-direction: column; gap: 15px; max-height: 350px; overflow-y: auto; text-align: right;">
-        <!-- يتم تعبئتها ديناميكياً -->
       </div>
       <div style="margin-top: 20px;">
         <button class="btn btn-secondary" onclick="closeAdminViewPhotosModal()" style="padding: 8px 24px;">إغلاق</button>
@@ -1646,7 +1842,14 @@
     <div class="modal-content" style="max-width: 480px;">
       <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary); text-align:center;"><i class="fa-solid fa-award"></i> مستويات ألقاب العطاء المجتمعي</h3>
       <p style="color:var(--text-muted); font-size:14px; line-height: 1.8; margin-bottom: 20px;">
-        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة.
+        نظام الألقاب مصمم لتحفيز الداعمين وتقدير مساهماتهم الجليلة في حفظ النعمة بحائل وفق عدد التبرعات المنجزة:
+        <br><br>
+        1️⃣ <strong>مبتدئ:</strong> من 0 إلى 4 تبرعات.<br>
+        2️⃣ <strong>مُبادر فخر:</strong> 5 تبرعات فأكثر.<br>
+        3️⃣ <strong>سفير العطاء:</strong> 20 تبرعاً فأكثر.<br>
+        4️⃣ <strong>صانع الأثر:</strong> 50 تبرعاً فأكثر.<br>
+        5️⃣ <strong>بطل الاستدامة:</strong> 100 تبرع فأكثر.<br>
+        6️⃣ <strong>أسطورة الكرم:</strong> 200 تبرع فأكثر.
       </p>
       <div style="text-align: center;">
         <button class="btn btn-primary" onclick="closeBadgeInfoModal()">حسناً، فهمت</button>
@@ -1666,6 +1869,20 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="adminReplyModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:16px; font-size:20px; font-weight:800; color:var(--primary);"><i class="fa-solid fa-reply"></i> الرد على التذكرة وإغلاقها</h3>
+      <div class="form-group">
+        <label>نص الرد:</label>
+        <textarea id="adminReplyText" class="form-control" rows="4" required placeholder="اكتب الرد الموجه للمستخدم..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalAdminReplyBtn">إرسال الرد وإغلاق التذكرة</button>
+        <button class="btn btn-secondary" onclick="closeAdminReplyModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://npmcdn.com/flatpickr/dist/l10n/ar.js"></script>
@@ -1679,7 +1896,7 @@
       ],
       requests: JSON.parse(localStorage.getItem('nd_requests')) || [
         {
-          id: 1,
+          id: 47,
           username: 'user1',
           phone: '0555555555',
           title: 'حفل عشاء في حائل',
@@ -1697,7 +1914,9 @@
           deliveredPhoto: 'https://via.placeholder.com/250x150?text=Food_Delivered_Sample'
         }
       ],
-      surveys: JSON.parse(localStorage.getItem('nd_surveys')) || []
+      surveys: JSON.parse(localStorage.getItem('nd_surveys')) || [],
+      publicInquiries: JSON.parse(localStorage.getItem('nd_public_inquiries')) || [],
+      tickets: JSON.parse(localStorage.getItem('nd_tickets')) || []
     };
 
     let currentUser = JSON.parse(sessionStorage.getItem('nd_current_user')) || null;
@@ -1708,7 +1927,6 @@
     let pickerMarker = null;
     let isLocationLocked = false;
     
-    // الوضع الافتراضي عند فتح الموقع دائماً هو Light Mode (لا نحفظ الـ theme بالـ localStorage لكي يعود طبيعياً عند الإغلاق والرجوع)
     let currentTheme = 'light';
     document.body.setAttribute('data-theme', currentTheme);
     updateThemeToggleIcon();
@@ -1717,6 +1935,9 @@
       currentTheme = currentTheme === 'light' ? 'dark' : 'light';
       document.body.setAttribute('data-theme', currentTheme);
       updateThemeToggleIcon();
+      if (map) {
+        setTimeout(() => map.invalidateSize(), 200);
+      }
     }
 
     function updateThemeToggleIcon() {
@@ -1747,6 +1968,8 @@
       localStorage.setItem('nd_users', JSON.stringify(db.users));
       localStorage.setItem('nd_requests', JSON.stringify(db.requests));
       localStorage.setItem('nd_surveys', JSON.stringify(db.surveys));
+      localStorage.setItem('nd_public_inquiries', JSON.stringify(db.publicInquiries));
+      localStorage.setItem('nd_tickets', JSON.stringify(db.tickets));
     }
 
     function saveSession() {
@@ -2096,6 +2319,7 @@
 
       if (pageId === 'userDashboard') {
         renderUserTable();
+        renderUserTickets();
         isLocationLocked = false;
         const linkInput = document.getElementById('reqMapLink');
         if (linkInput) linkInput.readOnly = true;
@@ -2112,6 +2336,7 @@
       }
 
       if (pageId === 'charityDashboard') {
+        renderCharityTickets();
         setTimeout(initMap, 250);
       }
 
@@ -2121,6 +2346,8 @@
         renderAdminUsers();
         renderAdminReports();
         renderAdminSurveys();
+        renderAdminPublicInquiries();
+        renderAdminUserTickets();
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2223,7 +2450,11 @@
       let hasError = false;
       let errorText = '';
 
-      if (containsArabic(u)) {
+      if (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone)) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام صحيحة.';
+      } else if (containsArabic(u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية.';
@@ -2326,6 +2557,257 @@
       return 'مبتدئ';
     }
 
+    function handlePublicInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('publicName').value.trim();
+      const contact = document.getElementById('publicContact').value.trim();
+      const msg = document.getElementById('publicMessage').value.trim();
+
+      const isDigitsOnly = /^\d+$/.test(contact);
+      if (isDigitsOnly) {
+        if (!contact.startsWith('05') || contact.length !== 10) {
+          alert('خطأ: رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام.');
+          return;
+        }
+      } else {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(contact)) {
+          alert('خطأ: يرجى إدخال رقم جوال صحيح (يبدأ بـ 05 ومكون من 10 أرقام) أو صيغة بريد إلكتروني صحيحة.');
+          return;
+        }
+      }
+
+      const newInquiry = {
+        id: db.publicInquiries.length > 0 ? Math.max(...db.publicInquiries.map(i => i.id)) + 1 : 1,
+        name: name,
+        contact: contact,
+        message: msg
+      };
+
+      db.publicInquiries.push(newInquiry);
+      saveDB();
+      e.target.reset();
+
+      const containerBox = document.getElementById('publicInquiryBoxContainer');
+      if (containerBox) {
+        const animEl = document.createElement('div');
+        animEl.className = 'success-fly-anim';
+        animEl.innerHTML = '<i class="fa-solid fa-paper-plane fa-bounce"></i> تم إرسال استفسارك بنجاح لحفظ النعمة 🤍';
+        containerBox.appendChild(animEl);
+        setTimeout(() => animEl.remove(), 3000);
+      }
+    }
+
+    function renderAdminPublicInquiries() {
+      const tbody = document.getElementById('adminPublicInquiriesTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (db.publicInquiries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا توجد استفسارات عامة للزوار حالياً</td></tr>';
+        return;
+      }
+
+      db.publicInquiries.forEach(item => {
+        let contactAction = '';
+        const isEmail = item.contact.includes('@');
+        if (isEmail) {
+          contactAction = `<a href="mailto:${item.contact}" class="btn btn-primary" style="padding:4px 10px; font-size:12px;"><i class="fa-solid fa-envelope"></i> مراسلة عبر الإيميل</a>`;
+        } else {
+          let cleanPhone = item.contact;
+          let waPhone = cleanPhone.startsWith('0') ? '966' + cleanPhone.substring(1) : cleanPhone;
+          contactAction = `
+            <a href="tel:${cleanPhone}" class="btn btn-primary" style="padding:4px 8px; font-size:11px; margin-left:4px;"><i class="fa-solid fa-phone"></i> اتصال</a>
+            <a href="https://wa.me/${waPhone}" target="_blank" class="btn" style="padding:4px 8px; font-size:11px; background-color:#25d366; color:white;"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+          `;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td><span style="direction:ltr; display:inline-block;">${item.contact}</span></td>
+            <td>${item.message}</td>
+            <td>${contactAction}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function handleUserTicketSubmit(e) {
+      e.preventDefault();
+      const typeEl = document.getElementById('ticketType');
+      const msgEl = document.getElementById('ticketMessage');
+      if (!typeEl || !msgEl) return;
+
+      const newTicket = {
+        id: db.tickets.length > 0 ? Math.max(...db.tickets.map(t => t.id)) + 1 : 101,
+        username: currentUser.username,
+        contact: currentUser.phone || 'مسجل دخول',
+        type: typeEl.value,
+        message: msgEl.value.trim(),
+        reply: '',
+        status: 'لم يتم الرد'
+      };
+
+      db.tickets.push(newTicket);
+      saveDB();
+      e.target.reset();
+      if (currentUser.role === 'charity') {
+        renderCharityTickets();
+      } else {
+        renderUserTickets();
+      }
+      alert('تم رفع التذكرة بنجاح وسيتم الرد عليها من قبل الإدارة.');
+    }
+
+    function renderUserTickets() {
+      const tbody = document.getElementById('userTicketsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const myTickets = db.tickets.filter(t => t.username === currentUser.username);
+
+      if (myTickets.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تذاكر مسجلة.</td></tr>';
+        return;
+      }
+
+      myTickets.forEach(t => {
+        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">لم يتم الرد</span>';
+        if (t.status === 'أُعيد فتحه') {
+          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
+        }
+
+        let actionCell = '-';
+        if (t.status === 'تم الرد') {
+          actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${t.id}</strong></td>
+            <td>${t.type}</td>
+            <td>${t.message}</td>
+            <td>${statusBadge}</td>
+            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || 'بانتظار الرد...'}</td>
+            <td>${actionCell}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderCharityTickets() {
+      const tbody = document.getElementById('charityTicketsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const myTickets = db.tickets.filter(t => t.username === currentUser.username);
+
+      if (myTickets.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد تذاكر مسجلة.</td></tr>';
+        return;
+      }
+
+      myTickets.forEach(t => {
+        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد</span>' : '<span class="badge badge-pending">لم يتم الرد</span>';
+        if (t.status === 'أُعيد فتحه') {
+          statusBadge = '<span class="badge badge-reported">أُعيد فتحه</span>';
+        }
+
+        let actionCell = '-';
+        if (t.status === 'تم الرد') {
+          actionCell = `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> لم تُحل المشكلة (إعادة فتح)</button>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${t.id}</strong></td>
+            <td>${t.type}</td>
+            <td>${t.message}</td>
+            <td>${statusBadge}</td>
+            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || 'بانتظار الرد...'}</td>
+            <td>${actionCell}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function reopenTicket(id) {
+      const ticket = db.tickets.find(t => t.id === id);
+      if (ticket) {
+        ticket.status = 'أُعيد فتحه';
+        ticket.reply = '';
+        saveDB();
+        if (currentUser.role === 'charity') renderCharityTickets();
+        else renderUserTickets();
+        alert('تم إعادة فتح التذكرة بنجاح لإعادة مراجعتها من قبل الإدارة.');
+      }
+    }
+
+    function renderAdminUserTickets() {
+      const tbody = document.getElementById('adminUserTicketsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (db.tickets.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد تذاكر استفسار أو شكاوى للمستخدمين حالياً</td></tr>';
+        return;
+      }
+
+      db.tickets.forEach(t => {
+        let statusBadge = t.status === 'تم الرد' ? '<span class="badge badge-approved">تم الرد وإغلاق الطلب</span>' : '<span class="badge badge-pending">بانتظار الرد</span>';
+        if (t.status === 'أُعيد فتحه') {
+          statusBadge = '<span class="badge badge-reported">أُعيد فتحه من المستخدم</span>';
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>#${t.id}</strong></td>
+            <td>${t.username} ${t.contact ? '(' + t.contact + ')' : ''}</td>
+            <td>${t.type}</td>
+            <td>${t.message}</td>
+            <td>${statusBadge}</td>
+            <td style="color:var(--primary-dark); font-weight:700;">${t.reply || '-'}</td>
+            <td>
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openAdminReplyModal(${t.id})"><i class="fa-solid fa-reply"></i> الرد وإغلاق</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    let activeReplyTicketId = null;
+    function openAdminReplyModal(id) {
+      activeReplyTicketId = id;
+      const input = document.getElementById('adminReplyText');
+      if (input) input.value = '';
+      document.getElementById('adminReplyModal').classList.add('active');
+    }
+
+    function closeAdminReplyModal() {
+      document.getElementById('adminReplyModal').classList.remove('active');
+      activeReplyTicketId = null;
+    }
+
+    const modalAdminReplyBtn = document.getElementById('modalAdminReplyBtn');
+    if (modalAdminReplyBtn) {
+      modalAdminReplyBtn.onclick = function() {
+        const replyText = document.getElementById('adminReplyText').value.trim();
+        if (!replyText) {
+          alert('يرجى كتابة نص الرد');
+          return;
+        }
+
+        const ticket = db.tickets.find(t => t.id === activeReplyTicketId);
+        if (ticket) {
+          ticket.reply = replyText;
+          ticket.status = 'تم الرد';
+          saveDB();
+          closeAdminReplyModal();
+          renderAdminUserTickets();
+          alert('تم إرسال الرد وإغلاق التذكرة بنجاح.');
+        }
+      };
+    }
+
     function handleCreateRequest(e) {
       e.preventDefault();
       const rawMapVal = document.getElementById('reqMapLink').value.trim();
@@ -2353,7 +2835,8 @@
       const durationText = document.getElementById('reqExpireDuration').options[document.getElementById('reqExpireDuration').selectedIndex].text;
       
       const computedExpireDate = calculateExpireDate(durationVal);
-      const nextId = db.requests.length > 0 ? Math.max(...db.requests.map(r => r.id)) + 1 : 1;
+      
+      const nextId = db.requests.length > 0 ? Math.max(...db.requests.map(r => r.id)) + 1 : 48;
 
       const newReq = {
         id: nextId,
@@ -2659,7 +3142,11 @@
       let hasError = false;
       let errorText = '';
 
-      if (containsArabic(u)) {
+      if (phone && (!phone.startsWith('05') || phone.length !== 10 || !/^\d+$/.test(phone))) {
+        phoneInput.classList.add('is-invalid');
+        hasError = true;
+        errorText = 'خطأ: رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام.';
+      } else if (containsArabic(u)) {
         uInput.classList.add('is-invalid');
         hasError = true;
         errorText = 'خطأ: اسم المستخدم يجب أن يكون باللغة الإنجليزية.';
@@ -2760,7 +3247,7 @@
       if (req) {
         req.status = 'resolved';
         req.assignedTo = null;
-        req.reportReason = 'تم معالجة الخطأ وإعادة الطلب للخريطة';
+        req.reportReason = ''; 
         saveDB();
         renderAdminTable();
         renderAdminReports();
@@ -2815,9 +3302,11 @@
 
           const marker = L.marker(coords, { icon: markerIcon }).addTo(map);
           
+          let statusIndicator = r.status === 'resolved' ? '<p style="font-size:12px; color:var(--blue); font-weight:700; margin-bottom:4px;">✨ تمت معالجة الطلب بنجاح</p>' : '';
           const popupContent = `
             <div style="text-align:right; font-family:'Tajawal', sans-serif;">
               <h4 style="margin-bottom:6px; color:var(--text); font-size:15px; font-weight:700;">#${r.id} - ${r.title}</h4>
+              ${statusIndicator}
               <p style="font-size:13px; color:var(--text-muted); margin-bottom:4px;"><strong>نوع الطعام:</strong> ${r.foodType}</p>
               <p style="font-size:12px; color:var(--red); margin-bottom:10px;"><strong>ينتهي في:</strong> ${r.expireDate}</p>
               <button class="btn btn-primary" style="padding:6px 12px; font-size:13px; width:100%;" onclick="promptAssign(${r.id})">إسناد للجمعية</button>
@@ -2842,8 +3331,11 @@
       myAssigned.forEach(r => {
         const coords = r.mapLink.split(',');
         
+        let titleCol = r.title;
+        let foodTypeCol = r.foodType;
         let donorDisplayCol = '-';
         let phoneDisplayCol = '-';
+        let mapLinkCol = `<a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a>`;
         let actionButtonsCell = '';
 
         if (r.status === 'deleted') {
@@ -2866,8 +3358,11 @@
               <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="openPhotoModal(${r.id}, 'delivered')"><i class="fa-solid fa-camera"></i> تم التوصيل (بإرفاق صورة)</button>
             `;
           } else if (r.status === 'delivered') {
-            donorDisplayCol = '<span style="color:var(--text-muted);">[مخفي لحماية الخصوصية]</span>';
-            phoneDisplayCol = '<span style="color:var(--text-muted);">[مخفي]</span>';
+            titleCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
+            foodTypeCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
+            donorDisplayCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
+            phoneDisplayCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
+            mapLinkCol = '<span style="color:var(--text-muted);">[تم الإخفاء]</span>';
             actionButtonsCell = '<span class="badge badge-delivered"><i class="fa-solid fa-check"></i> تم التوصيل والتوثيق</span>';
           }
         }
@@ -2875,11 +3370,11 @@
         tbody.innerHTML += `
           <tr>
             <td><strong>#${r.id}</strong></td>
-            <td>${r.title}</td>
-            <td>${r.foodType}</td>
+            <td>${titleCol}</td>
+            <td>${foodTypeCol}</td>
             <td>${donorDisplayCol}</td>
             <td>${phoneDisplayCol}</td>
-            <td><a href="https://maps.google.com/?q=${coords[0]},${coords[1]}" target="_blank" class="location-link"><i class="fa-solid fa-map-location-dot"></i> قوقل ماب</a></td>
+            <td>${mapLinkCol}</td>
             <td>${actionButtonsCell}</td>
           </tr>
         `;
@@ -2887,7 +3382,7 @@
     }
 
     let activePhotoRequestId = null;
-    let activePhotoType = null; // 'received' or 'delivered'
+    let activePhotoType = null;
 
     function openPhotoModal(id, type) {
       activePhotoRequestId = id;
@@ -2918,7 +3413,6 @@
 
         const req = db.requests.find(r => r.id === activePhotoRequestId);
         if (req) {
-          // محاكاة حفظ رابط أو مسار الصورة المرفقة
           const fakeImageUrl = URL.createObjectURL(fileInput.files[0]);
           if (activePhotoType === 'received') {
             req.status = 'received';
