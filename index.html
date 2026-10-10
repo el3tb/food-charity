@@ -894,7 +894,6 @@
     .badge-delivered { background-color: #f3e8ff; color: #7e22ce; }
     .badge-deleted { background-color: #fee2e2; color: #dc2626; }
     
-    /* حالات التذاكر المطلوبة */
     .badge-ticket-open { background-color: var(--green-light); color: var(--green); }
     .badge-ticket-closed { background-color: var(--red-light); color: var(--red); }
 
@@ -1514,7 +1513,7 @@
     </div>
 
     <div class="card">
-      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين</h3>
+      <h3 class="card-title"><i class="fa-solid fa-headset" style="color:var(--accent);"></i> استفسارات وشكاوي المستخدمين (نافذة المحادثة)</h3>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -2717,9 +2716,9 @@
         history: [
           { sender: currentUser.username, role: currentUser.role, text: msgEl.value.trim(), time: new Date().toLocaleString('ar-SA') }
         ],
-        status: 'مفتوحة', // أخضر
+        status: 'مفتوحة', // الحالة الافتتاحية للمستخدم وللأدمن
         closeReason: '',
-        reopenCount: 0 // السماح بإعادة الفتح مرة واحدة فقط
+        reopenCount: 0 // عدد مرات إعادة الفتح (مسموح مرة واحدة فقط)
       };
 
       db.tickets.push(newTicket);
@@ -2747,12 +2746,12 @@
       myTickets.forEach(t => {
         let statusBadge = t.status === 'مفتوحة' 
           ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
-          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة</span>';
 
         let actionCell = `<button class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>`;
         
-        // السماح بإعادة فتح التذكرة مرة واحدة فقط بعد إغلاق الأدمن لها
-        if (t.status === 'مغلقة وتم الرد' && t.reopenCount === 0) {
+        // المستخدم لا يمكنه إغلاق التذكرة، ولكن يمكنه "إعادة فتح" التذكرة مرة واحدة فقط إذا أغلقت لأول مرة
+        if (t.status === 'مغلقة' && t.reopenCount === 0) {
           actionCell += ` <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-right:4px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> إعادة فتح</button>`;
         }
 
@@ -2783,11 +2782,11 @@
       myTickets.forEach(t => {
         let statusBadge = t.status === 'مفتوحة' 
           ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
-          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة</span>';
 
         let actionCell = `<button class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openChatModal(${t.id})"><i class="fa-solid fa-comments"></i> فتح نافذة المحادثة</button>`;
         
-        if (t.status === 'مغلقة وتم الرد' && t.reopenCount === 0) {
+        if (t.status === 'مغلقة' && t.reopenCount === 0) {
           actionCell += ` <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-right:4px;" onclick="reopenTicket(${t.id})"><i class="fa-solid fa-rotate-right"></i> إعادة فتح</button>`;
         }
 
@@ -2808,9 +2807,9 @@
       const ticket = db.tickets.find(t => t.id === id);
       if (ticket && ticket.reopenCount === 0) {
         ticket.status = 'مفتوحة';
-        ticket.reopenCount = 1; // استخدام الحد المسموح (مرة واحدة فقط)
+        ticket.reopenCount = 1; // الفتح مسموح مرة واحدة فقط
         if (!ticket.history) ticket.history = [];
-        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إعادة فتح التذكرة من قبل المستخدم.', time: new Date().toLocaleString('ar-SA') });
+        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إعادة فتح التذكرة لعدم حل المشكلة.', time: new Date().toLocaleString('ar-SA') });
         saveDB();
         if (currentUser.role === 'charity') renderCharityTickets();
         else renderUserTickets();
@@ -2831,7 +2830,7 @@
       db.tickets.forEach(t => {
         let statusBadge = t.status === 'مفتوحة' 
           ? '<span class="badge badge-ticket-open"><i class="fa-solid fa-circle-check"></i> مفتوحة</span>' 
-          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة وتم الرد</span>';
+          : '<span class="badge badge-ticket-closed"><i class="fa-solid fa-circle-xmark"></i> مغلقة</span>';
 
         tbody.innerHTML += `
           <tr>
@@ -2875,16 +2874,22 @@
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
       if (!ticket || !ticket.history) return;
 
-      if (ticket.status === 'مغلقة وتم الرد') {
+      // إذا كانت التذكرة مغلقة: تغلق نافذة المحادثة / يتم إخفاء أزرار الإرسال والإغلاق ويظهر سبب الإغلاق فقط
+      if (ticket.status === 'مغلقة') {
         inputArea.style.display = 'none';
         sendBtn.style.display = 'none';
-        if (currentUser.role === 'admin') closeBtn.style.display = 'none';
+        closeBtn.style.display = 'none';
         notice.style.display = 'block';
         notice.innerHTML = `<i class="fa-solid fa-lock"></i> هذه التذكرة مغلقة نهائياً. ملاحظة الإغلاق: "${ticket.closeReason || 'لا توجد ملاحظة'}"`;
       } else {
         inputArea.style.display = 'block';
         sendBtn.style.display = 'inline-flex';
-        if (currentUser.role === 'admin') closeBtn.style.display = 'inline-flex';
+        // زر إغلاق التذكرة يظهر للأدمن فقط
+        if (currentUser.role === 'admin') {
+          closeBtn.style.display = 'inline-flex';
+        } else {
+          closeBtn.style.display = 'none';
+        }
         notice.style.display = 'none';
       }
 
@@ -2923,6 +2928,11 @@
     }
 
     function openCloseReasonPrompt() {
+      // فقط الأدمن يمكنه إغلاق التذكرة
+      if (currentUser.role !== 'admin') {
+        alert('عذراً، صلاحية إغلاق التذكرة مخصصة للأدمن فقط.');
+        return;
+      }
       document.getElementById('closeReasonModal').classList.add('active');
     }
 
@@ -2931,20 +2941,22 @@
       if (!reasonInput) return;
       const reason = reasonInput.value.trim();
       if (!reason) {
-        alert('يجب على الأدمن إدخال ملاحظة أو سبب الإغلاق.');
+        alert('يجب إدخال ملاحظة أو سبب الإغلاق.');
         return;
       }
 
       const ticket = db.tickets.find(t => t.id === activeChatTicketId);
       if (ticket) {
-        ticket.status = 'مغلقة وتم الرد'; // أحمر
+        ticket.status = 'مغلقة';
         ticket.closeReason = reason;
-        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إغلاق التذكرة. ملاحظة الأدمن: ' + reason, time: new Date().toLocaleString('ar-SA') });
+        ticket.history.push({ sender: currentUser.username, role: currentUser.role, text: 'تم إغلاق التذكرة. ملاحظة الإغلاق: ' + reason, time: new Date().toLocaleString('ar-SA') });
         saveDB();
         reasonInput.value = '';
         document.getElementById('closeReasonModal').classList.remove('active');
         closeAdminChatModal();
         renderAdminUserTickets();
+        renderUserTickets();
+        renderCharityTickets();
         alert('تم إغلاق التذكرة بنجاح.');
       }
     }
@@ -3565,7 +3577,6 @@
         const fileInput = document.getElementById('proofImagesInput');
         const mealsInput = document.getElementById('actualMealsInput');
         
-        // التحقق الإلزامي من عدد الوجبات وصور التوثيق عند الضغط على تم التسليم مرة واحدة فقط
         if (!mealsInput || !mealsInput.value || parseInt(mealsInput.value) <= 0) {
           alert('خطأ: إدخال عدد الوجبات الفعلي إلزامي عند إتمام التسليم.');
           return;
