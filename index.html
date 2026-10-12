@@ -1412,7 +1412,7 @@
             <div style="position: relative;">
               <div id="pickerMap"></div>
               <div class="map-google-logo" onclick="window.open('https://maps.google.com', '_blank')">
-                <img id="pickerGoogleLogoImg" src="Google.Maps.LM" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
+                <img id="pickerGoogleLogoImg" src="Google.Maps.LM.png" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
               </div>
             </div>
           </div>
@@ -1648,7 +1648,7 @@
       <div style="position: relative;">
         <div id="map"></div>
         <div class="map-google-logo" onclick="window.open('https://maps.google.com', '_blank')">
-          <img id="mapGoogleLogoImg" src="Google.Maps.LM" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
+          <img id="mapGoogleLogoImg" src="Google.Maps.LM.png" alt="Google Maps" onerror="this.outerHTML='<span style=\'color:#1a73e8;font-weight:bold;font-size:12px;\'>Google Maps</span>'">
         </div>
       </div>
       <div class="legend">
@@ -2020,7 +2020,7 @@
     }
 
     function updateMapGoogleLogos() {
-      const logoSrc = currentTheme === 'dark' ? 'Google.Maps.DM' : 'Google.Maps.LM';
+      const logoSrc = currentTheme === 'dark' ? 'Google.Maps.DM.png' : 'Google.Maps.LM.png';
       const pickerImg = document.getElementById('pickerGoogleLogoImg');
       const mapImg = document.getElementById('mapGoogleLogoImg');
       if (pickerImg) pickerImg.src = logoSrc;
